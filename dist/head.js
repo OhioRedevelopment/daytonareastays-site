@@ -1,0 +1,297 @@
+/* Runs each original Code Injection script in the global scope, isolated like a separate <script>. */
+window.__dasRun=window.__dasRun||function(id,code){try{(0,eval)(code);}catch(e){if(window.console)console.warn('[DAS] script '+id+' failed',e);}};
+
+/*
+  Dayton Area Stays — the ONE property list.
+  Every place on the site that lists our homes reads from this list:
+  homepage + Properties cards, comparison table, "Explore all our homes" strip,
+  booking buttons, Google listing data (schema), "Home at a glance" boxes,
+  review summaries, the Properties map, and link rules.
+
+  To add a home: copy one entry, change the values, save. To remove a home: delete its entry.
+  Order here = order on the site.
+*/
+window.DAS_HOMES = [
+  {
+    path: "/cottage-damore-miamisburg",
+    name: "Cottage d’Amore",
+    shortName: "Cottage d’Amore",
+    city: "Miamisburg",
+    postalCity: "Miamisburg",
+    zip: "45342",
+    lat: 39.6284, lng: -84.1594,
+    mapPin: { lat: 39.6428, lng: -84.2866, label: "Downtown Miamisburg neighborhood" },
+    bedrooms: 3, bathrooms: 2, sleeps: 6,
+    beds: "1 king · 1 queen · 1 double",
+    propertyKey: "560f48b335de454fa5ac0045035c7911",
+    direct: "https://app.ownerrez.com/widgets/dd5860016a534600b0750bad1813d210?view=form&propertyKey=560f48b335de454fa5ac0045035c7911",
+    airbnb: "https://www.airbnb.com/rooms/862457541449175550",
+    vrbo: "https://www.vrbo.com/2975631?dateless=true",
+    google: "https://www.google.com/travel/hotels/entity/CgoQt-Ca6Mvd7pVIEAI=/overview?g2lb=43807868",
+    seoDescription: "A welcoming three-bedroom, two-bath vacation rental for up to six guests in Miamisburg, Ohio, near downtown and the Great Miami River Trail.",
+    seoFeatures: ["Family friendly", "Full kitchen", "Great Miami River Trail nearby", "Walkable downtown location"],
+    glanceFeatures: ["Private patio and BBQ grill", "Walkable downtown Miamisburg"],
+    standout: "Walkable downtown location near the Great Miami River Trail",
+    parking: "Free on-site parking",
+    review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests consistently mention walkability, comfort, cleanliness and Renee’s attentive communication.", url: "https://www.airbnb.com/rooms/862457541449175550" },
+    strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp", alt: "Cottage d’Amore exterior", beds: "3 bedrooms · 2 baths" }
+  },
+  {
+    path: "/deer-bluff-landing-huber-heights",
+    name: "Deer Bluff Landing",
+    shortName: "Deer Bluff Landing",
+    city: "Huber Heights",
+    postalCity: "Huber Heights",
+    zip: "45424",
+    lat: 39.8439, lng: -84.1247,
+    mapPin: { lat: 39.8437, lng: -84.1247, label: "Huber Heights neighborhood" },
+    bedrooms: 4, bathrooms: 2.5, sleeps: 10,
+    beds: "2 kings · 3 queens",
+    propertyKey: "64767e61db4643a99ee95ecbe2ed81d7",
+    direct: "https://app.ownerrez.com/widgets/cc4b531e5ece44579113c6f9f966e274?view=form&propertyKey=64767e61db4643a99ee95ecbe2ed81d7",
+    airbnb: "https://www.airbnb.com/rooms/1676853958728910589",
+    vrbo: "https://www.vrbo.com/5252567?dateless=true",
+    google: "https://www.google.com/travel/hotels/entity/CgsQw4zK4vOfl9T4ARAC/overview?g2lb=43807868",
+    seoDescription: "A spacious four-bedroom vacation rental for up to ten guests in Huber Heights, Ohio, with a game room and private movie room.",
+    seoFeatures: ["Family friendly", "Game room", "Movie room", "Full kitchen"],
+    glanceFeatures: ["Arcade game room and air hockey", "Private movie theater"],
+    standout: "Game room and private movie room",
+    parking: "Free on-site parking",
+    review: { rating: "Airbnb verified reviews · 4.96/5", summary: "Airbnb recognizes Deer Bluff Landing as a Guest Favorite and a top 5% home based on ratings, reviews and reliability.", url: "https://www.airbnb.com/rooms/1676853958728910589" },
+    strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp", alt: "Deer Bluff Landing game room", beds: "4 bedrooms · 2.5 baths" }
+  },
+  {
+    path: "/koi-house-kettering",
+    name: "Koi House of Kettering",
+    shortName: "Koi House",
+    city: "Kettering",
+    postalCity: "Kettering",
+    zip: "",
+    lat: 39.6895, lng: -84.1688,
+    mapPin: { lat: 39.6925, lng: -84.1320, label: "Kettering neighborhood" },
+    bedrooms: 4, bathrooms: 2, sleeps: 8,
+    beds: "2 kings · 1 queen · 1 queen Murphy bed",
+    propertyKey: "49de42f59c0f4f31bdc15bce51ad6c68",
+    direct: "https://app.ownerrez.com/widgets/2f5fba8834994efba329938691fb8357?view=form&propertyKey=49de42f59c0f4f31bdc15bce51ad6c68",
+    airbnb: "https://www.airbnb.com/rooms/1442120625005240974",
+    vrbo: "https://www.vrbo.com/4644203?dateless=true",
+    google: "https://www.google.com/travel/hotels/entity/CgoQoZzPtJn3-NtJEAI=/overview?g2lb=43807868",
+    seoDescription: "A stylish four-bedroom, two-bath vacation rental for up to eight guests in Kettering, Ohio, featuring a theater, game room and dedicated kid zone.",
+    seoFeatures: ["Family friendly", "Game room", "Home theater", "Dedicated kid zone", "Full kitchen"],
+    glanceFeatures: ["Arcade game room and kids’ playroom", "Private theater and massage chair"],
+    standout: "Theater, game room and kids’ zone",
+    parking: "Free on-site parking",
+    review: { rating: "Airbnb verified reviews · 4.95/5", summary: "Guests describe the home as neat, accurate to the listing and conveniently located near restaurants and amenities.", url: "https://www.airbnb.com/rooms/1442120625005240974" },
+    strip: { img: "https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium", alt: "Full Kitchen with Eat-in Counter at Koi House of Kettering", beds: "4 bedrooms · 2 baths" }
+  },
+  {
+    path: "/meadow-run-retreat",
+    name: "Meadow Run Retreat",
+    shortName: "Meadow Run Retreat",
+    city: "Beavercreek",
+    postalCity: "Beavercreek",
+    zip: "45434",
+    lat: 39.7092, lng: -84.0633,
+    mapPin: { lat: 39.7080, lng: -84.0440, label: "Beavercreek neighborhood" },
+    bedrooms: 3, bathrooms: 1, sleeps: 6,
+    beds: "1 king · 1 queen · 1 double",
+    propertyKey: "4c6f0f23e14349d4b70930047924180c",
+    direct: "https://app.ownerrez.com/widgets/13ffd0de824e40d0be290a63ef161c82?view=form&propertyKey=4c6f0f23e14349d4b70930047924180c",
+    airbnb: "https://www.airbnb.com/rooms/1234381288265927432",
+    vrbo: "https://www.vrbo.com/4172543?dateless=true",
+    google: "https://www.google.com/travel/hotels/entity/CgoQ7J7Q5Pyvl-57EAI=/overview?g2lb=43807868",
+    seoDescription: "A comfortable three-bedroom Beavercreek, Ohio vacation rental for up to six guests, convenient to Wright-Patterson Air Force Base and Wright State University.",
+    seoFeatures: ["Family friendly", "Full kitchen", "Residential neighborhood", "Wright-Patterson AFB access"],
+    glanceFeatures: ["Private hot tub", "Fire pit and wooded yard"],
+    standout: "Hot tub, fire pit and wooded setting",
+    parking: "Free on-site parking",
+    review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests repeatedly mention cleanliness, comfortable beds, cozy design and Renee’s quick communication.", url: "https://www.airbnb.com/rooms/1234381288265927432" },
+    strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp", alt: "Kitchen at Meadow Run Retreat", beds: "3 bedrooms · 1 bath" }
+  },
+  {
+    path: "/tandem-trails-retreat-xenia",
+    name: "Tandem-Trails Retreat",
+    shortName: "Tandem-Trails Retreat",
+    city: "Xenia",
+    postalCity: "Xenia",
+    zip: "45385",
+    lat: 39.6848, lng: -83.9297,
+    mapPin: { lat: 39.6850, lng: -83.9290, label: "Xenia neighborhood" },
+    bedrooms: 2, bathrooms: 1, sleeps: 4,
+    beds: "1 king · 2 twins",
+    propertyKey: "3e2909564c2842ef9290354d51fa1a88",
+    direct: "https://app.ownerrez.com/widgets/8cd2b30b115346b882533fd97e4353fb?view=form&propertyKey=3e2909564c2842ef9290354d51fa1a88",
+    airbnb: "https://www.airbnb.com/rooms/898815190848249365",
+    vrbo: "https://www.vrbo.com/3492234?dateless=true",
+    google: "https://www.google.com/travel/hotels/entity/CgoQt9e26aKi37osEAI=/overview?g2lb=43807868",
+    seoDescription: "A welcoming two-bedroom vacation rental for up to four guests in Xenia, Ohio, with direct access to the Miami Valley bike-trail network.",
+    seoFeatures: ["Family friendly", "Full kitchen", "Direct bike-trail access", "Bike-friendly location"],
+    glanceFeatures: ["Direct bike-trail access", "Fire pit and BBQ grill"],
+    standout: "Direct access to Xenia’s paved bike-trail network",
+    parking: "Free on-site parking",
+    review: { rating: "Airbnb verified reviews · 4.93/5", summary: "Guests frequently mention bike access, cleanliness, comfort, location and Renee’s hospitality.", url: "https://www.airbnb.com/rooms/898815190848249365" },
+    strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/c453b2cc-beac-44d4-9e4b-93998e0ed294/guide-tandem-kitchen-1000.webp?content-type=image%2Fwebp", alt: "Kitchen at Tandem-Trails Retreat", beds: "2 bedrooms · 1 bath" }
+  },
+  {
+    path: "/the-arbor-hideaway-west-carrollton",
+    name: "The Arbor Hideaway",
+    shortName: "The Arbor Hideaway",
+    city: "Miami Township",
+    postalCity: "West Carrollton",
+    zip: "45449",
+    /* Approximate (neighborhood-level) location near Cox Arboretum, for privacy. */
+    lat: 39.652, lng: -84.228,
+    mapPin: { lat: 39.652, lng: -84.228, label: "Miami Township, near Cox Arboretum" },
+    bedrooms: 4, bathrooms: 3, sleeps: 8,
+    beds: "2 kings · 2 queens · 1 single (kids’ room)",
+    bedroomsNote: "4 bedrooms + kids’ room",
+    propertyKey: "a9c594a77c4d44dab899734be8e18690",
+    direct: "https://app.ownerrez.com/widgets/a774e04366cd443c80b293b25596cfed?view=form&propertyKey=a9c594a77c4d44dab899734be8e18690",
+    airbnb: "https://www.airbnb.com/rooms/1820682058625481382",
+    vrbo: "https://www.vrbo.com/5572529?dateless=true",
+    google: "",
+    seoDescription: "A four-bedroom vacation rental with a kids’ room, three full baths and room for up to eight guests near Cox Arboretum in south Dayton, Ohio, with a sauna, arcade game room and home theater.",
+    seoFeatures: ["Family friendly", "Sauna", "Game room", "Home theater", "Full kitchen"],
+    glanceFeatures: ["Sauna and massage chair", "Arcade game room, shuffleboard and home theater"],
+    standout: "Sauna, arcade game room and home theater",
+    parking: "Free driveway parking",
+    review: null,
+    isNew: true,
+    card: { img: "https://uc.orez.io/i/fdce64a12cb44a308164c3bfebc13923-Large", alt: "Game room with arcade cabinets and shuffleboard at The Arbor Hideaway" },
+    strip: { img: "https://uc.orez.io/i/fdce64a12cb44a308164c3bfebc13923-Medium", alt: "Game room at The Arbor Hideaway", beds: "4 bedrooms + kids’ room · 3 baths" }
+  }
+];
+
+/* Builds the lookup tables the site scripts use, all from window.DAS_HOMES. */
+(function () {
+  'use strict';
+  var homes = window.DAS_HOMES || [];
+  function by(fn) { var o = {}; homes.forEach(function (h) { var v = fn(h); if (v) o[h.path] = v; }); return o; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  window.DAS = {
+    homes: homes,
+    esc: esc,
+    paths: function () { return homes.map(function (h) { return h.path; }); },
+    find: function (path) { return homes.filter(function (h) { return h.path === path; })[0] || null; },
+    /* dayton-airbnbs-seo-enhancements: [name, description, city, zip, lat, lng, bedrooms, baths, sleeps, key, direct, features] */
+    seoMap: function () { return by(function (h) { return [h.name, h.seoDescription, h.postalCity, h.zip, h.lat, h.lng, h.bedrooms, h.bathrooms, h.sleeps, h.propertyKey, h.direct, h.seoFeatures]; }); },
+    /* dayton-airbnbs-verified-review-sections-script */
+    reviewMap: function () { return by(function (h) { return h.review || null; }); },
+    /* das-guest-improvements: "Home at a glance" */
+    factsMap: function () {
+      return by(function (h) {
+        return { name: h.name, capacity: (h.bedroomsNote || plural(h.bedrooms, 'bedroom', 'bedrooms')) + ' · ' + plural(h.bathrooms, 'bathroom', 'bathrooms') + ' · Sleeps ' + h.sleeps, beds: h.beds, features: h.glanceFeatures || [] };
+      });
+    },
+    /* booking buttons (footer script) */
+    bookingMap: function () { return by(function (h) { return { name: h.name, direct: h.direct, airbnb: h.airbnb, vrbo: h.vrbo, google: h.google || '' }; }); },
+    /* "Explore all our Dayton-area homes" strip */
+    stripList: function () { return homes.map(function (h) { return { alt: h.strip.alt, beds: h.strip.beds, city: h.city, href: h.path, img: h.strip.img, name: h.shortName || h.name }; }); },
+    /* Properties-page comparison table rows */
+    comparisonRows: function () {
+      return homes.map(function (h) {
+        return '<tr><td data-label="Property"><a href="' + esc(h.path) + '"><span class="comparison-property-name">' + esc(h.name) + '</span><span class="comparison-property-action">View home <span aria-hidden="true">→</span></span></a></td>' +
+          '<td data-label="Location">' + esc(h.city) + '</td><td data-label="Bedrooms">' + esc(h.bedroomsNote ? h.bedrooms + ' + kids’ room' : h.bedrooms) + '</td><td data-label="Bathrooms">' + esc(h.bathrooms) + '</td><td data-label="Sleeps">' + esc(h.sleeps) + '</td>' +
+          '<td data-label="Beds">' + esc(h.beds) + '</td><td data-label="Parking">' + esc(h.parking) + '</td><td data-label="Standout">' + esc(h.standout) + '</td></tr>';
+      }).join('');
+    }
+  };
+})();
+
+/* Adds a card for every home in DAS_HOMES that the homepage or Properties page doesn't already show,
+   and adds missing homes to the Properties map. Existing cards are left exactly as they are. */
+(function () {
+  'use strict';
+  if (!window.DAS) return;
+  var esc = DAS.esc;
+  function path() { return location.pathname.replace(/\/$/, '') || '/'; }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : many); }
+  function summary(h) {
+    return '<strong class="city-name">' + esc(h.city) + '</strong> · ' + esc(h.bedroomsNote || plural(h.bedrooms, 'bedroom', 'bedrooms')) + ' · ' + esc(plural(h.bathrooms, 'bathroom', 'bathrooms')) + ' · Sleeps ' + esc(h.sleeps);
+  }
+  function ratingRow(h) {
+    var spans = h.review ? ['<span><span class="rating-star">★</span> ' + esc(h.review.rating) + '</span>'] : ['<span><span class="rating-star">★</span> New listing</span>'];
+    return '<div class="dayton-rating-row" aria-label="Guest ratings">' + spans.join('') + '</div>';
+  }
+  function badge(h) { return h.isNew ? '<div class="airbnb-photo-badge">New</div>' : ''; }
+  function img(h, eager) {
+    var c = h.card || { img: h.strip.img, alt: h.strip.alt };
+    return '<img width="600" height="400" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" src="' + esc(c.img) + '" alt="' + esc(c.alt) + '">';
+  }
+  function choice(h, ch, label, small) {
+    if (!h[ch]) return '';
+    return '<a href="' + esc(h[ch]) + '" class="dayton-booking-choice' + (ch === 'direct' ? ' dayton-booking-choice-direct' : '') + '" target="_blank" rel="noopener noreferrer" data-booking-channel="' + ch + '" data-das-location="property_card" aria-label="' + esc(label + ' — ' + h.name) + '"><span>' + esc(label) + ' ↗</span>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</a>';
+  }
+  function homeCard(h) {
+    return '<article class="dayton-property-card" data-das-generated="1"><div class="dayton-image-wrap">' + img(h) + badge(h) + '</div>' +
+      '<div class="das-card-title-row"><h2>' + esc(h.name) + '</h2><a href="' + esc(h.path) + '" class="das-card-view">View this home ↗</a></div>' +
+      ratingRow(h) + '<p>' + summary(h) + '</p><div class="dayton-card-actions"></div>' +
+      '<nav class="dayton-booking-choices" aria-label="Book ' + esc(h.name) + '" data-booking-choices="' + esc(h.path) + '">' +
+      choice(h, 'direct', 'Book direct & save', 'No booking fees') + choice(h, 'google', 'View on Google', 'Compare rates') + choice(h, 'airbnb', 'Book on Airbnb') + choice(h, 'vrbo', 'Book on Vrbo') + '</nav></article>';
+  }
+  function propertiesCard(h) {
+    return '<article class="dayton-property-card" data-das-generated="1"><h2>' + esc(h.name) + '</h2><div class="dayton-image-wrap">' + img(h) + badge(h) + '</div>' +
+      ratingRow(h) + '<p>' + summary(h) + '</p><div class="dayton-card-actions"><a href="' + esc(h.path) + '">View property details</a><a class="dayton-book-direct" href="' + esc(h.direct) + '">Check availability and book direct</a></div></article>';
+  }
+  function shown(gallery, h) {
+    return Array.prototype.some.call(gallery.querySelectorAll('.dayton-property-card a[href]'), function (a) {
+      try { return new URL(a.getAttribute('href'), location.href).pathname.replace(/\/$/, '') === h.path; } catch (e) { return false; }
+    });
+  }
+  function addCards() {
+    var p = path(), gallery, build;
+    if (p === '/' || p === '/home') { gallery = document.querySelector('#dayton-home-rentals .dayton-property-gallery'); build = homeCard; }
+    else if (p === '/properties') { gallery = document.querySelector('main .dayton-property-gallery'); build = propertiesCard; }
+    if (!gallery) return;
+    DAS.homes.forEach(function (h) { if (!shown(gallery, h)) gallery.insertAdjacentHTML('beforeend', build(h)); });
+  }
+  DAS.addMissingMapPins = function (element) {
+    var map = element && element._dasMap, L = window.L;
+    if (!map || !L) return;
+    var names = {};
+    map.eachLayer(function (layer) { var t = layer.getTooltip && layer.getTooltip(); if (t) names[String(t.getContent())] = true; });
+    DAS.homes.forEach(function (h) {
+      if (names[h.name] || !h.mapPin) return;
+      var m = L.circleMarker([h.mapPin.lat, h.mapPin.lng], { radius: 9, fillColor: '#c85d42', color: '#fff', weight: 3, opacity: 1, fillOpacity: 1 }).addTo(map);
+      m.bindPopup('<div class="dayton-map-popup"><strong>' + esc(h.name) + '</strong><span>' + esc(h.mapPin.label) + '</span></div>');
+      m.bindTooltip(h.name, { direction: 'top', offset: [0, -8] });
+      m.setStyle({ className: 'stay-marker' });
+    });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCards, { once: true }); else addCards();
+  window.addEventListener('load', addCards, { once: true });
+  window.addEventListener('mercury:load', addCards);
+})();
+
+__dasRun("das-subscriber-popup-guard","\n(function(){try{\n  var p=new URLSearchParams(location.search);\n  var fromEmail=/email/i.test(p.get('utm_medium')||'')||/sender|newsletter/i.test(p.get('utm_source')||'')||/sender\\.net/i.test(document.referrer||'');\n  if(fromEmail){localStorage.setItem('das_subscriber','1');}\n  if(localStorage.getItem('das_subscriber')==='1'){\n    document.cookie='sender_popup_shown_dR6ZLz='+Math.floor(Date.now()/1000)+'; path=/; max-age=31536000; SameSite=Lax';\n  }\n}catch(e){}})();\n");
+
+__dasRun("inline-script","\n  (function (s, e, n, d, er) {\n    s['Sender'] = er;\n    s[er] = s[er] || function () {\n      (s[er].q = s[er].q || []).push(arguments)\n    }, s[er].l = 1 * new Date();\n    var a = e.createElement(n),\n        m = e.getElementsByTagName(n)[0];\n    a.async = 1;\n    a.src = d;\n    m.parentNode.insertBefore(a, m)\n  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');\n  sender('10828af7f81490')\n");
+
+__dasRun("das-idle-enhancements-20261026","window.dasAfterInitialLoad=function(task){function queue(){if(window.requestIdleCallback)requestIdleCallback(task,{timeout:2000});else setTimeout(task,50);}if(document.readyState==='complete')queue();else window.addEventListener('load',queue,{once:true});};");
+
+__dasRun("das-performance-and-test-mode-20261018","\n(function(){\n 'use strict';\n var u=new URL(location.href), flag=u.searchParams.get('das_test'), internal=/\\.squarespace\\.com$/.test(location.hostname);\n try { if(flag==='1')localStorage.setItem('das_internal_testing','1'); if(flag==='0')localStorage.removeItem('das_internal_testing'); internal=internal||localStorage.getItem('das_internal_testing')==='1'; }catch(e){internal=internal||flag==='1';}\n if(flag==='1'||flag==='0'){u.searchParams.delete('das_test');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}\n document.documentElement.setAttribute('data-das-traffic',internal?'internal':'guest');\n if(internal){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('set',{traffic_type:'internal',debug_mode:true});}\n\nvar path=location.pathname.replace(/\\/$/,'')||'/',home=path==='/'||path==='/home',imageMap=[[\"136ed5c4-0c89-4eba-8f5f-46fbc8a9377c\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/37a27cb8-d7e6-42a2-8735-d8eb6ad737c9/deer-bluff-game-room-1500.webp?content-type=image%2Fwebp\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/7da431e2-cc44-42ea-962b-25683247dac6/deer-bluff-game-room-800.webp?content-type=image%2Fwebp\"],[\"6dbca6f1-2f8b-4e95-82d5-25367922d58c\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/5ca60799-1b78-4bf3-8743-a487ef653951/koi-green-bedroom-1000.webp?content-type=image%2Fwebp\"],[\"ad8eaf1f-507e-43c0-b369-6afd531954a4\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/19fd0ccd-269d-4289-b01d-1adb7565cae0/dayton-skyline-800.webp?content-type=image%2Fwebp\"],[\"16fee681446b40f6a40168d9faeb76f5\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/0d58af08-436f-4b95-9db0-ec8008c6d516/guide-koi-bedroom-1000.webp?content-type=image%2Fwebp\"],[\"fa277da8372d488dbc447397831001d7\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/c453b2cc-beac-44d4-9e4b-93998e0ed294/guide-tandem-kitchen-1000.webp?content-type=image%2Fwebp\"],[\"7eaa6f306700465f9c5800bf15444a1d-Medium\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp\"],[\"8130ed0b240e49aea8e8ebb8352030b8-Medium\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp\"],[\"b0c81d458ebb4ae6a818c0c40e4ffaae-Medium\",\"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp\"]];\nfunction preload(url,media,srcset,sizes){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=url;l.fetchPriority='high';if(media)l.media=media;if(srcset)l.imageSrcset=srcset;if(sizes)l.imageSizes=sizes;document.head.appendChild(l);}\nif(home){preload(imageMap[0][2],null,imageMap[0][2]+' 800w, '+imageMap[0][1]+' 1500w','(max-width:767px) 100vw, 600px');}\nif(['/guide','/dayton-area-guide'].indexOf(path)>-1){preload(imageMap[2][2],'(max-width:767px)');preload(imageMap[2][1],'(min-width:768px)');}\nvar linkMap={'https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/john-bryan-state-park':'https://www.greenecountyohio.org/things-to-do/outdoors/john-bryan-state-park/','https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/great-council-state-park':'https://www.nps.gov/places/great-council-state-park.htm'};\nfunction optimize(root){if(!root||!root.querySelectorAll)return;var imgs=root.tagName==='IMG'?[root]:root.querySelectorAll('img');Array.prototype.forEach.call(imgs,function(img){if(img.getAttribute('data-das-optimized')==='1')return;var source=(img.getAttribute('src')||'')+' '+(img.getAttribute('data-src')||'');var row=imageMap.find(function(x){return source.indexOf(x[0])>-1||source.indexOf(x[1].split('/').pop().split('?')[0])>-1;});if(!row)return;img.setAttribute('data-das-optimized','1');if(!img.alt){if(row[0]===imageMap[0][0])img.alt='Colorful game room at Deer Bluff Landing in Huber Heights';if(row[0]===imageMap[1][0])img.alt='Green bedroom at Koi House of Kettering';}img.src=row[1];if(img.hasAttribute('data-src'))img.setAttribute('data-src',row[1]);if(img.hasAttribute('data-image'))img.setAttribute('data-image',row[1]);img.removeAttribute('data-srcset');if(row[2]){img.srcset=row[2]+' 800w, '+row[1]+' 1500w';img.sizes=row[0]===imageMap[0][0]?'(max-width:767px) 100vw, 600px':'100vw';}else img.removeAttribute('srcset');if(home&&row[0]===imageMap[0][0]){img.loading='eager';img.setAttribute('fetchpriority','high');}else if(home&&row[0]===imageMap[1][0]||source.indexOf('uc.orez.io')>-1){img.loading='lazy';img.decoding='async';}if(source.indexOf('uc.orez.io')>-1){img.width=600;img.height=400;}});var anchors=root.tagName==='A'?[root]:root.querySelectorAll('a[href*=\"ohiodnr.gov/\"]');Array.prototype.forEach.call(anchors,function(a){var url=a.href.replace(/\\/$/,'');if(linkMap[url])a.href=linkMap[url];});}\noptimize(document);var observer=new MutationObserver(function(){optimize(document);});observer.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){optimize(document);observer.disconnect();},{once:true});window.addEventListener('load',function(){optimize(document);},{once:true});\n})();");
+
+__dasRun("dayton-airbnbs-seo-enhancements","\n(function(){\n \u00a0function normalized(el){return (el.textContent||\"\").replace(/\\s+/g,\" \").trim();}\n \u00a0function changeTag(el,tag){\n \u00a0 \u00a0if(!el||el.tagName.toLowerCase()===tag)return el;\n \u00a0 \u00a0var replacement=document.createElement(tag);\n \u00a0 \u00a0Array.from(el.attributes).forEach(function(a){replacement.setAttribute(a.name,a.value);});\n \u00a0 \u00a0while(el.firstChild)replacement.appendChild(el.firstChild);\n \u00a0 \u00a0el.parentNode.replaceChild(replacement,el);\n \u00a0 \u00a0return replacement;\n  }\n \u00a0function findHeading(text){\n \u00a0 \u00a0return Array.from(document.querySelectorAll(\"h1,h2,h3,h4\")).find(function(el){return normalized(el)===text;});\n  }\n \u00a0function applySeoEnhancements(){\n \u00a0 \u00a0var path=window.location.pathname.replace(/\\/$/,\"\")||\"/\";\n \u00a0 \u00a0if(path===\"/\"||path===\"/home\")changeTag(findHeading(\"A better way to stay in the Dayton area\"),\"h2\");\n \u00a0 \u00a0if(path===\"/properties\")changeTag(findHeading(\"Find your Dayton-area stay\"),\"h1\");\n \u00a0 \u00a0if(path===\"/guide\")changeTag(findHeading(\"Discover Dayton Like a Local\"),\"h1\");\n \u00a0 \u00a0if(path===\"/about\")changeTag(findHeading(\"Questions about a stay?\"),\"h2\");\n \u00a0 \u00a0if(path===\"/guide\"||path===\"/dayton-area-guide\"){\n \u00a0 \u00a0 \u00a0Array.from(document.querySelectorAll('img[src*=\"dayton-guide-white-background\"]')).forEach(function(img){\n \u00a0 \u00a0 \u00a0 \u00a0if(!img.getAttribute(\"alt\"))img.setAttribute(\"alt\",\"Free Dayton Area Guide from Dayton Area Stays\");\n \u00a0 \u00a0  });\n \u00a0  }\n \u00a0 \u00a0var p=(window.DAS?DAS.seoMap():{})[path];\nif(p&&!document.getElementById(\"da-property-schema\")){\nvar s=document.createElement(\"script\"),a={\"@type\":\"PostalAddress\",\"addressLocality\":p[2],\"addressRegion\":\"OH\",\"addressCountry\":\"US\"};if(p[3])a.postalCode=p[3];\nvar d={\"@context\":\"https://schema.org\",\"@type\":\"VacationRental\",\"additionalType\":\"EntirePlace\",\"name\":p[0],\"url\":location.href.split(\"#\")[0],\"description\":p[1],\"identifier\":p[9],\"brand\":{\"@type\":\"Brand\",\"name\":\"Dayton Area Stays\",\"url\":\"https://www.daytonareastays.com/\"},\"address\":a,\"latitude\":String(p[4]),\"longitude\":String(p[5]),\"containsPlace\":{\"@type\":\"Accommodation\",\"additionalType\":\"EntirePlace\",\"occupancy\":{\"@type\":\"QuantitativeValue\",\"value\":p[8],\"unitCode\":\"C62\"},\"numberOfBedrooms\":p[6],\"numberOfBathroomsTotal\":p[7],\"amenityFeature\":p[11].map(function(n){return{\"@type\":\"LocationFeatureSpecification\",\"name\":n,\"value\":true}})},\"potentialAction\":{\"@type\":\"ReserveAction\",\"target\":{\"@type\":\"EntryPoint\",\"urlTemplate\":p[10]}}};\nvar im=Array.from(document.querySelectorAll(\"main img:not(.leaflet-tile)\")).map(function(x){return x.currentSrc||x.src}).filter(function(x,i,l){return x&&x.indexOf(\"data:\")!==0&&l.indexOf(x)===i}).slice(0,16);if(im.length)d.image=im;s.type=\"application/ld+json\";s.id=\"da-property-schema\";s.textContent=JSON.stringify(d);document.head.appendChild(s);\n}  }\n \u00a0if(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",applySeoEnhancements);else applySeoEnhancements();\n \u00a0window.addEventListener(\"load\",applySeoEnhancements);\n \u00a0setTimeout(applySeoEnhancements,1200);\n})();\n");
+
+__dasRun("dayton-airbnbs-home-host-card-script","\n(function(){\nfunction addHostPhoto(){\nif((location.pathname.replace(/\\/$/,\"\")||\"/\")!==\"/\")return;\nvar link=document.querySelector(\".fe-block-6469bef4f68973ea6d37 a[href='/about']\");\nif(!link||link.querySelector(\".dayton-host-photo\"))return;\nvar img=document.createElement(\"img\");\nimg.className=\"dayton-host-photo\";\nimg.src=\"https://images.squarespace-cdn.com/content/v1/6aa9b14fe350cc7e9077a574/10061328-3f6f-4757-a595-981124c7ab1a/renee-airbnb-host-highres.jpg?format=100w\";\nimg.alt=\"Renee, Dayton-area vacation rental host\";\nimg.loading=\"lazy\";img.decoding=\"async\";\nlink.insertBefore(img,link.firstChild);\n}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",addHostPhoto);else addHostPhoto();\nwindow.addEventListener(\"load\",addHostPhoto);setTimeout(addHostPhoto,800);\n})();\n");
+
+__dasRun("dayton-airbnbs-footer-name","window.dasAfterInitialLoad(function(){\n(function(){\nfunction updateFooterName(){\nvar heading=document.querySelector(\"#footer-sections #block-8e612011a2cc354faacc h1,#footer-sections #block-8e612011a2cc354faacc h2,#footer-sections #block-8e612011a2cc354faacc h3\");\nif(heading&&heading.textContent.trim()!==\"DaytonAreaStays.com\")heading.textContent=\"DaytonAreaStays.com\";\n}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",updateFooterName);else updateFooterName();\n\n})();\n});");
+
+__dasRun("dayton-airbnbs-conversational-search","window.dasAfterInitialLoad(function(){\n(function(){\nfunction run(){\nvar path=location.pathname.replace(/\\/$/,\"\")||\"/\";\nif([\"/stay-near-air-force-museum\",\"/places-to-stay-near-cedarville-university\",\"/xenia-bike-trail-lodging\"].indexOf(path)>-1){\nvar guides=Array.from(document.querySelectorAll(\"main .seo-guide\"));\nguides.slice(1).forEach(function(g){g.style.display=\"none\";});\n}\nif(path!==\"/properties\"||document.getElementById(\"dayton-trip-fit\"))return;\nvar host=document.querySelector(\"main .sqs-code-container\");if(!host)return;\nvar s=document.createElement(\"section\");s.id=\"dayton-trip-fit\";\ns.innerHTML='<h2>Which Dayton-area vacation rental fits your trip?</h2><p class=\"intro\">Compare the homes by group size, trip purpose and location, then open the property page to review amenities and live availability.</p><div class=\"trip-fit-grid\"><article><h3>Which home works best for a larger group?</h3><p><a href=\"/deer-bluff-landing-huber-heights\">Deer Bluff Landing</a> sleeps up to 10 guests, while <a href=\"/koi-house-kettering\">Koi House of Kettering</a> sleeps up to 8. Both offer game and entertainment spaces.</p></article><article><h3>Which homes are convenient to Wright-Patterson AFB and the Air Force Museum?</h3><p><a href=\"/meadow-run-retreat\">Meadow Run Retreat</a>, <a href=\"/deer-bluff-landing-huber-heights\">Deer Bluff Landing</a> and <a href=\"/koi-house-kettering\">Koi House</a> are practical options. Drive time varies by destination and base gate.</p></article><article><h3>Which rental is best for a cycling trip?</h3><p><a href=\"/tandem-trails-retreat-xenia\">Tandem-Trails Retreat</a> has direct bike-path access. <a href=\"/cottage-damore-miamisburg\">Cottage d\u2019Amore</a> is about half a mile from the Great Miami River Trail.</p></article><article><h3>Do you accommodate corporate, military and relocation stays?</h3><p>Yes. Review our <a href=\"/corporate-military-relocation-stays\">corporate, military and relocation guide</a>, then contact Renee about dates and stay requirements.</p></article><article><h3>Can I book these homes directly?</h3><p>Yes. Each property page links to its secure OwnerRez availability and booking form, allowing you to check dates and book directly.</p></article></div>';\nhost.appendChild(s);\nvar q=[\n[\"Which home works best for a larger group?\",\"Deer Bluff Landing sleeps up to 10 guests, while Koi House of Kettering sleeps up to 8. Both offer game and entertainment spaces.\"],\n[\"Which homes are convenient to Wright-Patterson AFB and the Air Force Museum?\",\"Meadow Run Retreat, Deer Bluff Landing and Koi House of Kettering are practical options. Drive time varies by destination and base gate.\"],\n[\"Which rental is best for a cycling trip?\",\"Tandem-Trails Retreat has direct bike-path access. Cottage d\u2019Amore is about half a mile from the Great Miami River Trail.\"],\n[\"Do you accommodate corporate, military and relocation stays?\",\"Yes. Dayton Area Stays offers furnished homes for corporate, military and relocation stays, subject to availability and stay requirements.\"],\n[\"Can I book these homes directly?\",\"Yes. Each property page links to its secure OwnerRez availability and booking form.\"]\n];\nvar js=document.createElement(\"script\");js.type=\"application/ld+json\";js.id=\"dayton-trip-fit-schema\";js.textContent=JSON.stringify({\"@context\":\"https://schema.org\",\"@type\":\"FAQPage\",\"mainEntity\":q.map(function(x){return{\"@type\":\"Question\",\"name\":x[0],\"acceptedAnswer\":{\"@type\":\"Answer\",\"text\":x[1]}}})});document.head.appendChild(js);\n}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",run);else run();\n})();\n});");
+
+__dasRun("dayton-airbnbs-verified-review-sections-script","window.dasAfterInitialLoad(function(){\n(function(){\nvar reviews=window.DAS?DAS.reviewMap():{};\nfunction updateCounts(){\nvar root=document.querySelector('main');if(!root)return;\nvar walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement&&!n.parentElement.closest('script,style,textarea,iframe')&&/Airbnb |Vrbo |Top 10%|top 10% home/.test(n.nodeValue||'')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),node;\nvar refresh=s=>s.replace(/Airbnb 4\\.92 \\((?:102|104|105) reviews\\)/g,'Airbnb 4.92 (106 reviews)').replace(/Airbnb 4\\.(?:95|96) \\((?:19|23) reviews\\)/g,'Airbnb 4.96 (25 reviews)').replace(/Airbnb 4\\.94 \\(35 reviews\\)/g,'Airbnb 4.95 (38 reviews)').replace(/Airbnb 4\\.(?:92|93) \\((?:62|69) reviews\\)/g,'Airbnb 4.92 (74 reviews)').replace(/Airbnb 4\\.94 \\((?:86|88) reviews\\)/g,'Airbnb 4.93 (90 reviews)').replace(/Vrbo 9\\.8\\/10 \\(35 reviews\\)/g,'Vrbo 9.8/10 (38 reviews)').replace(/Vrbo 10\\.0\\/10 \\(5 reviews\\)/g,'Vrbo 10.0/10 (6 reviews)').replace(/Vrbo 9\\.4\\/10 \\(9 reviews\\)/g,'Vrbo 9.8/10 (17 reviews)').replace(/Vrbo 10\\.0\\/10 \\(30 reviews\\)/g,'Vrbo 10.0/10 (38 reviews)').replace(/Airbnb 4\\.92\\/5 \u00b7 105 verified reviews/g,'Airbnb 4.92/5 \u00b7 106 verified reviews').replace(/Airbnb 4\\.96\\/5 \u00b7 23 verified reviews/g,'Airbnb 4.96/5 \u00b7 25 verified reviews').replace(/Airbnb 4\\.94\\/5 \u00b7 88 verified reviews/g,'Airbnb 4.93/5 \u00b7 90 verified reviews').replace(/Top 10%/g,'Top 5%').replace(/top 10% home/g,'top 5% home').replace(/Airbnb ratings checked October 14, 2026/g,'Airbnb ratings checked October 18, 2026').replace(/Airbnb ([\\d.]+) \\(\\d+ reviews?\\)/g,'Airbnb verified reviews \u00b7 $1/5').replace(/Vrbo ([\\d.]+)\\/10 \\(\\d+ reviews?\\)/g,function(_,score){return 'Vrbo verified reviews \u00b7 '+(Number(score)/2).toFixed(2)+'/5';});\nwhile((node=walker.nextNode())){var next=refresh(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next;}\n}\nfunction addReview(){\nvar path=location.pathname.replace(/\\/$/,\"\")||\"/\";\nvar r=reviews[path];\nif(!r||document.getElementById(\"dayton-guest-review\"))return;\nvar headings=Array.prototype.slice.call(document.querySelectorAll(\"main h2\"));\nvar target=headings.find(function(h){return /Comfortable space for your stay/i.test(h.textContent||\"\");});\nif(!target)return;\nvar section=document.createElement(\"section\");\nsection.id=\"dayton-guest-review\";\nsection.className=\"dayton-guest-review\";\nsection.setAttribute(\"aria-labelledby\",\"dayton-review-heading\");\nvar h=document.createElement(\"h2\");h.id=\"dayton-review-heading\";h.textContent=\"What guests appreciate\";\nvar rating=document.createElement(\"p\");rating.className=\"review-rating\";rating.textContent=r.rating;\nvar summary=document.createElement(\"p\");summary.className=\"review-summary\";summary.textContent=r.summary;\nvar source=document.createElement(\"p\");source.className=\"review-source\";\nvar link=document.createElement(\"a\");link.href=r.url;link.target=\"_blank\";link.rel=\"noopener noreferrer\";link.textContent=\"Read verified reviews on Airbnb\";\nvar checked=document.createElement(\"span\");checked.className=\"review-checked\";checked.textContent=\"Airbnb ratings checked October 18, 2026\";\nsource.appendChild(link);source.appendChild(checked);\nsection.appendChild(h);section.appendChild(rating);section.appendChild(summary);section.appendChild(source);\ntarget.parentNode.insertBefore(section,target);\n}\nfunction run(){updateCounts();addReview();}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",run);else run();\n\n})();\n});");
+
+__dasRun("dayton-airbnbs-property-comparison-script","window.dasAfterInitialLoad(function(){\n(function(){\nfunction addComparison(){\nif(location.pathname.replace(/\\/$/,\"\")!==\"/properties\"||document.getElementById(\"dayton-property-comparison\"))return;\nvar target=Array.prototype.slice.call(document.querySelectorAll(\"main h2\")).find(function(h){return /Search all available homes/i.test(h.textContent||\"\");});\nif(!target)return;\nvar section=document.createElement(\"section\");\nsection.id=\"dayton-property-comparison\";\nsection.className=\"dayton-property-comparison\";\nsection.setAttribute(\"aria-labelledby\",\"dayton-comparison-heading\");\nsection.innerHTML='<h2 id=\"dayton-comparison-heading\">Compare our Dayton-area vacation rentals</h2><p class=\"comparison-intro\">Find your fit, then select a home to see photos and availability.</p><div class=\"dayton-comparison-wrap\"><table class=\"dayton-comparison-table\"><thead><tr><th>Property</th><th>Location</th><th>Bedrooms</th><th>Bathrooms</th><th>Sleeps</th><th>Beds</th><th>Parking</th><th>Standout feature</th></tr></thead><tbody>'+(window.DAS?DAS.comparisonRows():'')+'</tbody></table></div>';\ntarget.parentNode.insertBefore(section,target);\n}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",addComparison);else addComparison();\n\n})();\n});");
+
+__dasRun("dayton-airbnbs-entity-linker","window.dasAfterInitialLoad(function(){\n(function(){\nfunction linkEntities(){\nArray.prototype.slice.call(document.querySelectorAll('script[type=\"application/ld+json\"]')).forEach(function(s){\nif(s.id===\"dayton-airbnbs-entity-schema\")return;\ntry{\nvar d=JSON.parse(s.textContent||\"\");\nif(d&&d[\"@type\"]===\"VacationRental\"){\nif(!d[\"@id\"])d[\"@id\"]=(d.url||location.href)+\"#vacation-rental\";\nd.provider={\"@id\":\"https://www.daytonareastays.com/#organization\"};\nd.brand={\"@id\":\"https://www.daytonareastays.com/#organization\"};\ns.textContent=JSON.stringify(d);\n}\n}catch(e){}\n});\n}\nif(document.readyState===\"loading\")document.addEventListener(\"DOMContentLoaded\",linkEntities);else linkEntities();\n\n})();\n});");
+
+__dasRun("dayton-deferred-map-library","\nif([\"/properties\",\"/tandem-trails-retreat-xenia\",\"/miamisburg-bike-trail-lodging\"].indexOf(location.pathname.replace(/\\/$/,\"\"))!==-1){\n(function () {\n \u00a0'use strict';\n \u00a0var leafletPromise;\n \u00a0function asset(kind, urls, index) {\n \u00a0 \u00a0return new Promise(function (resolve, reject) {\n \u00a0 \u00a0 \u00a0if (index >= urls.length) { reject(new Error('Map library unavailable')); return; }\n \u00a0 \u00a0 \u00a0var node = document.createElement(kind === 'script' ? 'script' : 'link');\n \u00a0 \u00a0 \u00a0var done = false;\n \u00a0 \u00a0 \u00a0var timer = setTimeout(fail, 8000);\n \u00a0 \u00a0 \u00a0function fail() {\n \u00a0 \u00a0 \u00a0 \u00a0if (done) return;\n \u00a0 \u00a0 \u00a0 \u00a0done = true; clearTimeout(timer); node.remove();\n \u00a0 \u00a0 \u00a0 \u00a0asset(kind, urls, index + 1).then(resolve, reject);\n \u00a0 \u00a0  }\n \u00a0 \u00a0 \u00a0node.onload = function () { if (!done) { done = true; clearTimeout(timer); resolve(); } };\n \u00a0 \u00a0 \u00a0node.onerror = fail;\n \u00a0 \u00a0 \u00a0if (kind === 'script') { node.src = urls[index]; node.async = true; }\n \u00a0 \u00a0 \u00a0else { node.rel = 'stylesheet'; node.href = urls[index]; }\n \u00a0 \u00a0 \u00a0document.head.appendChild(node);\n \u00a0  });\n  }\n \u00a0function library() {\n \u00a0 \u00a0if (!leafletPromise) {\n \u00a0 \u00a0 \u00a0var roots = ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.'];\n \u00a0 \u00a0 \u00a0leafletPromise = Promise.all([\n \u00a0 \u00a0 \u00a0 \u00a0asset('style', roots.map(function (s) { return s + 'css'; }), 0),\n \u00a0 \u00a0 \u00a0 \u00a0window.L ? Promise.resolve() : asset('script', roots.map(function (s) { return s + 'js'; }), 0)\n \u00a0 \u00a0  ]).catch(function (error) { leafletPromise = null; throw error; });\n \u00a0  }\n \u00a0 \u00a0return leafletPromise;\n  }\n \u00a0window.dasWhenMapVisible = function (id, initialize) {\n \u00a0 \u00a0function observe() {\n \u00a0 \u00a0 \u00a0var element = document.getElementById(id);\n \u00a0 \u00a0 \u00a0if (!element || element.dataset.dasLazyMap) return;\n \u00a0 \u00a0 \u00a0element.dataset.dasLazyMap = 'waiting';\n \u00a0 \u00a0 \u00a0function start() {\n \u00a0 \u00a0 \u00a0 \u00a0if (element.dataset.dasLazyMap === 'loading' || element.dataset.dasLazyMap === 'ready') return;\n \u00a0 \u00a0 \u00a0 \u00a0element.dataset.dasLazyMap = 'loading';\n \u00a0 \u00a0 \u00a0 \u00a0element.setAttribute('aria-busy', 'true');\n \u00a0 \u00a0 \u00a0 \u00a0element.textContent = 'Loading map\u2026';\n \u00a0 \u00a0 \u00a0 \u00a0library().then(function () {\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.textContent = '';\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0initialize();if(id==='dayton-area-map'&&window.DAS&&DAS.addMissingMapPins)DAS.addMissingMapPins(element);\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.dataset.dasLazyMap = 'ready';\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.setAttribute('aria-busy', 'false');\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0if (window.ResizeObserver && element._dasMap) {\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0 \u00a0new ResizeObserver(function () { element._dasMap.invalidateSize({ pan: false }); }).observe(element);\n \u00a0 \u00a0 \u00a0 \u00a0  }\n \u00a0 \u00a0 \u00a0  }).catch(function () {\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.dataset.dasLazyMap = 'error';\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.setAttribute('aria-busy', 'false');\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.textContent = 'The map could not load. ';\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0var retry = document.createElement('button');\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0retry.type = 'button'; retry.textContent = 'Retry map';\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0retry.addEventListener('click', start);\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0element.appendChild(retry);\n \u00a0 \u00a0 \u00a0  });\n \u00a0 \u00a0  }\n \u00a0 \u00a0 \u00a0if (window.IntersectionObserver) {\n \u00a0 \u00a0 \u00a0 \u00a0var observer = new IntersectionObserver(function (entries) {\n \u00a0 \u00a0 \u00a0 \u00a0 \u00a0if (entries.some(function (entry) { return entry.isIntersecting; })) { observer.disconnect(); start(); }\n \u00a0 \u00a0 \u00a0  }, { rootMargin: '300px 0px' });\n \u00a0 \u00a0 \u00a0 \u00a0observer.observe(element);\n \u00a0 \u00a0  } else start();\n \u00a0  }\n \u00a0 \u00a0if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe, { once: true });\n \u00a0 \u00a0else observe();\n  };\n})();\n\n}\n");
+
+__dasRun("das-koi-hosted-image-20261019","\n(function(){'use strict';var broken='0c4b40c0-ef0e-463e-ae48-15d4c5f927d3.jpeg',replacement=\"https://static1.squarespace.com/static/6aa9b14fe350cc7e9077a574/t/6ad627a04537e87953157484/1792419744595/fast-0c4b40c0-ef0e-463e-ae48-15d4c5f927d3.webp\";function repair(root){if(!root||root.nodeType!==1&&root.nodeType!==9)return;var imgs=root.tagName==='IMG'?[root]:root.querySelectorAll('img');Array.prototype.forEach.call(imgs,function(img){if((img.getAttribute('src')||'').indexOf(broken)<0&&(img.getAttribute('data-src')||'').indexOf(broken)<0)return;img.removeAttribute('srcset');img.removeAttribute('data-srcset');img.setAttribute('src',replacement);if(img.hasAttribute('data-src'))img.setAttribute('data-src',replacement);});}repair(document);var observer=new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(repair);});});observer.observe(document.documentElement,{childList:true,subtree:true});function done(){repair(document);observer.disconnect();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',done,{once:true});else done();window.addEventListener('load',function(){repair(document);},{once:true});})();\n");
+
+__dasRun("das-upcoming-events-20261026","(function(){'use strict';if(location.pathname.replace(/\\/$/,'')!=='/dayton-area-guide')return;function refresh(){var root=document.getElementById('dayton-guest-events');if(!root)return;var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),date={};parts.forEach(function(p){date[p.type]=p.value;});var today=date.year+'-'+date.month+'-'+date.day;if(root.dataset.filteredDay===today)return;root.dataset.filteredDay=today;var cutoff=new Date(Date.UTC(Number(date.year),Number(date.month)-1,Number(date.day)+9)).toISOString().slice(0,10);root.querySelectorAll('.dge-event[data-end]').forEach(function(el){var end=el.getAttribute('data-end'),start=el.getAttribute('data-start');el.hidden=end<today||!!start&&start>cutoff;});root.querySelectorAll('details').forEach(function(group){var count=group.querySelectorAll('.dge-event:not([hidden])').length,badge=group.querySelector('.dge-count');if(badge)badge.textContent=count+' event'+(count===1?'':'s');group.hidden=count===0;});var range=root.querySelector('.dge-range'),year=range&&(range.textContent.match(/20\\d{2}/)||[])[0];if(year==='2026'){root.querySelectorAll('.dge-also a').forEach(function(a){var text=a.textContent,end=a.getAttribute('data-end');if(!end){if(text.indexOf('SALEM: Blood To Drink')===0&&text.indexOf('14\u201325')>-1)end='2026-10-25';else if(text.indexOf('The Stinky Cheese Man')===0&&text.indexOf('13\u201324')>-1)end='2026-10-24';else if(text.indexOf('Something Rotten!')===0&&text.indexOf('Nov. 8')>-1)end='2026-11-08';if(end)a.setAttribute('data-end',end);}if(end){a.hidden=end<today;if(a.nextElementSibling&&a.nextElementSibling.tagName==='BR')a.nextElementSibling.hidden=a.hidden;}});}var also=root.querySelector('.dge-also');if(also)also.hidden=!also.querySelector('a:not([hidden])');if(!root.querySelector('.dge-event:not([hidden])')&&!root.querySelector('.dge-also a:not([hidden])')&&!root.querySelector('.dge-empty')){var p=document.createElement('p');p.className='dge-empty';p.innerHTML='New event selections are being refreshed. <a href=\"https://www.daytonlive.org/events/\" target=\"_blank\" rel=\"noopener noreferrer\">See the current Dayton Live calendar \u2197</a>';root.appendChild(p);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});setInterval(refresh,60000);})();");
+
+__dasRun("das-link-policy-20261029","\n(function(){\n'use strict';\nvar homes=window.DAS?DAS.paths():['/cottage-damore-miamisburg','/deer-bluff-landing-huber-heights','/koi-house-kettering','/meadow-run-retreat','/tandem-trails-retreat-xenia'];\nfunction path(p){return p.replace(/[/]$/,'')||'/';}\nfunction apply(a){\n if(!a||!a.matches('a[href]')||a.hasAttribute('download'))return;\n var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}\n if(!/^https?:$/.test(u.protocol))return;\n var internal=[location.hostname,'www.daytonareastays.com','daytonareastays.com'].indexOf(u.hostname)!==-1;\n var samePage=internal&&path(u.pathname)===path(location.pathname)&&u.search===location.search;\n var ownerrez=u.hostname==='ownerrez.com'||u.hostname.endsWith('.ownerrez.com');\n var propertyPage=homes.indexOf(path(location.pathname))!==-1;\n var newTab=!samePage&&!(ownerrez&&propertyPage)&&(!internal||homes.indexOf(path(u.pathname))!==-1);\n var target=newTab?'_blank':'_self';\n if(a.getAttribute('target')!==target)a.setAttribute('target',target);\n if(newTab&&!a.relList.contains('noopener'))a.relList.add('noopener');\n}\nfunction scan(root){if(root.nodeType!==1&&root.nodeType!==9)return;if(root.matches&&root.matches('a[href]'))apply(root);root.querySelectorAll('a[href]').forEach(apply);}\nfunction init(){scan(document);new MutationObserver(function(records){records.forEach(function(r){if(r.type==='attributes')apply(r.target);else r.addedNodes.forEach(scan);});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','target']});}\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();\nfunction prepare(e){var el=e.target;apply(el&&el.closest?el.closest('a[href]'):null);}\ndocument.addEventListener('click',prepare,true);document.addEventListener('auxclick',prepare,true);\n})();\n");
+
+__dasRun("das-koi-primary-photo-20261029","\n(function(){\n'use strict';\nvar photo='https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium';\nvar cards='.dayton-property-card,.cmr-property-tile,.das-lodging-tile,.sp-stay-tile,.ds-card,.wk-stay-tile,.rd-stay-tile,.das-stay-tile,.mini-stay,.closing-home';\nfunction update(img){\n if(!img||img.tagName!=='IMG'||img.closest('.gallery-slide'))return;\n var card=img.closest(cards);if(!card)return;\n var koi=/koi/i.test(img.alt)||Array.from(card.querySelectorAll('a[href]')).some(function(a){try{return new URL(a.href,location.href).pathname.replace(/[/]$/,'')==='/koi-house-kettering';}catch(e){return false;}});\n if(!koi)return;\n img.setAttribute('data-das-optimized','1');\n img.removeAttribute('srcset');img.removeAttribute('data-srcset');\n if(img.getAttribute('src')!==photo)img.setAttribute('src',photo);\n ['data-src','data-image'].forEach(function(a){if(img.hasAttribute(a)&&img.getAttribute(a)!==photo)img.setAttribute(a,photo);});\n if(img.alt!=='Full Kitchen with Eat-in Counter at Koi House of Kettering')img.alt='Full Kitchen with Eat-in Counter at Koi House of Kettering';\n img.decoding='async';\n}\nfunction scan(root){if(root.nodeType!==1&&root.nodeType!==9)return;if(root.tagName==='IMG')update(root);root.querySelectorAll('img').forEach(update);}\nfunction init(){scan(document);new MutationObserver(function(records){records.forEach(function(r){if(r.type==='attributes')update(r.target);else r.addedNodes.forEach(scan);});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset','data-src','data-srcset','data-image']});}\nif(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();\nwindow.addEventListener('load',function(){scan(document);},{once:true});\n})();\n");
