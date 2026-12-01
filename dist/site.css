@@ -314,3 +314,15 @@ main .property-detail .property-gallery{max-width:840px!important;width:100%;mar
 #das-property-home-strip a:focus-visible{outline:3px solid #315f70;outline-offset:3px}
 #das-property-home-strip a:hover{box-shadow:0 3px 12px #18224120}
 @media(max-width:767px){#das-property-home-strip{padding-top:32px}#das-property-home-strip .das-home-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#das-property-home-strip a.das-home-card:last-child{grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}#das-property-home-strip a.das-home-card img{height:90px}}
+
+/* src/site-extra.css */
+/* Site-wide additions (added after all original CSS so they win). */
+/* "Explore all our Dayton-area homes" strip: 3 homes per row on desktop (6 homes = 3 + 3). */
+@media (min-width:768px){
+  #das-property-home-strip .das-home-row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin-left:auto;margin-right:auto}
+  #das-property-home-strip a.das-home-card img{height:130px}
+}
+/* Phones: 2 per row; the old rule centered a lone 5th home, which no longer applies with 6. */
+@media (max-width:767px){
+  #das-property-home-strip .das-home-row a.das-home-card:last-child{grid-column:auto;width:auto;justify-self:stretch}
+}

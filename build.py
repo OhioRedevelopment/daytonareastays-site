@@ -92,6 +92,7 @@ def build():
     privacy = re.search(r'<div id="das-privacy-link".*?</div>', footer, re.S).group(0)
 
     out = ROOT / "dist"; out.mkdir(exist_ok=True)
+    css.append("/* src/site-extra.css */\n" + read("src/site-extra.css"))
     (out / "site.css").write_text("\n".join(css), encoding="utf-8")
     (out / "head.js").write_text("\n".join(head_js), encoding="utf-8")
     (out / "foot.js").write_text("\n".join(foot_js), encoding="utf-8")

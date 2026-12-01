@@ -136,12 +136,12 @@ window.DAS_HOMES = [
     path: "/the-arbor-hideaway-west-carrollton",
     name: "The Arbor Hideaway",
     shortName: "The Arbor Hideaway",
-    city: "Miami Township",
+    city: "West Carrollton",
     postalCity: "West Carrollton",
     zip: "45449",
     /* Approximate (neighborhood-level) location near Cox Arboretum, for privacy. */
     lat: 39.652, lng: -84.228,
-    mapPin: { lat: 39.652, lng: -84.228, label: "Miami Township, near Cox Arboretum" },
+    mapPin: { lat: 39.652, lng: -84.228, label: "West Carrollton, near Cox Arboretum" },
     bedrooms: 4, bathrooms: 3, sleeps: 8,
     beds: "2 kings · 2 queens · 1 single (kids’ room)",
     bedroomsNote: "4 bedrooms + kids’ room",
@@ -245,6 +245,20 @@ window.DAS_HOMES = [
     else if (p === '/properties') { gallery = document.querySelector('main .dayton-property-gallery'); build = propertiesCard; }
     if (!gallery) return;
     DAS.homes.forEach(function (h) { if (!shown(gallery, h)) gallery.insertAdjacentHTML('beforeend', build(h)); });
+    if (build === homeCard) evenUp(gallery);
+  }
+  /* A home with no Google link has one less row of booking links, which pulled its ratings and city line
+     up out of line with the other cards. Give generated cards' booking area and rating row the same height as the tallest ones. */
+  function evenUp(gallery) {
+    function match(sel) {
+      var els = gallery.querySelectorAll('.dayton-property-card ' + sel), max = 0, i;
+      for (i = 0; i < els.length; i++) if (els[i].closest('[data-das-generated]')) els[i].style.minHeight = '';
+      for (i = 0; i < els.length; i++) max = Math.max(max, els[i].offsetHeight);
+      for (i = 0; i < els.length; i++) if (els[i].closest('[data-das-generated]') && els[i].offsetHeight < max) els[i].style.minHeight = max + 'px';
+    }
+    function run() { match('.dayton-booking-choices'); match('.dayton-rating-row'); }
+    run(); setTimeout(run, 600); window.addEventListener('load', run);
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
   }
   DAS.addMissingMapPins = function (element) {
     var map = element && element._dasMap, L = window.L;

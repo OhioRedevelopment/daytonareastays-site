@@ -1,0 +1,10 @@
+/* Site-wide additions (added after all original CSS so they win). */
+/* "Explore all our Dayton-area homes" strip: 3 homes per row on desktop (6 homes = 3 + 3). */
+@media (min-width:768px){
+  #das-property-home-strip .das-home-row{grid-template-columns:repeat(3,minmax(0,1fr));max-width:900px;margin-left:auto;margin-right:auto}
+  #das-property-home-strip a.das-home-card img{height:130px}
+}
+/* Phones: 2 per row; the old rule centered a lone 5th home, which no longer applies with 6. */
+@media (max-width:767px){
+  #das-property-home-strip .das-home-row a.das-home-card:last-child{grid-column:auto;width:auto;justify-self:stretch}
+}
