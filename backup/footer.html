@@ -1,0 +1,202 @@
+<script id="dayton-home-host-position-script">
+(function(){function moveHostButton(){var path=location.pathname.replace(/\/$/,"")||"/";if(path!=="/"&&path!=="/home")return;var section=document.querySelector('section[data-section-id="6aa9b1df0fbc1565aa8098b1"]');if(!section)return;var button=section.querySelector(".fe-block-6469bef4f68973ea6d37");var stack=section.querySelector(".fe-block-yui_3_17_2_1_1789606215877_3236 .sqs-stack-container");if(button&&stack&&button.parentElement!==stack)stack.appendChild(button);}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",moveHostButton);else moveHostButton();window.addEventListener("load",moveHostButton);})();
+</script>                       
+
+    
+
+    
+
+</script><script id="dayton-airbnbs-remove-visible-css-fragment">
+(function(){function cleanVisibleCssFragment(){var site=document.getElementById("siteWrapper");if(!site)return;var n=site.previousSibling;while(n){var prev=n.previousSibling;if(n.nodeType===3&&/content-wrapper\{margin-bottom:-24px!important/.test(n.nodeValue||""))n.remove();n=prev;}}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",cleanVisibleCssFragment);else cleanVisibleCssFragment();window.addEventListener("load",cleanVisibleCssFragment);})();
+</script>
+
+
+<script id="das-guest-improvements-20261014-script">
+(function(){
+'use strict';
+var facts={
+  "/cottage-damore-miamisburg": {
+    "name": "Cottage d’Amore",
+    "capacity": "3 bedrooms · 2 bathrooms · Sleeps 6",
+    "beds": "1 king · 1 queen · 1 double",
+    "features": [
+      "Private patio and BBQ grill",
+      "Walkable downtown Miamisburg"
+    ]
+  },
+  "/deer-bluff-landing-huber-heights": {
+    "name": "Deer Bluff Landing",
+    "capacity": "4 bedrooms · 2.5 bathrooms · Sleeps 10",
+    "beds": "2 kings · 3 queens",
+    "features": [
+      "Arcade game room and air hockey",
+      "Private movie theater"
+    ]
+  },
+  "/koi-house-kettering": {
+    "name": "Koi House of Kettering",
+    "capacity": "4 bedrooms · 2 bathrooms · Sleeps 8",
+    "beds": "2 kings · 1 queen · 1 queen Murphy bed",
+    "features": [
+      "Arcade game room and kids’ playroom",
+      "Private theater and massage chair"
+    ]
+  },
+  "/meadow-run-retreat": {
+    "name": "Meadow Run Retreat",
+    "capacity": "3 bedrooms · 1 bathroom · Sleeps 6",
+    "beds": "1 king · 1 queen · 1 double",
+    "features": [
+      "Private hot tub",
+      "Fire pit and wooded yard"
+    ]
+  },
+  "/tandem-trails-retreat-xenia": {
+    "name": "Tandem-Trails Retreat",
+    "capacity": "2 bedrooms · 1 bathroom · Sleeps 4",
+    "beds": "1 king · 2 twins",
+    "features": [
+      "Direct bike-trail access",
+      "Fire pit and BBQ grill"
+    ]
+  }
+};
+var path=location.pathname.replace(/\/$/,'')||'/';
+function el(tag,text){var e=document.createElement(tag);if(text)e.textContent=text;return e;}
+function addStayDetails(){
+var f=facts[path],host=document.querySelector('main .property-detail');
+if(!f||!host||document.getElementById('das-stay-details'))return;
+var book=host.querySelector('a[href*="app.ownerrez.com/widgets/"]');if(!book)return;
+var d=el('details');d.id='das-stay-details';d.className='das-stay-details';d.open=true;d.appendChild(el('summary','Home at a glance'));
+var ul=el('ul');[f.capacity,f.beds].concat(f.features,['Full kitchen · Wi-Fi','Free on-site parking']).filter(Boolean).forEach(function(t){ul.appendChild(el('li',t));});d.appendChild(ul);
+var actions=host.querySelector('.property-top-actions');if(actions)actions.insertAdjacentElement('afterend',d);else host.appendChild(d);
+var bar=el('nav');bar.className='das-mobile-booking';bar.setAttribute('aria-label','Quick availability');bar.appendChild(el('span',f.name));var cta=el('a','Check dates');cta.href=book.href;cta.dataset.dasLocation='mobile_sticky';cta.dataset.bookingChannel='direct';bar.appendChild(cta);document.body.appendChild(bar);
+}
+var guides={
+'/places-to-stay-near-cedarville-university':{title:'Choose a home for your Cedarville visit',items:[['Tandem-Trails in Xenia','/tandem-trails-retreat-xenia','Sleeps 4 with a king bed and two twins; approximately 10 miles from campus.'],['Meadow Run in Beavercreek','/meadow-run-retreat','Sleeps 6 with three bedrooms for families who need more room.']],official:[['Cedarville campus visits','https://www.cedarville.edu/admissions/visit']]},
+'/stay-near-air-force-museum':{title:'Choose a home for your museum visit',items:[['Meadow Run Retreat','/meadow-run-retreat','Sleeps 6; three bedrooms, a kitchen and private hot tub.'],['Koi House of Kettering','/koi-house-kettering','Sleeps 8; theater, games and a children’s playroom.'],['Deer Bluff Landing','/deer-bluff-landing-huber-heights','Sleeps 10; five beds, an arcade and a private movie room.']]},
+'/stay-near-wright-patterson-afb':{title:'Choose a home for your base visit',items:[['Meadow Run Retreat','/meadow-run-retreat','Three bedrooms and free on-site parking for up to six guests.'],['Deer Bluff Landing','/deer-bluff-landing-huber-heights','Four bedrooms and space for up to ten guests.']],note:'Confirm your base destination, gate access and commute before choosing a home. Longer-stay availability and terms require confirmation.'},
+};
+function addGuideDetails(){var g=guides[path],main=document.querySelector('main article');if(!g||!main||document.getElementById('das-guide-details'))return;var d=el('details');d.id='das-guide-details';d.className='das-stay-details';d.appendChild(el('summary',g.title));var ul=el('ul');g.items.forEach(function(row){var li=el('li'),a=el('a',row[0]);a.href=row[1];li.appendChild(a);li.appendChild(document.createTextNode(' — '+row[2]));ul.appendChild(li);});d.appendChild(ul);if(g.note)d.appendChild(el('p',g.note));(g.official||[]).forEach(function(row){var p=el('p'),a=el('a',row[0]);a.href=row[1];a.target='_blank';a.rel='noopener';p.appendChild(a);d.appendChild(p);});var title=main.querySelector('h1');if(title){var intro=title.nextElementSibling; (intro||title).insertAdjacentElement('afterend',d);}else main.appendChild(d);}
+function forwardIntent(a){var here=new URL(location.href),to=new URL(a.href);['or_arrival','or_departure','or_guests','or_adults','or_children','or_pets'].forEach(function(k){var v=here.searchParams.get(k);if(v&&(/date|arrival|departure/.test(k)?/^\d{4}-\d{2}-\d{2}$/.test(v):/^\d{1,2}$/.test(v)))to.searchParams.set(k,v);});a.href=to.href;}
+function listen(){document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var u;try{u=new URL(a.href);}catch(_){return;}var booking=u.hostname==='app.ownerrez.com'&&u.pathname.indexOf('/widgets/')===0;var search=u.origin===location.origin&&u.pathname==='/properties'&&(/avail|dates|stay/i.test(a.textContent)||u.hash==='#available-homes');if(booking)forwardIntent(a);var choices=a.closest('[data-booking-choices]'),channel=a.dataset.bookingChannel;if(channel&&/^(direct|google|airbnb|vrbo)$/.test(channel)&&typeof window.gtag==='function'){window.gtag('event','booking_channel_click',{property_slug:choices?choices.dataset.bookingChoices.replace(/^\//,''):(facts[path]?path.slice(1):'portfolio'),booking_channel:channel,page_path:location.pathname,link_location:a.dataset.dasLocation||'page',measurement_version:'20261024',transport_type:'beacon'});}if((booking||search)&&typeof window.gtag==='function'){window.gtag('event',booking?'booking_link_click':'availability_search_open',{property_slug:choices?choices.dataset.bookingChoices.replace(/^\//,''):(facts[path]?path.slice(1):'portfolio'),page_path:location.pathname,link_location:a.dataset.dasLocation||'page',transport_type:'beacon'});}},false);}
+function run(){addStayDetails();addGuideDetails();}
+listen();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();window.addEventListener('load',run,{once:true});
+})();
+</script>
+<!-- Consistent action labels and planning links — October 15, 2026 -->
+<script>
+(function(){
+var bookingHomes={"/cottage-damore-miamisburg":{"name":"Cottage d’Amore","direct":"https://app.ownerrez.com/widgets/dd5860016a534600b0750bad1813d210?view=form&propertyKey=560f48b335de454fa5ac0045035c7911","airbnb":"https://www.airbnb.com/rooms/862457541449175550","vrbo":"https://www.vrbo.com/2975631?dateless=true","google":"https://www.google.com/travel/hotels/entity/CgoQt-Ca6Mvd7pVIEAI=/overview?g2lb=43807868"},"/deer-bluff-landing-huber-heights":{"name":"Deer Bluff Landing","direct":"https://app.ownerrez.com/widgets/cc4b531e5ece44579113c6f9f966e274?view=form&propertyKey=64767e61db4643a99ee95ecbe2ed81d7","airbnb":"https://www.airbnb.com/rooms/1676853958728910589","vrbo":"https://www.vrbo.com/5252567?dateless=true","google":"https://www.google.com/travel/hotels/entity/CgsQw4zK4vOfl9T4ARAC/overview?g2lb=43807868"},"/koi-house-kettering":{"name":"Koi House of Kettering","direct":"https://app.ownerrez.com/widgets/2f5fba8834994efba329938691fb8357?view=form&propertyKey=49de42f59c0f4f31bdc15bce51ad6c68","airbnb":"https://www.airbnb.com/rooms/1442120625005240974","vrbo":"https://www.vrbo.com/4644203?dateless=true","google":"https://www.google.com/travel/hotels/entity/CgoQoZzPtJn3-NtJEAI=/overview?g2lb=43807868"},"/meadow-run-retreat":{"name":"Meadow Run Retreat","direct":"https://app.ownerrez.com/widgets/13ffd0de824e40d0be290a63ef161c82?view=form&propertyKey=4c6f0f23e14349d4b70930047924180c","airbnb":"https://www.airbnb.com/rooms/1234381288265927432","vrbo":"https://www.vrbo.com/4172543?dateless=true","google":"https://www.google.com/travel/hotels/entity/CgoQ7J7Q5Pyvl-57EAI=/overview?g2lb=43807868"},"/tandem-trails-retreat-xenia":{"name":"Tandem-Trails Retreat","direct":"https://app.ownerrez.com/widgets/8cd2b30b115346b882533fd97e4353fb?view=form&propertyKey=3e2909564c2842ef9290354d51fa1a88","airbnb":"https://www.airbnb.com/rooms/898815190848249365","vrbo":"https://www.vrbo.com/3492234?dateless=true","google":"https://www.google.com/travel/hotels/entity/CgoQt9e26aKi37osEAI=/overview?g2lb=43807868"}};
+function bookingChoices(slug,where){var f=bookingHomes[slug],wrap=document.createElement('nav');if(!f)return null;wrap.className='dayton-booking-choices';wrap.setAttribute('aria-label','Book '+f.name);wrap.dataset.bookingChoices=slug;[['direct','Book direct & save','No booking fees'],['google','View on Google','Compare rates'],['airbnb','Book on Airbnb',''],['vrbo','Book on Vrbo','']].forEach(function(row){var a=document.createElement('a');a.href=f[row[0]];a.className='dayton-booking-choice'+(row[0]==='direct'?' dayton-booking-choice-direct':'');a.target='_blank';a.rel='noopener noreferrer';a.style.setProperty('background',row[0]==='direct'?'#315f70':'#fff','important');a.style.setProperty('color',row[0]==='direct'?'#fff':'#315f70','important');a.style.setProperty('width','100%','important');a.style.setProperty('max-width','none','important');a.style.setProperty('margin','0','important');a.style.setProperty('min-height','65px','important');a.style.setProperty('display','flex','important');a.style.setProperty('border','1px solid #b8d3cf','important');a.dataset.bookingChannel=row[0];a.dataset.dasLocation=where;a.setAttribute('aria-label',row[1]+' — '+f.name);var label=document.createElement('span');label.textContent=row[1]+' ↗';a.appendChild(label);if(row[2]){var tag=document.createElement('small');tag.textContent=row[2];a.appendChild(tag);}wrap.appendChild(a);});return wrap;}
+function addBookingChoices(){var slug=location.pathname.replace(/\/$/,'')||'/';document.querySelectorAll('.dayton-property-card,.cmr-tile,#guide-local-homes .guide-home').forEach(function(card){if(card.querySelector('[data-booking-choices]'))return;var link=Array.from(card.querySelectorAll('a[href]')).find(function(a){return bookingHomes[new URL(a.href,location.href).pathname];});if(!link)return;var key=new URL(link.href,location.href).pathname,actions=card.querySelector('.dayton-card-actions,.cmr-tile-actions'),host=card.querySelector('.guide-home-content')||card;if(actions)actions.querySelectorAll('a[href*="app.ownerrez.com/widgets/"]').forEach(function(a){a.remove();});host.appendChild(bookingChoices(key,card.classList.contains('guide-home')?'guide_card':'property_card'));});var detail=document.querySelector('main .property-detail');if(bookingHomes[slug]&&detail&&!detail.querySelector('[data-booking-choices]')){var glance=document.getElementById('das-stay-details')||detail.querySelector('.property-top-actions');if(glance)glance.insertAdjacentElement('afterend',bookingChoices(slug,'property_detail'));}}
+function alignPropertyCardTitles(){
+ document.querySelectorAll('.dayton-property-card,.cmr-property-tile,.cmr-tile,#guide-local-homes .guide-home').forEach(function(card){
+  if(card.closest('[data-das-static-cards]'))return;
+  var heading=card.querySelector('h2,h3'),photo=card.querySelector('.dayton-image-wrap,.cmr-image-wrap')||card.querySelector('img');
+  var link=Array.from(card.querySelectorAll('a[href]')).find(function(a){return !a.closest('[data-booking-choices]')&&bookingHomes[new URL(a.href,location.href).pathname];});
+  if(!heading||!photo||!link)return;
+  var row=card.querySelector('.das-card-title-row,.guide-home-title-row');
+  if(!row){row=document.createElement('div');photo.insertAdjacentElement('afterend',row);}
+  row.classList.add('das-card-title-row');
+  row.appendChild(heading);row.appendChild(link);
+  var rowStyles={display:'flex','align-items':'center','justify-content':'center','flex-wrap':'wrap',gap:'8px 12px',width:'100%',margin:'12px 0 10px','text-align':'center'};
+  Object.keys(rowStyles).forEach(function(k){row.style.setProperty(k,rowStyles[k],'important');});
+  heading.style.setProperty('margin','0','important');
+  heading.style.setProperty('font-size','18px','important');
+  heading.style.setProperty('width','auto','important');
+  heading.style.setProperty('flex','0 1 auto','important');
+  heading.style.setProperty('line-height','1.3','important');
+  link.textContent='View this home ↗';link.classList.add('das-card-view');
+  var buttonStyles={height:'24px','min-height':'24px','max-height':'24px',padding:'3px 10px','line-height':'16px','font-size':'13px',width:'auto',margin:'0',display:'inline-flex','align-items':'center','justify-content':'center','box-sizing':'border-box',background:'#315f70',color:'#fff',border:'1px solid #315f70','border-radius':'5px','text-decoration':'none','white-space':'nowrap','font-weight':'600','flex':'0 0 auto'};
+  Object.keys(buttonStyles).forEach(function(k){link.style.setProperty(k,buttonStyles[k],'important');});
+  card.querySelectorAll('.dayton-card-actions,.cmr-tile-actions').forEach(function(actions){if(!actions.children.length)actions.style.setProperty('display','none','important');});
+ });
+}
+function compactActions(){
+ addBookingChoices();
+ alignPropertyCardTitles();
+ document.querySelectorAll('.dayton-card-actions a,.cmr-tile-actions a').forEach(function(a){
+  var current=a.textContent.trim();
+  if(current==='View property details')a.textContent='View details';
+  if(current==='Check availability and book direct')a.textContent='Book direct';
+ });
+ var panel=document.querySelector('#footer-sections .planning-links');
+ if(!panel)return;
+ var labels={'/stay-near-wright-patterson-afb':'Wright-Patterson AFB','/stay-near-air-force-museum':'Air Force Museum','/places-to-stay-near-cedarville-university':'Cedarville University','/xenia-bike-trail-lodging':'Xenia bike trails'};
+ panel.querySelectorAll('.link-grid a').forEach(function(a){var label=labels[a.getAttribute('href')];if(label&&a.textContent!==label)a.textContent=label;});
+ var p=panel.querySelector('p');if(p)p.textContent='Stay close to what brings you here.';
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',compactActions,{once:true});else compactActions();
+window.addEventListener('load',compactActions,{once:true});
+window.addEventListener('mercury:load',compactActions);
+})();
+</script>
+<script id="das-footer-content-width">
+(function(){
+'use strict';
+var frame=0,observer;
+function matchContent(){
+frame=0;
+var main=document.querySelector('main#page')||document.querySelector('main'),footer=document.getElementById('footer-sections');
+if(!main||!footer)return;
+var target=main.querySelector('.da-guide,.property-detail,.seo-guide,.cmr-page,.mbt,#dayton-home-rentals'),width=0;
+if(target){var rect=target.getBoundingClientRect(),style=getComputedStyle(target);width=rect.width-(parseFloat(style.paddingLeft)||0)-(parseFloat(style.paddingRight)||0)-(parseFloat(style.borderLeftWidth)||0)-(parseFloat(style.borderRightWidth)||0);}
+else{var left=Infinity,right=-Infinity;main.querySelectorAll('.fluid-engine>.fe-block').forEach(function(block){var r=block.getBoundingClientRect(),s=getComputedStyle(block);if(r.width>0&&r.height>0&&s.display!=='none'&&s.visibility!=='hidden'&&(block.textContent.trim()||block.querySelector('img,form,video,iframe'))){left=Math.min(left,r.left);right=Math.max(right,r.right);}});if(isFinite(left)&&isFinite(right))width=right-left;}
+if(width>0){width=Math.min(width,footer.parentElement.clientWidth);var value=width.toFixed(2)+'px';if(footer.style.getPropertyValue('--das-footer-content-width')!==value)footer.style.setProperty('--das-footer-content-width',value);}
+if(!observer&&typeof ResizeObserver==='function'){observer=new ResizeObserver(schedule);observer.observe(main);if(target)observer.observe(target);}
+}
+function schedule(){if(!frame)frame=requestAnimationFrame(matchContent);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
+window.addEventListener('load',schedule,{once:true});window.addEventListener('resize',schedule,{passive:true});window.addEventListener('pageshow',schedule);
+})();
+</script>
+<style id="das-property-home-strip-style">
+.property-detail > :has(+ #das-property-home-strip){margin-bottom:0!important}
+#das-property-home-strip{max-width:1040px;width:100%;padding:40px 0 0;margin:0 auto;clear:both;box-sizing:border-box;color:#192843;text-align:center}
+#das-property-home-strip h2{font-size:22px!important;line-height:1.3!important;margin:0 0 16px!important;color:#285f64}
+#das-property-home-strip .das-home-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+#das-property-home-strip a.das-home-card{display:flex;flex-direction:column;min-width:0;margin:0;padding:0;border:1px solid #c6dcda;border-radius:8px;overflow:hidden;background:#fff;color:#192843;text-decoration:none;text-align:center}
+#das-property-home-strip a.das-home-card img{display:block;width:100%;height:100px;aspect-ratio:auto;object-fit:cover;border-radius:0;margin:0}
+#das-property-home-strip .das-home-copy{display:flex;flex:1;flex-direction:column;gap:4px;padding:10px 6px;font-size:12px;line-height:1.4;color:#526075}
+#das-property-home-strip strong{font-size:13px;line-height:1.4;color:#285f64;min-height:36px;display:flex;align-items:center;justify-content:center}
+#das-property-home-strip .das-home-copy span{display:block}
+#das-property-home-strip a:focus-visible{outline:3px solid #315f70;outline-offset:3px}
+#das-property-home-strip a:hover{box-shadow:0 3px 12px #18224120}
+@media(max-width:767px){#das-property-home-strip{padding-top:32px}#das-property-home-strip .das-home-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}#das-property-home-strip a.das-home-card:last-child{grid-column:1/-1;width:calc((100% - 12px)/2);justify-self:center}#das-property-home-strip a.das-home-card img{height:90px}}
+</style>
+<script id="das-property-home-strip-script">
+(function(){'use strict';var homes=[{"alt":"Cottage d’Amore exterior","beds":"3 bedrooms · 2 baths","city":"Miamisburg","href":"/cottage-damore-miamisburg","img":"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp","name":"Cottage d’Amore"},{"alt":"Deer Bluff Landing game room","beds":"4 bedrooms · 2.5 baths","city":"Huber Heights","href":"/deer-bluff-landing-huber-heights","img":"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp","name":"Deer Bluff Landing"},{"alt":"Full Kitchen with Eat-in Counter at Koi House of Kettering","beds":"4 bedrooms · 2 baths","city":"Kettering","href":"/koi-house-kettering","img":"https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium","name":"Koi House"},{"alt":"Kitchen at Meadow Run Retreat","beds":"3 bedrooms · 1 bath","city":"Beavercreek","href":"/meadow-run-retreat","img":"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp","name":"Meadow Run Retreat"},{"alt":"Kitchen at Tandem-Trails Retreat","beds":"2 bedrooms · 1 bath","city":"Xenia","href":"/tandem-trails-retreat-xenia","img":"https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/c453b2cc-beac-44d4-9e4b-93998e0ed294/guide-tandem-kitchen-1000.webp?content-type=image%2Fwebp","name":"Tandem-Trails Retreat"}];
+function run(){var path=location.pathname.replace(/[/]$/,'');if(!homes.some(function(h){return h.href===path;}))return;var containers=document.querySelectorAll('main .sqs-code-container');var host=containers[containers.length-1];if(!host||document.getElementById('das-property-home-strip'))return;var section=document.createElement('section');section.id='das-property-home-strip';section.setAttribute('aria-labelledby','das-property-home-strip-heading');var heading=document.createElement('h2');heading.id='das-property-home-strip-heading';heading.textContent='Explore all our Dayton-area homes';section.appendChild(heading);var row=document.createElement('nav');row.className='das-home-row';row.setAttribute('aria-label','All five Dayton-area vacation rentals');homes.forEach(function(h){var a=document.createElement('a');a.className='das-home-card';a.href=h.href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label','View '+h.name+' in '+h.city);var img=document.createElement('img');img.src=h.img;img.alt=h.alt;img.width=300;img.height=180;img.loading='lazy';img.decoding='async';a.appendChild(img);var copy=document.createElement('span');copy.className='das-home-copy';var title=document.createElement('strong');title.textContent=h.name+' ↗';copy.appendChild(title);[h.city,h.beds].forEach(function(t){var s=document.createElement('span');s.textContent=t;copy.appendChild(s);});a.appendChild(copy);row.appendChild(a);});section.appendChild(row);host.appendChild(section);}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();window.addEventListener('load',run,{once:true});window.addEventListener('mercury:load',run);
+})();
+</script>
+<script id="das-ownerrez-referrer-20261117">(function(){function fix(a){if(a&&/ownerrez\.com/.test(a.href||''))a.rel='noopener';}function all(){document.querySelectorAll('a[href*="ownerrez.com"]').forEach(fix);}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();document.addEventListener('click',function(e){fix(e.target&&e.target.closest&&e.target.closest('a'));},true);})();</script>
+<!-- 2026-11-20: Privacy Policy link on every page (added by Claude, approved by Tony) -->
+<div id="das-privacy-link" style="text-align:center;font-size:13px;padding:14px 0 18px;"><a href="/privacy-policy">Privacy Policy</a></div>
+<!-- 2026-11-20 das-source-carry (Claude, approved by Tony): GA4's cross-domain link code expires after ~2 minutes,
+     so guests who take longer in the OwnerRez booking widget show up as "direct". This remembers where the visitor
+     came from (first page of the visit) and adds it as utm tags to Book links; OwnerRez forwards utm tags to checkout. -->
+<script id="das-source-carry">(function(){
+ try{
+  var K='dasSrc',P=new URLSearchParams(location.search),s=null;
+  try{s=JSON.parse(sessionStorage.getItem(K)||'null');}catch(e){}
+  if(!s){
+   if(P.get('utm_source')){s={source:P.get('utm_source'),medium:P.get('utm_medium')||'',campaign:P.get('utm_campaign')||''};}
+   else if(P.get('gclid')){s={source:'google',medium:'cpc',campaign:''};}
+   else{var r='';try{r=document.referrer?new URL(document.referrer).hostname.replace(/^www\./,''):'';}catch(e){}
+    if(r&&!/daytonareastays\.com$|daytonairbnbs\.com$|ownerrez\.com$/.test(r)){
+     var m=/(^|\.)google\.|bing\.com$|duckduckgo\.com$|yahoo\.com$|ecosia\.org$/.test(r)?'organic':/facebook\.com$|instagram\.com$|fb\.me$|t\.co$|pinterest\.|linkedin\.com$|tiktok\.com$/.test(r)?'social':'referral';
+     var n=r.replace(/^(l|m|lm)\./,'');if(/(^|\.)google\./.test(n))n='google';if(/facebook\.com$|fb\.me$/.test(n))n='facebook';if(/instagram\.com$/.test(n))n='instagram';
+     s={source:n,medium:m,campaign:''};}
+    else{s={source:'',medium:'',campaign:''};}}
+   try{sessionStorage.setItem(K,JSON.stringify(s));}catch(e){}
+  }
+  if(!s||!s.source)return;
+  function tag(a){try{var u=new URL(a.href);if(!/ownerrez\.com$/.test(u.hostname)||u.searchParams.get('utm_source'))return;
+   u.searchParams.set('utm_source',s.source);if(s.medium)u.searchParams.set('utm_medium',s.medium);if(s.campaign)u.searchParams.set('utm_campaign',s.campaign);a.href=u.toString();}catch(e){}}
+  document.addEventListener('mousedown',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a);},true);
+  document.addEventListener('touchstart',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a)tag(a);},{capture:true,passive:true});
+  document.addEventListener('keydown',function(e){if(e.key==='Enter'){var a=document.activeElement&&document.activeElement.closest&&document.activeElement.closest('a[href]');if(a)tag(a);}},true);
+ }catch(e){}
+})();</script>
