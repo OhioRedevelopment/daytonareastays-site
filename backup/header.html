@@ -1,0 +1,781 @@
+<!-- Hide the Sender returning-guest popup for people who arrive from our emails (added Nov 19, 2026) -->
+<script id="das-subscriber-popup-guard">
+(function(){try{
+  var p=new URLSearchParams(location.search);
+  var fromEmail=/email/i.test(p.get('utm_medium')||'')||/sender|newsletter/i.test(p.get('utm_source')||'')||/sender\.net/i.test(document.referrer||'');
+  if(fromEmail){localStorage.setItem('das_subscriber','1');}
+  if(localStorage.getItem('das_subscriber')==='1'){
+    document.cookie='sender_popup_shown_dR6ZLz='+Math.floor(Date.now()/1000)+'; path=/; max-age=31536000; SameSite=Lax';
+  }
+}catch(e){}})();
+</script>
+<!-- Sender.net universal script (forms + Returning guests popup), added Nov 19, 2026 -->
+<script>
+  (function (s, e, n, d, er) {
+    s['Sender'] = er;
+    s[er] = s[er] || function () {
+      (s[er].q = s[er].q || []).push(arguments)
+    }, s[er].l = 1 * new Date();
+    var a = e.createElement(n),
+        m = e.getElementsByTagName(n)[0];
+    a.async = 1;
+    a.src = d;
+    m.parentNode.insertBefore(a, m)
+  })(window, document, 'script', 'https://cdn.sender.net/accounts_resources/universal.js', 'sender');
+  sender('10828af7f81490')
+</script>
+<script id="das-idle-enhancements-20261026">window.dasAfterInitialLoad=function(task){function queue(){if(window.requestIdleCallback)requestIdleCallback(task,{timeout:2000});else setTimeout(task,50);}if(document.readyState==='complete')queue();else window.addEventListener('load',queue,{once:true});};</script>
+<script id="das-performance-and-test-mode-20261018" data-version="20261026">
+(function(){
+ 'use strict';
+ var u=new URL(location.href), flag=u.searchParams.get('das_test'), internal=/\.squarespace\.com$/.test(location.hostname);
+ try { if(flag==='1')localStorage.setItem('das_internal_testing','1'); if(flag==='0')localStorage.removeItem('das_internal_testing'); internal=internal||localStorage.getItem('das_internal_testing')==='1'; }catch(e){internal=internal||flag==='1';}
+ if(flag==='1'||flag==='0'){u.searchParams.delete('das_test');history.replaceState(history.state,'',u.pathname+u.search+u.hash);}
+ document.documentElement.setAttribute('data-das-traffic',internal?'internal':'guest');
+ if(internal){window.dataLayer=window.dataLayer||[];window.gtag=window.gtag||function(){window.dataLayer.push(arguments);};window.gtag('set',{traffic_type:'internal',debug_mode:true});}
+
+var path=location.pathname.replace(/\/$/,'')||'/',home=path==='/'||path==='/home',imageMap=[["136ed5c4-0c89-4eba-8f5f-46fbc8a9377c","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/37a27cb8-d7e6-42a2-8735-d8eb6ad737c9/deer-bluff-game-room-1500.webp?content-type=image%2Fwebp","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/7da431e2-cc44-42ea-962b-25683247dac6/deer-bluff-game-room-800.webp?content-type=image%2Fwebp"],["6dbca6f1-2f8b-4e95-82d5-25367922d58c","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/5ca60799-1b78-4bf3-8743-a487ef653951/koi-green-bedroom-1000.webp?content-type=image%2Fwebp"],["ad8eaf1f-507e-43c0-b369-6afd531954a4","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/19fd0ccd-269d-4289-b01d-1adb7565cae0/dayton-skyline-800.webp?content-type=image%2Fwebp"],["16fee681446b40f6a40168d9faeb76f5","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/0d58af08-436f-4b95-9db0-ec8008c6d516/guide-koi-bedroom-1000.webp?content-type=image%2Fwebp"],["fa277da8372d488dbc447397831001d7","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/c453b2cc-beac-44d4-9e4b-93998e0ed294/guide-tandem-kitchen-1000.webp?content-type=image%2Fwebp"],["7eaa6f306700465f9c5800bf15444a1d-Medium","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp"],["8130ed0b240e49aea8e8ebb8352030b8-Medium","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp"],["b0c81d458ebb4ae6a818c0c40e4ffaae-Medium","https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp"]];
+function preload(url,media,srcset,sizes){var l=document.createElement('link');l.rel='preload';l.as='image';l.href=url;l.fetchPriority='high';if(media)l.media=media;if(srcset)l.imageSrcset=srcset;if(sizes)l.imageSizes=sizes;document.head.appendChild(l);}
+if(home){preload(imageMap[0][2],null,imageMap[0][2]+' 800w, '+imageMap[0][1]+' 1500w','(max-width:767px) 100vw, 600px');}
+if(['/guide','/dayton-area-guide'].indexOf(path)>-1){preload(imageMap[2][2],'(max-width:767px)');preload(imageMap[2][1],'(min-width:768px)');}
+var linkMap={'https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/john-bryan-state-park':'https://www.greenecountyohio.org/things-to-do/outdoors/john-bryan-state-park/','https://ohiodnr.gov/go-and-do/plan-a-visit/find-a-property/great-council-state-park':'https://www.nps.gov/places/great-council-state-park.htm'};
+function optimize(root){if(!root||!root.querySelectorAll)return;var imgs=root.tagName==='IMG'?[root]:root.querySelectorAll('img');Array.prototype.forEach.call(imgs,function(img){if(img.getAttribute('data-das-optimized')==='1')return;var source=(img.getAttribute('src')||'')+' '+(img.getAttribute('data-src')||'');var row=imageMap.find(function(x){return source.indexOf(x[0])>-1||source.indexOf(x[1].split('/').pop().split('?')[0])>-1;});if(!row)return;img.setAttribute('data-das-optimized','1');if(!img.alt){if(row[0]===imageMap[0][0])img.alt='Colorful game room at Deer Bluff Landing in Huber Heights';if(row[0]===imageMap[1][0])img.alt='Green bedroom at Koi House of Kettering';}img.src=row[1];if(img.hasAttribute('data-src'))img.setAttribute('data-src',row[1]);if(img.hasAttribute('data-image'))img.setAttribute('data-image',row[1]);img.removeAttribute('data-srcset');if(row[2]){img.srcset=row[2]+' 800w, '+row[1]+' 1500w';img.sizes=row[0]===imageMap[0][0]?'(max-width:767px) 100vw, 600px':'100vw';}else img.removeAttribute('srcset');if(home&&row[0]===imageMap[0][0]){img.loading='eager';img.setAttribute('fetchpriority','high');}else if(home&&row[0]===imageMap[1][0]||source.indexOf('uc.orez.io')>-1){img.loading='lazy';img.decoding='async';}if(source.indexOf('uc.orez.io')>-1){img.width=600;img.height=400;}});var anchors=root.tagName==='A'?[root]:root.querySelectorAll('a[href*="ohiodnr.gov/"]');Array.prototype.forEach.call(anchors,function(a){var url=a.href.replace(/\/$/,'');if(linkMap[url])a.href=linkMap[url];});}
+optimize(document);var observer=new MutationObserver(function(){optimize(document);});observer.observe(document.documentElement,{childList:true,subtree:true});document.addEventListener('DOMContentLoaded',function(){optimize(document);observer.disconnect();},{once:true});window.addEventListener('load',function(){optimize(document);},{once:true});
+})();</script>
+
+<meta name="google-site-verification" content="8hURoL2TS835DzZxozWiORmLoOtNPev_ZRydJJaMLsk" />
+<style id="das-consolidated-styles-20261026">
+body{font-size:0!important}#siteWrapper{font-size:initial!important}
+@media(min-width:768px){body.collection-6aabcc36b725da70c1b434b6 main .page-section > .content-wrapper{margin-bottom:-251px!important}}
+#footer-sections .fe-6aa9b1df0fbc1565aa8098b4{grid-template-rows:repeat(15,minmax(24px,auto))!important}
+#footer-sections .fe-block-7ac9896d2ca6fb8f64d4{display:none!important}
+#footer-sections .fe-block-yui_3_17_2_1_1789720141092_1724{grid-area:2/2/9/10!important}
+#footer-sections .fe-block-8e612011a2cc354faacc{grid-area:9/2/11/10!important;transform:none!important}
+#footer-sections .fe-block-9166a90d1977fe84711f{grid-area:11/2/13/10!important;transform:none!important}
+#footer-sections .fe-block-0aec69f342eea0afa121{grid-area:13/2/15/10!important}
+#footer-sections .fe-block-8e612011a2cc354faacc .sqs-block,
+#footer-sections .fe-block-9166a90d1977fe84711f .sqs-block,
+#footer-sections .fe-block-0aec69f342eea0afa121 .sqs-block{justify-content:center!important}
+#footer-sections .fe-block-8e612011a2cc354faacc .sqs-html-content,
+#footer-sections .fe-block-9166a90d1977fe84711f .sqs-html-content{width:100%!important;text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+#footer-sections #block-8e612011a2cc354faacc h1,
+#footer-sections #block-8e612011a2cc354faacc h2,
+#footer-sections #block-8e612011a2cc354faacc h3,
+#footer-sections #block-8e612011a2cc354faacc p,
+#footer-sections .fe-block-8e612011a2cc354faacc h1,
+#footer-sections .fe-block-8e612011a2cc354faacc h2,
+#footer-sections .fe-block-8e612011a2cc354faacc h3,
+#footer-sections .fe-block-8e612011a2cc354faacc p,
+#footer-sections .fe-block-9166a90d1977fe84711f p{text-align:center!important;width:100%!important;margin-left:auto!important;margin-right:auto!important}
+#footer-sections .fe-block-8e612011a2cc354faacc .sqs-block-alignment-wrapper,
+#footer-sections .fe-block-9166a90d1977fe84711f .sqs-block-alignment-wrapper{align-items:center!important;justify-content:center!important}
+@media(min-width:768px){
+#footer-sections .fe-6aa9b1df0fbc1565aa8098b4{grid-template-rows:repeat(15,minmax(calc(var(--container-width)*var(--row-height-scaling-factor)),auto))!important}
+#footer-sections .fe-block-yui_3_17_2_1_1789720141092_1724{grid-area:2/4/9/24!important}
+#footer-sections .fe-block-8e612011a2cc354faacc{grid-area:9/4/11/24!important}
+#footer-sections .fe-block-9166a90d1977fe84711f{grid-area:11/4/13/24!important}
+#footer-sections .fe-block-0aec69f342eea0afa121{grid-area:13/11/15/17!important}
+}
+body.homepage .fe-block-3d0eb780ea3fe8dcf1bc{transform:translateY(-60px)!important}
+@media(min-width:768px){body.homepage .fe-block-3d0eb780ea3fe8dcf1bc{transform:translateY(-178px)!important}}
+@media(min-width:768px){
+body.homepage .fe-block-fa3797db621cc416b15f{grid-area:2/2/11/13!important}
+body.homepage .fe-block-yui_3_17_2_1_1789606215877_3236{grid-area:2/14/11/26!important}
+}
+body.homepage .fe-block-7d5c9cb0210a4a456f58{transform:translateY(-16px)!important}
+@media(min-width:768px){body.homepage .fe-block-7d5c9cb0210a4a456f58{transform:translateY(-102px)!important}
+body.homepage .fe-block-18e1a1105d9294420db0{transform:translateY(-78px)!important}}
+body.homepage .fe-block-6469bef4f68973ea6d37{transform:translateY(-8px)!important}
+body.homepage .fe-block-6469bef4f68973ea6d37 a{display:inline-flex!important;align-items:center!important;gap:12px!important;white-space:nowrap!important}
+body.homepage .dayton-host-photo{width:64px!important;height:64px!important;min-width:64px!important;object-fit:cover!important;object-position:center 28%!important;border-radius:50%!important;box-shadow:0 5px 14px rgba(24,38,59,.2)!important}
+@media(min-width:768px){
+body.homepage .fe-6aa9b1df0fbc1565aa8098b0{grid-template-rows:repeat(15,minmax(calc(var(--container-width)*var(--row-height-scaling-factor)),auto))!important}
+body.homepage .fe-block-6469bef4f68973ea6d37{grid-area:13/2/15/7!important;transform:none!important}
+}
+body.collection-6aa9b1de0fbc1565aa809882 .fe-6aa9b1de0fbc1565aa809897{grid-template-rows:repeat(9,minmax(calc(var(--container-width)*var(--row-height-scaling-factor)),auto))!important}
+body.collection-6aa9b1de0fbc1565aa809882 .fe-block-95f8ae37c995daf7999a{grid-area:2/2/6/11!important}
+body.collection-6aa9b1de0fbc1565aa809882 .fe-block-da56392b80c4225e8df0{grid-area:2/15/14/26!important}
+body.collection-6aa9b1de0fbc1565aa809882 .fe-6aa9b1df0fbc1565aa80989d{grid-template-rows:repeat(13,minmax(calc(var(--container-width)*var(--row-height-scaling-factor)),auto))!important}
+@media(max-width:767px){
+body.collection-6aa9b1de0fbc1565aa809882 .fe-6aa9b1de0fbc1565aa809897{grid-template-rows:repeat(16,minmax(24px,auto))!important}
+body.collection-6aa9b1de0fbc1565aa809882 .fe-6aa9b1df0fbc1565aa80989d{grid-template-rows:repeat(22,minmax(24px,auto))!important}
+}
+@media(min-width:768px){
+body.collection-6aa9b1de0fbc1565aa809886 .fe-block-9b0115de19a529d759fc{grid-area:8/2/20/12!important}
+}
+body.collection-6aa9b23f6fcf731d1625f71b .fe-block-yui_3_17_2_1_1789526046344_410 h1{color:rgb(22,44,56)!important}
+#footer-sections #block-8e612011a2cc354faacc h1,
+#footer-sections #block-8e612011a2cc354faacc h2,
+#footer-sections #block-8e612011a2cc354faacc h3,
+#footer-sections #block-9166a90d1977fe84711f p{
+box-sizing:border-box!important;
+width:100%!important;
+padding-left:0!important;
+padding-right:0!important;
+margin-left:0!important;
+margin-right:0!important;
+text-align:center!important;
+}
+body.collection-6aa9b23f6fcf731d1625f71b .dayton-property-card h2{
+width:100%!important;
+text-align:center!important;
+margin-left:0!important;
+margin-right:0!important;
+}
+body.collection-6aa9b23f6fcf731d1625f71b .dayton-property-card > a{
+display:block!important;
+width:max-content!important;
+max-width:100%!important;
+margin-left:auto!important;
+margin-right:auto!important;
+text-align:center!important;
+}
+@media(min-width:768px){
+body.collection-6aacf45b54197b78236cbe19 main .page-section{padding-top:0!important;margin-bottom:0!important}
+body.collection-6aacf45b54197b78236cbe19 main .page-section > .content-wrapper{margin-bottom:-141px!important;transform:translateY(-21px)!important}
+}
+@media(min-width:768px){
+body.collection-6aa9b23f6fcf731d1625f71b #footer-sections .fe-block-8e612011a2cc354faacc,
+body.collection-6aa9b23f6fcf731d1625f71b #footer-sections .fe-block-9166a90d1977fe84711f,
+body.collection-6aa9b23f6fcf731d1625f71b #footer-sections .fe-block-0aec69f342eea0afa121{
+transform:translateY(-16px)!important;
+}
+}
+body.collection-6aa9b23f6fcf731d1625f71b .dayton-property-card > p{
+width:100%!important;
+text-align:center!important;
+margin-left:0!important;
+margin-right:0!important;
+}
+@media(min-width:768px){
+body.collection-6aa9b23f6fcf731d1625f71b main .page-section{
+padding-top:7px!important;
+}
+body.collection-6aa9b23f6fcf731d1625f71b main .page-section > .content-wrapper{
+margin-bottom:-104px!important;
+}
+}
+@media(min-width:768px){
+body.collection-6aabcbfc6f068e23ee959221 main .page-section,
+body.collection-6aabcc36b725da70c1b434b6 main .page-section,
+body.collection-6aabcc5938731109c08e62fc main .page-section,
+body.collection-6aabcc69d7f59d2798b88519 main .page-section,
+body.collection-6aabcc7c6f068e23ee95a6f1 main .page-section{
+padding-top:0!important;
+}
+body.collection-6aabcbfc6f068e23ee959221 main .page-section > .content-wrapper,
+body.collection-6aabcc36b725da70c1b434b6 main .page-section > .content-wrapper,
+body.collection-6aabcc5938731109c08e62fc main .page-section > .content-wrapper,
+body.collection-6aabcc69d7f59d2798b88519 main .page-section > .content-wrapper,
+body.collection-6aabcc7c6f068e23ee95a6f1 main .page-section > .content-wrapper{
+transform:translateY(-55px)!important;
+margin-bottom:-55px!important;
+}
+body.collection-6aacf52dc2e51a08b52f2bf1 main .page-section,
+body.collection-6aacf58346c59456306db257 main .page-section{
+padding-top:0!important;
+}
+body.collection-6aacf52dc2e51a08b52f2bf1 main .page-section > .content-wrapper,
+body.collection-6aacf58346c59456306db257 main .page-section > .content-wrapper{
+transform:translateY(-28px)!important;
+margin-bottom:-28px!important;
+}
+body.collection-6aacf6068b88b95207ac1919 main .page-section{
+padding-top:9px!important;
+}
+}
+@media(min-width:768px){
+body.collection-6aacf52dc2e51a08b52f2bf1 main .page-section > .content-wrapper{
+margin-bottom:-112px!important;
+}
+body.collection-6aabcbfc6f068e23ee959221 main .page-section > .content-wrapper,
+body.collection-6aabcc36b725da70c1b434b6 main .page-section > .content-wrapper,
+body.collection-6aabcc5938731109c08e62fc main .page-section > .content-wrapper{
+margin-bottom:-126px!important;
+}
+body.collection-6aacf6068b88b95207ac1919 main .page-section > .content-wrapper{
+margin-bottom:-26px!important;
+}
+}
+@media(min-width:768px){
+body.collection-6aacf45b54197b78236cbe19 main .page-section > .content-wrapper{margin-bottom:-230px!important}
+body.collection-6aacf52dc2e51a08b52f2bf1 main .page-section > .content-wrapper{margin-bottom:-201px!important}
+body.collection-6aacf58346c59456306db257 main .page-section > .content-wrapper{margin-bottom:-119px!important}
+body.collection-6aacf6068b88b95207ac1919 main .page-section > .content-wrapper{margin-bottom:-115px!important}
+body.collection-6aabcbfc6f068e23ee959221 main .page-section > .content-wrapper,
+body.collection-6aabcc36b725da70c1b434b6 main .page-section > .content-wrapper,
+body.collection-6aabcc5938731109c08e62fc main .page-section > .content-wrapper{margin-bottom:-215px!important}
+}
+@media(min-width:768px){
+body.collection-6aa9b150e350cc7e9077a63c main .page-section:last-of-type > .content-wrapper{margin-bottom:-17px!important}
+body.collection-6aa9b23f6fcf731d1625f71b main .page-section > .content-wrapper{margin-bottom:-127px!important}
+body.collection-6aa9b1de0fbc1565aa809882 main .page-section:last-of-type > .content-wrapper{margin-bottom:-41px!important}
+body.collection-6aa9b1de0fbc1565aa809886 main .page-section > .content-wrapper{margin-bottom:-55px!important}
+body.collection-6aabcc69d7f59d2798b88519 main .page-section > .content-wrapper{margin-bottom:-103px!important}
+body.collection-6aad4fa04a5eba58d47d1b08 main .page-section > .content-wrapper{margin-bottom:-47px!important}
+}
+@media(min-width:768px){body.collection-6aacf58346c59456306db257 main .page-section > .content-wrapper{margin-bottom:-137px!important}}
+@media(max-width:767px){body.collection-6aacf58346c59456306db257 main .page-section > .content-wrapper{margin-bottom:-24px!important}}
+#dayton-trip-fit{max-width:1120px;margin:44px auto 10px;padding:34px 28px;border-radius:20px;background:#eef3f1;color:#18263b;text-align:center}
+#dayton-trip-fit h2{margin:0 0 10px;font-size:clamp(1.8rem,3vw,2.5rem)}
+#dayton-trip-fit>.intro{max-width:760px;margin:0 auto 24px}
+#dayton-trip-fit .trip-fit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;text-align:left}
+#dayton-trip-fit article{background:#fff;border:1px solid rgba(24,38,59,.12);border-radius:15px;padding:20px;box-shadow:0 5px 15px rgba(24,38,59,.05)}
+#dayton-trip-fit h3{font-size:1.08rem!important;margin:0 0 8px!important}
+#dayton-trip-fit p{margin:0;line-height:1.55}
+#dayton-trip-fit a{font-weight:700}
+@media(max-width:767px){#dayton-trip-fit{padding:26px 16px;margin-top:30px}#dayton-trip-fit .trip-fit-grid{grid-template-columns:1fr}}
+.dayton-guest-review{max-width:760px;margin:30px auto 38px;padding:26px 30px;background:#efe2c5;border:1px solid rgba(17,43,78,.16);border-radius:14px;text-align:center;color:#112b4e;box-sizing:border-box}
+.dayton-guest-review h2{margin:0 0 10px!important;color:#112b4e!important;font-size:clamp(1.55rem,2.4vw,2.15rem)!important}
+.dayton-guest-review .review-rating{margin:0 0 12px;font-weight:700;letter-spacing:.01em;color:#9f472b}
+.dayton-guest-review .review-summary{margin:0 auto 14px;max-width:650px;line-height:1.65}
+.dayton-guest-review .review-source{margin:0;font-size:.92rem}
+.dayton-guest-review .review-source a{color:#9f472b!important;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+.dayton-guest-review .review-checked{display:block;margin-top:5px;font-size:.78rem;opacity:.72}
+@media(max-width:640px){.dayton-guest-review{margin:24px auto 30px;padding:22px 18px}}
+.dayton-property-comparison{max-width:1160px;margin:42px auto 54px;padding:0 26px;text-align:center;color:#112b4e;box-sizing:border-box}
+.dayton-property-comparison h2{margin:0 0 10px!important;color:#112b4e!important;font-size:clamp(1.8rem,3vw,2.6rem)!important}
+.dayton-property-comparison .comparison-intro{max-width:760px;margin:0 auto 24px;line-height:1.65}
+.dayton-comparison-wrap{overflow-x:auto;border-radius:14px;box-shadow:0 8px 24px rgba(17,43,78,.09)}
+.dayton-comparison-table{width:100%;border-collapse:collapse;background:#fff;text-align:left;font-size:.96rem}
+.dayton-comparison-table th{padding:15px 14px;background:#112b4e;color:#fff;font-weight:700;white-space:nowrap}
+.dayton-comparison-table td{padding:15px 14px;border-bottom:1px solid rgba(17,43,78,.12);vertical-align:top}
+.dayton-comparison-table tbody tr:nth-child(even){background:#f6f0e4}
+.dayton-comparison-table tbody tr:last-child td{border-bottom:0}
+.dayton-comparison-table a{color:#9f472b!important;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+.dayton-property-comparison{margin:32px auto 42px;padding:0 18px}
+.dayton-comparison-wrap{box-shadow:none;overflow:visible}
+.dayton-comparison-table,.dayton-comparison-table tbody,.dayton-comparison-table tr,.dayton-comparison-table td{display:block;width:100%;box-sizing:border-box}
+.dayton-comparison-table thead{position:absolute;left:-9999px}
+.dayton-comparison-table tr{margin:0 0 16px;background:#fff!important;border:1px solid rgba(17,43,78,.15);border-radius:13px;box-shadow:0 5px 16px rgba(17,43,78,.07);overflow:hidden}
+.dayton-comparison-table td{display:grid;grid-template-columns:42% 58%;gap:10px;padding:10px 13px;border-bottom:1px solid rgba(17,43,78,.09);text-align:left}
+.dayton-comparison-table td:before{content:attr(data-label);font-weight:700;color:#112b4e}
+.dayton-comparison-table td:last-child{border-bottom:0}
+}
+html body #siteWrapper main .das-story>.ds-hero{background:linear-gradient(90deg,rgba(16,34,49,.82),rgba(16,34,49,.62)),url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp') center 52%/cover no-repeat!important;border-color:#315f70!important}
+html body #siteWrapper main .das-story>.ds-hero h1,html body #siteWrapper main .das-story>.ds-hero p{color:#fff!important;text-shadow:0 2px 10px rgba(0,0,0,.35)}
+html body#collection-6aa9b23f6fcf731d1625f71b main .fluid-engine{grid-template-rows:auto auto!important;row-gap:24px!important}
+html body#collection-6aa9b23f6fcf731d1625f71b main .fe-block-yui_3_17_2_1_1789526046344_410{grid-row:1/2!important;height:auto!important;min-height:0!important;align-self:start!important}
+html body#collection-6aa9b23f6fcf731d1625f71b main .fe-block-yui_3_17_2_1_1789527444236_671{grid-row:2/3!important;height:auto!important;min-height:0!important;align-self:start!important}
+html body#collection-6aa9b23f6fcf731d1625f71b main .page-section>.content-wrapper{padding-top:32px!important;padding-bottom:32px!important}
+html body#collection-6aaa01a4efd9391a7b6eccf5 main .fe-block-55f118f7b06454852730{grid-column:1/-1!important;justify-self:center!important;width:100%!important}
+html body#collection-6aaa01a4efd9391a7b6eccf5 .sender-form-field{text-align:center!important}
+html body #siteWrapper #footer-sections .planning-links .link-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important;grid-template-columns:none!important}
+html body #siteWrapper #footer-sections .planning-links .link-grid>a{flex:1 1 0!important;min-width:0!important;box-sizing:border-box!important;min-height:60px!important;align-self:stretch!important}
+html body #siteWrapper #footer-sections .planning-links .trip-guide-links a{background:#f5f8fc!important;color:#18283b!important;border:1px solid #c6d0da!important;border-radius:8px!important;padding:8px 14px!important;opacity:1!important;text-shadow:none!important}
+@media(max-width:1000px){html body #siteWrapper #footer-sections .planning-links .link-grid>a{flex:0 1 calc((100% - 12px)/2)!important}}
+@media(max-width:767px){html body #siteWrapper main .das-story>.ds-hero{background-image:linear-gradient(90deg,rgba(16,34,49,.82),rgba(16,34,49,.62)),url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/19fd0ccd-269d-4289-b01d-1adb7565cae0/dayton-skyline-800.webp?content-type=image%2Fwebp')!important}html body#collection-6aa9b23f6fcf731d1625f71b main .fluid-engine{row-gap:20px!important}}
+@media(max-width:767px){html body #siteWrapper #footer-sections .planning-links .link-grid>a{padding:8px 10px!important;gap:6px!important;font-size:13px!important;line-height:1.3!important}}
+html body#collection-6aa9b23f6fcf731d1625f71b #siteWrapper main .page-section:first-child{padding-top:var(--header-height,84px)!important}
+html body#collection-6ab1f599a1ea352a4ad73c9f #siteWrapper main.cmr-page{top:0!important;margin-bottom:0!important}
+html body#collection-6ad4bdca7440e7605831279c #siteWrapper main .das-story :is(h1,h2,h3,h4,h5,h6),
+html body#collection-6ad4bed9a95202219624c61c #siteWrapper main .das-story :is(h1,h2,h3,h4,h5,h6){text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+html body:is(#collection-6ad4bdca7440e7605831279c,#collection-6ad4bed9a95202219624c61c) #siteWrapper main .das-story>.ds-hero{background-image:linear-gradient(90deg,rgba(16,34,49,.68),rgba(16,34,49,.48)),url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp')!important}
+@media(max-width:767px){html body:is(#collection-6ad4bdca7440e7605831279c,#collection-6ad4bed9a95202219624c61c) #siteWrapper main .das-story>.ds-hero{background-image:linear-gradient(90deg,rgba(16,34,49,.68),rgba(16,34,49,.48)),url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/19fd0ccd-269d-4289-b01d-1adb7565cae0/dayton-skyline-800.webp?content-type=image%2Fwebp')!important}}
+body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098b1"] #block-6469bef4f68973ea6d37 .sqs-block-button-element{background:#536c7c!important;color:#fff5d9!important;border-color:#536c7c!important;width:max-content!important;max-width:100%!important}
+body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098b1"] #block-6469bef4f68973ea6d37 .sqs-block-button-element:hover{background:#405b6d!important;border-color:#405b6d!important}
+body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098b1"] #block-6469bef4f68973ea6d37 .dayton-host-photo{border-color:#fff5d9!important}
+@media(min-width:768px){body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098b1"] .fluid-engine{grid-template-rows:repeat(11,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)),auto))!important}}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-element{background:#536c7c!important;color:#fff5d9!important;border-color:#536c7c!important}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-element:hover{background:#405b6d!important;border-color:#405b6d!important}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .dayton-host-photo{border-color:#fff5d9!important}
+body#collection-6aa9b150e350cc7e9077a63c .sqs-stack-container .fe-block-6469bef4f68973ea6d37{width:100%!important;min-height:96px!important;transform:none!important;margin-top:4px}
+@media(min-width:768px){section[data-section-id="6aa9b1df0fbc1565aa8098b1"] .fluid-engine{grid-template-rows:repeat(11,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)),auto))!important}}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-element{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:18px!important;background:#fff5d9!important;color:#203b4a!important;font-size:20px!important;font-weight:600!important;letter-spacing:.035em!important;padding:10px 28px 10px 12px!important;min-height:96px!important;width:max-content!important;max-width:100%!important;box-sizing:border-box;border:2px solid #e3cf91!important;border-radius:60px!important;box-shadow:0 7px 18px rgba(24,45,57,.2);transition:box-shadow .2s,background .2s}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .dayton-host-photo{width:72px!important;height:72px!important;min-width:72px!important;flex:0 0 72px!important;object-fit:cover!important;border-radius:50%!important;border:2px solid #536c7c!important;box-sizing:border-box}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-element:hover{background:#ffedba!important;box-shadow:0 9px 22px rgba(24,45,57,.28)}
+body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-element:focus-visible{outline:3px solid #203b4a;outline-offset:4px}
+@media(min-width:768px){body#collection-6aa9b150e350cc7e9077a63c .fe-block-6469bef4f68973ea6d37{grid-column:2 / 10!important;min-height:96px!important;height:auto!important}body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-container{justify-content:flex-start!important;text-align:left!important}}
+@media(max-width:767px){body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .sqs-block-button-element{font-size:18px!important;gap:12px!important;padding-right:20px!important;min-height:88px!important}body#collection-6aa9b150e350cc7e9077a63c #block-6469bef4f68973ea6d37 .dayton-host-photo{width:64px!important;height:64px!important;min-width:64px!important;flex-basis:64px!important}}
+@media(min-width:768px){
+body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-3d0eb780ea3fe8dcf1bc,body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-7d5c9cb0210a4a456f58,body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-18e1a1105d9294420db0{grid-column:1 / 2!important}
+body#collection-6aa9b150e350cc7e9077a63c section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .sqs-block-button-element{padding:18px 34px!important;min-height:64px!important;box-sizing:border-box}
+}
+body#collection-6aa9b150e350cc7e9077a63c #footer-sections .fluid-engine{display:flex!important;flex-direction:column;gap:20px!important;padding:28px 4vw 32px!important;box-sizing:border-box}
+body#collection-6aa9b150e350cc7e9077a63c #footer-sections .fe-block{height:auto!important;min-height:0!important}
+body#collection-6aa9b150e350cc7e9077a63c #footer-sections .fe-block-0aec69f342eea0afa121:not(:has(a)){display:none!important}
+body#collection-6aa9b150e350cc7e9077a63c #footer-sections h2,body#collection-6aa9b150e350cc7e9077a63c #footer-sections p{margin-top:0!important;margin-bottom:0!important}
+@media(min-width:768px){
+section[data-section-id="6aa9b1df0fbc1565aa8098b1"] .fluid-engine{grid-template-rows:repeat(13,minmax(calc(var(--container-width) * var(--row-height-scaling-factor)),auto))!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098b1"] .fe-block-6469bef4f68973ea6d37{grid-row:11 / 13!important}
+}
+@media(min-width:768px){
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fluid-engine{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;grid-template-rows:minmax(0,1fr) auto auto auto minmax(0,1fr)!important;gap:24px 48px!important;padding:28px 4vw!important;box-sizing:border-box;min-height:480px}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block{transform:none!important;min-height:0!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-3d0eb780ea3fe8dcf1bc{grid-area:2 / 1 / 3 / 2!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-7d5c9cb0210a4a456f58{grid-area:3 / 1 / 4 / 2!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-18e1a1105d9294420db0{grid-area:4 / 1 / 5 / 2!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-ab8bc4110021c683ee54{grid-area:1 / 2 / 6 / 3!important;height:clamp(400px,38vw,520px)!important;align-self:center}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] h1,section[data-section-id="6aa9b1df0fbc1565aa8098a7"] p{margin-top:0!important;margin-bottom:0!important}
+}
+@media(min-width:768px){
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-3d0eb780ea3fe8dcf1bc,
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-7d5c9cb0210a4a456f58,
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-18e1a1105d9294420db0{grid-column:2 / 14!important;text-align:center!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .sqs-html-content h1,
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .sqs-html-content p{text-align:center!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .fe-block-7d5c9cb0210a4a456f58 .sqs-html-content{max-width:500px;margin-left:auto;margin-right:auto}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .sqs-block-button-container{display:flex!important;justify-content:center!important}
+section[data-section-id="6aa9b1df0fbc1565aa8098a7"] .sqs-block-button-element{flex:none!important;width:auto!important}
+}
+#block-yui_3_17_2_1_1789526046344_410 h3{font-family:Manrope;font-size:clamp(30px,3.5vw,46px);line-height:1.08;color:#162c38;font-weight:500}.dayton-property-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px;margin:18px 0 54px;width:100%}.dayton-property-card{margin:0}.dayton-property-card h2{font-size:clamp(28px,3vw,42px);line-height:1.08;margin:0 0 14px;color:#162c38}.dayton-property-card:nth-child(2) h2{white-space:nowrap}.city-name{font-size:18px;font-weight:700}.dayton-property-card img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:2px}.dayton-property-card p{font-size:17px;line-height:1.5;margin:14px 0 18px}.dayton-property-card a{display:inline-block;padding:12px 20px;border-radius:999px;background:#f3e5ba;color:#162c38;text-decoration:none;font-weight:600;letter-spacing:.02em}.dayton-booking-heading{font-size:clamp(30px,3.5vw,46px);line-height:1.1;margin:8px 0 22px;color:#162c38;text-align:center}.ownerrez-widget{text-align:center;margin-left:auto;margin-right:auto}.ownerrez-widget iframe{display:block;margin-left:auto!important;margin-right:auto!important}@media(max-width:767px){.dayton-property-gallery{grid-template-columns:1fr;gap:38px;width:100%}.dayton-property-card h2{font-size:30px}}@media(max-width:767px){#block-yui_3_17_2_1_1789526046344_410 h3{font-size:30px}}.dayton-rating-row{display:flex;justify-content:space-between;align-items:center;gap:14px;margin:10px 0 2px;font-size:15px;line-height:1.35;color:#162c38}.dayton-rating-row span:last-child{text-align:right}.dayton-rating-row .rating-star{color:#e2a400}.dayton-image-wrap{position:relative}.airbnb-photo-badge{position:absolute;top:14px;left:14px;z-index:2;padding:8px 13px;border-radius:999px;background:#fff;color:#222;font-size:14px;font-weight:700;line-height:1.15;box-shadow:0 2px 10px rgba(0,0,0,.18)}.airbnb-photo-badge small{display:block;margin-top:3px;font-size:10px;font-weight:600}
+#dayton-home-rentals{max-width:1240px;margin:0 auto;padding:48px 28px;box-sizing:border-box;color:#162c38}#dayton-home-rentals>h2{color:#162c38!important;text-align:center;margin:0 0 32px;font-size:clamp(30px,3.5vw,46px)}#dayton-home-rentals .dayton-property-card h2,#dayton-home-rentals .dayton-property-card p{text-align:center}#dayton-home-rentals .dayton-card-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}#dayton-home-rentals .dayton-property-gallery{margin-bottom:0}@media(max-width:767px){#dayton-home-rentals{padding:32px 20px}#dayton-home-rentals .dayton-property-card:nth-child(2) h2{white-space:normal}}
+#guide-local-homes .guide-home-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px}#guide-local-homes .guide-home-content{display:flex;flex-direction:column}#guide-local-homes .dayton-booking-choices{margin-top:16px}@media(max-width:760px){#guide-local-homes .guide-home-grid{grid-template-columns:1fr!important}}
+.dayton-booking-choices{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;max-width:650px;margin:15px auto;width:100%;box-sizing:border-box}
+#siteWrapper #page .dayton-booking-choices a.dayton-booking-choice{display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:65px!important;margin:0!important;align-self:stretch!important;box-sizing:border-box;padding:11px 8px!important;border:1px solid #b8d3cf!important;border-radius:10px!important;background:#fff!important;color:#315f70!important;text-align:center;font-size:14px!important;line-height:1.35!important;text-decoration:none!important;font-weight:600!important;white-space:normal!important;width:100%!important;max-width:none!important}
+#siteWrapper #page .dayton-booking-choices a.dayton-booking-choice-direct{background:#315f70!important;border-color:#315f70!important;color:#fff!important}
+.dayton-booking-choice small{display:inline-block;font-size:11px!important;line-height:1.3;padding:3px 7px;border-radius:15px;background:#edf5f2;color:#315f70;font-weight:400}.dayton-booking-choice-direct small{background:#315f70!important;color:#fff!important;border:2px solid #f3cc4d!important;border-radius:999px!important;padding:3px 12px!important;font-weight:600!important;box-sizing:border-box;line-height:1.3!important}#siteWrapper #page .dayton-booking-choices a:hover{filter:brightness(.95)}#siteWrapper #page .dayton-booking-choices a:focus-visible{outline:3px solid #315f70;outline-offset:3px}
+@media(max-width:400px){.dayton-booking-choices{gap:7px}#siteWrapper #page .dayton-booking-choices a.dayton-booking-choice{font-size:12px!important;padding:10px 5px!important}}
+.das-stay-details{max-width:1000px;margin:24px auto;padding:18px 22px;border:1px solid rgba(24,34,65,.22);border-radius:12px;text-align:center;background:rgba(255,255,255,.18);box-sizing:border-box;color:#162c38}
+#das-stay-details ul{width:100%;max-width:none!important;box-sizing:border-box}
+.das-stay-details summary{text-align:center;font-size:19px;font-weight:600;cursor:pointer;color:#182241;min-height:30px;line-height:1.5}
+.das-stay-details ul{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;margin:16px 0!important;padding-left:20px!important;text-align:center!important;list-style-position:inside!important}
+.das-stay-details li{font-size:16px;line-height:1.55;margin:0!important;text-align:center!important}
+.das-stay-details p{font-size:15px;line-height:1.6;margin:14px 0 0!important;text-align:center!important}
+.das-stay-details a{color:#182241!important;text-decoration:underline!important;font-weight:600}
+.das-mobile-booking{display:none}
+.dayton-comparison-wrap{overflow-x:auto}
+.dayton-comparison-table th:first-child{position:sticky;left:0;z-index:2;background:#112b4e}
+.dayton-comparison-table td:first-child{position:sticky;left:0;z-index:1;background:#fff}
+.dayton-comparison-table tr:nth-child(even) td:first-child{background:#f6f0e4}
+.dayton-comparison-table{min-width:1040px}
+@media(max-width:760px){.dayton-comparison-table{min-width:0}.dayton-comparison-table td:first-child{position:static;background:transparent!important}.das-stay-details{padding:16px;margin:22px 0}.das-stay-details ul{grid-template-columns:1fr;gap:8px}.das-mobile-booking{display:flex;align-items:center;justify-content:space-between;gap:12px;position:fixed;bottom:0;left:0;right:0;z-index:999;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#f3f5f5;border-top:1px solid #b5c0c4;box-shadow:0 -3px 14px #18224118;box-sizing:border-box}.das-mobile-booking span{font-size:13px;line-height:1.3;color:#182241;max-width:52%}.das-mobile-booking a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 20px;border-radius:25px;background:#182241;color:white!important;font-size:15px;font-weight:600;text-decoration:none!important;white-space:nowrap}.das-mobile-booking a:focus-visible,.das-stay-details summary:focus-visible{outline:3px solid #a86645;outline-offset:3px}body:has(.das-mobile-booking){padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}}
+#dayton-home-rentals .das-card-title-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 12px;width:100%;margin:12px 0 10px;text-align:center}#dayton-home-rentals .das-card-title-row h2{margin:0!important;font-size:18px!important;line-height:1.3!important;width:auto;flex:0 1 auto}#dayton-home-rentals .das-card-view{height:24px!important;min-height:24px!important;max-height:24px!important;padding:3px 10px!important;line-height:16px!important;font-size:13px!important;width:auto!important;margin:0!important;display:inline-flex!important;align-items:center;justify-content:center;box-sizing:border-box;background:#315f70!important;color:#fff!important;border:1px solid #315f70!important;border-radius:5px!important;text-decoration:none;white-space:nowrap;font-weight:600;flex:0 0 auto}html body #siteWrapper main .da-guide :is(.host-picks .eyebrow,.pick-label,.tag){color:#35505e!important}html body#collection-6aaa9a087f2eb43090ba0f50 #siteWrapper main#page .da-guide .guide-hero.guide-promotion-hero{background-image:linear-gradient(90deg,rgba(16,34,49,.66),rgba(16,34,49,.46)),url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp')!important}@media(max-width:767px){html body#collection-6aaa9a087f2eb43090ba0f50 #siteWrapper main#page .da-guide .guide-hero.guide-promotion-hero{background-image:linear-gradient(90deg,rgba(16,34,49,.66),rgba(16,34,49,.46)),url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/19fd0ccd-269d-4289-b01d-1adb7565cae0/dayton-skyline-800.webp?content-type=image%2Fwebp')!important}}#dayton-guest-events [hidden]{display:none!important}
+@media(max-width:767px){html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main :is(.fe-6aa9b1df0fbc1565aa8098a6,.fe-6aa9b1df0fbc1565aa8098b0){display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;grid-auto-rows:auto!important;row-gap:22px!important;column-gap:0!important;width:100%!important;min-height:0!important;height:auto!important}html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main :is(.fe-6aa9b1df0fbc1565aa8098a6,.fe-6aa9b1df0fbc1565aa8098b0)>.fe-block{grid-area:auto!important;grid-column:1/-1!important;min-height:0!important;height:auto!important;align-self:start!important;margin:0!important;transform:none!important}html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main :is(.fe-block-ab8bc4110021c683ee54,.fe-block-fa3797db621cc416b15f){aspect-ratio:4/3!important;align-self:stretch!important}html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main :is(.fe-block-ab8bc4110021c683ee54,.fe-block-fa3797db621cc416b15f) .sqs-block-image{height:100%!important;padding:0!important}html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main .fe-block-18e1a1105d9294420db0{justify-self:center!important;width:max-content!important;max-width:100%!important}html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main section[data-section-id="6aa9b1df0fbc1565aa8098a7"]>.content-wrapper,html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main section[data-section-id="6aa9b1df0fbc1565aa8098b1"]>.content-wrapper{padding:28px 20px!important;min-height:0!important}html body#collection-6aa9b150e350cc7e9077a63c #siteWrapper main :is(section[data-section-id="6aa9b1df0fbc1565aa8098a7"],section[data-section-id="6aa9b1df0fbc1565aa8098b1"]){min-height:0!important;height:auto!important}}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="dayton-airbnbs-seo-enhancements">
+(function(){
+  function normalized(el){return (el.textContent||"").replace(/\s+/g," ").trim();}
+  function changeTag(el,tag){
+    if(!el||el.tagName.toLowerCase()===tag)return el;
+    var replacement=document.createElement(tag);
+    Array.from(el.attributes).forEach(function(a){replacement.setAttribute(a.name,a.value);});
+    while(el.firstChild)replacement.appendChild(el.firstChild);
+    el.parentNode.replaceChild(replacement,el);
+    return replacement;
+  }
+  function findHeading(text){
+    return Array.from(document.querySelectorAll("h1,h2,h3,h4")).find(function(el){return normalized(el)===text;});
+  }
+  function applySeoEnhancements(){
+    var path=window.location.pathname.replace(/\/$/,"")||"/";
+    if(path==="/"||path==="/home")changeTag(findHeading("A better way to stay in the Dayton area"),"h2");
+    if(path==="/properties")changeTag(findHeading("Find your Dayton-area stay"),"h1");
+    if(path==="/guide")changeTag(findHeading("Discover Dayton Like a Local"),"h1");
+    if(path==="/about")changeTag(findHeading("Questions about a stay?"),"h2");
+    if(path==="/guide"||path==="/dayton-area-guide"){
+      Array.from(document.querySelectorAll('img[src*="dayton-guide-white-background"]')).forEach(function(img){
+        if(!img.getAttribute("alt"))img.setAttribute("alt","Free Dayton Area Guide from Dayton Area Stays");
+      });
+    }
+    var p={
+"/cottage-damore-miamisburg":["Cottage d’Amore","A welcoming three-bedroom, two-bath vacation rental for up to six guests in Miamisburg, Ohio, near downtown and the Great Miami River Trail.","Miamisburg","45342",39.6284,-84.1594,3,2,6,"560f48b335de454fa5ac0045035c7911","https://app.ownerrez.com/widgets/dd5860016a534600b0750bad1813d210?view=form&propertyKey=560f48b335de454fa5ac0045035c7911",["Family friendly","Full kitchen","Great Miami River Trail nearby","Walkable downtown location"]],
+"/deer-bluff-landing-huber-heights":["Deer Bluff Landing","A spacious four-bedroom vacation rental for up to ten guests in Huber Heights, Ohio, with a game room and private movie room.","Huber Heights","45424",39.8439,-84.1247,4,2.5,10,"64767e61db4643a99ee95ecbe2ed81d7","https://app.ownerrez.com/widgets/cc4b531e5ece44579113c6f9f966e274?view=form&propertyKey=64767e61db4643a99ee95ecbe2ed81d7",["Family friendly","Game room","Movie room","Full kitchen"]],
+"/koi-house-kettering":["Koi House of Kettering","A stylish four-bedroom, two-bath vacation rental for up to eight guests in Kettering, Ohio, featuring a theater, game room and dedicated kid zone.","Kettering","",39.6895,-84.1688,4,2,8,"49de42f59c0f4f31bdc15bce51ad6c68","https://app.ownerrez.com/widgets/2f5fba8834994efba329938691fb8357?view=form&propertyKey=49de42f59c0f4f31bdc15bce51ad6c68",["Family friendly","Game room","Home theater","Dedicated kid zone","Full kitchen"]],
+"/meadow-run-retreat":["Meadow Run Retreat","A comfortable three-bedroom Beavercreek, Ohio vacation rental for up to six guests, convenient to Wright-Patterson Air Force Base and Wright State University.","Beavercreek","45434",39.7092,-84.0633,3,1,6,"4c6f0f23e14349d4b70930047924180c","https://app.ownerrez.com/widgets/13ffd0de824e40d0be290a63ef161c82?view=form&propertyKey=4c6f0f23e14349d4b70930047924180c",["Family friendly","Full kitchen","Residential neighborhood","Wright-Patterson AFB access"]],
+"/tandem-trails-retreat-xenia":["Tandem-Trails Retreat","A welcoming two-bedroom vacation rental for up to four guests in Xenia, Ohio, with direct access to the Miami Valley bike-trail network.","Xenia","45385",39.6848,-83.9297,2,1,4,"3e2909564c2842ef9290354d51fa1a88","https://app.ownerrez.com/widgets/8cd2b30b115346b882533fd97e4353fb?view=form&propertyKey=3e2909564c2842ef9290354d51fa1a88",["Family friendly","Full kitchen","Direct bike-trail access","Bike-friendly location"]]
+}[path];
+if(p&&!document.getElementById("da-property-schema")){
+var s=document.createElement("script"),a={"@type":"PostalAddress","addressLocality":p[2],"addressRegion":"OH","addressCountry":"US"};if(p[3])a.postalCode=p[3];
+var d={"@context":"https://schema.org","@type":"VacationRental","additionalType":"EntirePlace","name":p[0],"url":location.href.split("#")[0],"description":p[1],"identifier":p[9],"brand":{"@type":"Brand","name":"Dayton Area Stays","url":"https://www.daytonareastays.com/"},"address":a,"latitude":String(p[4]),"longitude":String(p[5]),"containsPlace":{"@type":"Accommodation","additionalType":"EntirePlace","occupancy":{"@type":"QuantitativeValue","value":p[8],"unitCode":"C62"},"numberOfBedrooms":p[6],"numberOfBathroomsTotal":p[7],"amenityFeature":p[11].map(function(n){return{"@type":"LocationFeatureSpecification","name":n,"value":true}})},"potentialAction":{"@type":"ReserveAction","target":{"@type":"EntryPoint","urlTemplate":p[10]}}};
+var im=Array.from(document.querySelectorAll("main img:not(.leaflet-tile)")).map(function(x){return x.currentSrc||x.src}).filter(function(x,i,l){return x&&x.indexOf("data:")!==0&&l.indexOf(x)===i}).slice(0,16);if(im.length)d.image=im;s.type="application/ld+json";s.id="da-property-schema";s.textContent=JSON.stringify(d);document.head.appendChild(s);
+}  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",applySeoEnhancements);else applySeoEnhancements();
+  window.addEventListener("load",applySeoEnhancements);
+  setTimeout(applySeoEnhancements,1200);
+})();
+</script>
+
+
+
+
+
+
+
+
+
+
+<script id="dayton-airbnbs-home-host-card-script">
+(function(){
+function addHostPhoto(){
+if((location.pathname.replace(/\/$/,"")||"/")!=="/")return;
+var link=document.querySelector(".fe-block-6469bef4f68973ea6d37 a[href='/about']");
+if(!link||link.querySelector(".dayton-host-photo"))return;
+var img=document.createElement("img");
+img.className="dayton-host-photo";
+img.src="https://images.squarespace-cdn.com/content/v1/6aa9b14fe350cc7e9077a574/10061328-3f6f-4757-a595-981124c7ab1a/renee-airbnb-host-highres.jpg?format=100w";
+img.alt="Renee, Dayton-area vacation rental host";
+img.loading="lazy";img.decoding="async";
+link.insertBefore(img,link.firstChild);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addHostPhoto);else addHostPhoto();
+window.addEventListener("load",addHostPhoto);setTimeout(addHostPhoto,800);
+})();
+</script>
+
+
+
+
+<script id="dayton-airbnbs-footer-name">window.dasAfterInitialLoad(function(){
+(function(){
+function updateFooterName(){
+var heading=document.querySelector("#footer-sections #block-8e612011a2cc354faacc h1,#footer-sections #block-8e612011a2cc354faacc h2,#footer-sections #block-8e612011a2cc354faacc h3");
+if(heading&&heading.textContent.trim()!=="DaytonAreaStays.com")heading.textContent="DaytonAreaStays.com";
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",updateFooterName);else updateFooterName();
+
+})();
+});</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script id="dayton-airbnbs-conversational-search">window.dasAfterInitialLoad(function(){
+(function(){
+function run(){
+var path=location.pathname.replace(/\/$/,"")||"/";
+if(["/stay-near-air-force-museum","/places-to-stay-near-cedarville-university","/xenia-bike-trail-lodging"].indexOf(path)>-1){
+var guides=Array.from(document.querySelectorAll("main .seo-guide"));
+guides.slice(1).forEach(function(g){g.style.display="none";});
+}
+if(path!=="/properties"||document.getElementById("dayton-trip-fit"))return;
+var host=document.querySelector("main .sqs-code-container");if(!host)return;
+var s=document.createElement("section");s.id="dayton-trip-fit";
+s.innerHTML='<h2>Which Dayton-area vacation rental fits your trip?</h2><p class="intro">Compare the homes by group size, trip purpose and location, then open the property page to review amenities and live availability.</p><div class="trip-fit-grid"><article><h3>Which home works best for a larger group?</h3><p><a href="/deer-bluff-landing-huber-heights">Deer Bluff Landing</a> sleeps up to 10 guests, while <a href="/koi-house-kettering">Koi House of Kettering</a> sleeps up to 8. Both offer game and entertainment spaces.</p></article><article><h3>Which homes are convenient to Wright-Patterson AFB and the Air Force Museum?</h3><p><a href="/meadow-run-retreat">Meadow Run Retreat</a>, <a href="/deer-bluff-landing-huber-heights">Deer Bluff Landing</a> and <a href="/koi-house-kettering">Koi House</a> are practical options. Drive time varies by destination and base gate.</p></article><article><h3>Which rental is best for a cycling trip?</h3><p><a href="/tandem-trails-retreat-xenia">Tandem-Trails Retreat</a> has direct bike-path access. <a href="/cottage-damore-miamisburg">Cottage d’Amore</a> is about half a mile from the Great Miami River Trail.</p></article><article><h3>Do you accommodate corporate, military and relocation stays?</h3><p>Yes. Review our <a href="/corporate-military-relocation-stays">corporate, military and relocation guide</a>, then contact Renee about dates and stay requirements.</p></article><article><h3>Can I book these homes directly?</h3><p>Yes. Each property page links to its secure OwnerRez availability and booking form, allowing you to check dates and book directly.</p></article></div>';
+host.appendChild(s);
+var q=[
+["Which home works best for a larger group?","Deer Bluff Landing sleeps up to 10 guests, while Koi House of Kettering sleeps up to 8. Both offer game and entertainment spaces."],
+["Which homes are convenient to Wright-Patterson AFB and the Air Force Museum?","Meadow Run Retreat, Deer Bluff Landing and Koi House of Kettering are practical options. Drive time varies by destination and base gate."],
+["Which rental is best for a cycling trip?","Tandem-Trails Retreat has direct bike-path access. Cottage d’Amore is about half a mile from the Great Miami River Trail."],
+["Do you accommodate corporate, military and relocation stays?","Yes. Dayton Area Stays offers furnished homes for corporate, military and relocation stays, subject to availability and stay requirements."],
+["Can I book these homes directly?","Yes. Each property page links to its secure OwnerRez availability and booking form."]
+];
+var js=document.createElement("script");js.type="application/ld+json";js.id="dayton-trip-fit-schema";js.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":q.map(function(x){return{"@type":"Question","name":x[0],"acceptedAnswer":{"@type":"Answer","text":x[1]}}})});document.head.appendChild(js);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+})();
+});</script>
+
+
+<script id="dayton-airbnbs-verified-review-sections-script">window.dasAfterInitialLoad(function(){
+(function(){
+var reviews={
+"/cottage-damore-miamisburg":{rating:"Airbnb verified reviews · 4.92/5",summary:"Guests consistently mention walkability, comfort, cleanliness and Renee’s attentive communication.",url:"https://www.airbnb.com/rooms/862457541449175550"},
+"/deer-bluff-landing-huber-heights":{rating:"Airbnb verified reviews · 4.96/5",summary:"Airbnb recognizes Deer Bluff Landing as a Guest Favorite and a top 5% home based on ratings, reviews and reliability.",url:"https://www.airbnb.com/rooms/1676853958728910589"},
+"/koi-house-kettering":{rating:"Airbnb verified reviews · 4.95/5",summary:"Guests describe the home as neat, accurate to the listing and conveniently located near restaurants and amenities.",url:"https://www.airbnb.com/rooms/1442120625005240974"},
+"/meadow-run-retreat":{rating:"Airbnb verified reviews · 4.92/5",summary:"Guests repeatedly mention cleanliness, comfortable beds, cozy design and Renee’s quick communication.",url:"https://www.airbnb.com/rooms/1234381288265927432"},
+"/tandem-trails-retreat-xenia":{rating:"Airbnb verified reviews · 4.93/5",summary:"Guests frequently mention bike access, cleanliness, comfort, location and Renee’s hospitality.",url:"https://www.airbnb.com/rooms/898815190848249365"}
+};
+function updateCounts(){
+var root=document.querySelector('main');if(!root)return;
+var walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){return n.parentElement&&!n.parentElement.closest('script,style,textarea,iframe')&&/Airbnb |Vrbo |Top 10%|top 10% home/.test(n.nodeValue||'')?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT;}}),node;
+var refresh=s=>s.replace(/Airbnb 4\.92 \((?:102|104|105) reviews\)/g,'Airbnb 4.92 (106 reviews)').replace(/Airbnb 4\.(?:95|96) \((?:19|23) reviews\)/g,'Airbnb 4.96 (25 reviews)').replace(/Airbnb 4\.94 \(35 reviews\)/g,'Airbnb 4.95 (38 reviews)').replace(/Airbnb 4\.(?:92|93) \((?:62|69) reviews\)/g,'Airbnb 4.92 (74 reviews)').replace(/Airbnb 4\.94 \((?:86|88) reviews\)/g,'Airbnb 4.93 (90 reviews)').replace(/Vrbo 9\.8\/10 \(35 reviews\)/g,'Vrbo 9.8/10 (38 reviews)').replace(/Vrbo 10\.0\/10 \(5 reviews\)/g,'Vrbo 10.0/10 (6 reviews)').replace(/Vrbo 9\.4\/10 \(9 reviews\)/g,'Vrbo 9.8/10 (17 reviews)').replace(/Vrbo 10\.0\/10 \(30 reviews\)/g,'Vrbo 10.0/10 (38 reviews)').replace(/Airbnb 4\.92\/5 · 105 verified reviews/g,'Airbnb 4.92/5 · 106 verified reviews').replace(/Airbnb 4\.96\/5 · 23 verified reviews/g,'Airbnb 4.96/5 · 25 verified reviews').replace(/Airbnb 4\.94\/5 · 88 verified reviews/g,'Airbnb 4.93/5 · 90 verified reviews').replace(/Top 10%/g,'Top 5%').replace(/top 10% home/g,'top 5% home').replace(/Airbnb ratings checked October 14, 2026/g,'Airbnb ratings checked October 18, 2026').replace(/Airbnb ([\d.]+) \(\d+ reviews?\)/g,'Airbnb verified reviews · $1/5').replace(/Vrbo ([\d.]+)\/10 \(\d+ reviews?\)/g,function(_,score){return 'Vrbo verified reviews · '+(Number(score)/2).toFixed(2)+'/5';});
+while((node=walker.nextNode())){var next=refresh(node.nodeValue);if(next!==node.nodeValue)node.nodeValue=next;}
+}
+function addReview(){
+var path=location.pathname.replace(/\/$/,"")||"/";
+var r=reviews[path];
+if(!r||document.getElementById("dayton-guest-review"))return;
+var headings=Array.prototype.slice.call(document.querySelectorAll("main h2"));
+var target=headings.find(function(h){return /Comfortable space for your stay/i.test(h.textContent||"");});
+if(!target)return;
+var section=document.createElement("section");
+section.id="dayton-guest-review";
+section.className="dayton-guest-review";
+section.setAttribute("aria-labelledby","dayton-review-heading");
+var h=document.createElement("h2");h.id="dayton-review-heading";h.textContent="What guests appreciate";
+var rating=document.createElement("p");rating.className="review-rating";rating.textContent=r.rating;
+var summary=document.createElement("p");summary.className="review-summary";summary.textContent=r.summary;
+var source=document.createElement("p");source.className="review-source";
+var link=document.createElement("a");link.href=r.url;link.target="_blank";link.rel="noopener noreferrer";link.textContent="Read verified reviews on Airbnb";
+var checked=document.createElement("span");checked.className="review-checked";checked.textContent="Airbnb ratings checked October 18, 2026";
+source.appendChild(link);source.appendChild(checked);
+section.appendChild(h);section.appendChild(rating);section.appendChild(summary);section.appendChild(source);
+target.parentNode.insertBefore(section,target);
+}
+function run(){updateCounts();addReview();}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",run);else run();
+
+})();
+});</script>
+
+
+<script id="dayton-airbnbs-property-comparison-script">window.dasAfterInitialLoad(function(){
+(function(){
+function addComparison(){
+if(location.pathname.replace(/\/$/,"")!=="/properties"||document.getElementById("dayton-property-comparison"))return;
+var target=Array.prototype.slice.call(document.querySelectorAll("main h2")).find(function(h){return /Search all available homes/i.test(h.textContent||"");});
+if(!target)return;
+var section=document.createElement("section");
+section.id="dayton-property-comparison";
+section.className="dayton-property-comparison";
+section.setAttribute("aria-labelledby","dayton-comparison-heading");
+section.innerHTML='<h2 id="dayton-comparison-heading">Compare our Dayton-area vacation rentals</h2><p class="comparison-intro">Find your fit, then select a home to see photos and availability.</p><div class="dayton-comparison-wrap"><table class="dayton-comparison-table"><thead><tr><th>Property</th><th>Location</th><th>Bedrooms</th><th>Bathrooms</th><th>Sleeps</th><th>Beds</th><th>Parking</th><th>Standout feature</th></tr></thead><tbody>'+
+'<tr><td data-label="Property"><a href="/cottage-damore-miamisburg"><span class="comparison-property-name">Cottage d’Amore</span><span class="comparison-property-action">View home <span aria-hidden="true">→</span></span></a></td><td data-label="Location">Miamisburg</td><td data-label="Bedrooms">3</td><td data-label="Bathrooms">2</td><td data-label="Sleeps">6</td><td data-label="Beds">1 king · 1 queen · 1 double</td><td data-label="Parking">Free on-site parking</td><td data-label="Standout">Walkable downtown location near the Great Miami River Trail</td></tr>'+
+'<tr><td data-label="Property"><a href="/deer-bluff-landing-huber-heights"><span class="comparison-property-name">Deer Bluff Landing</span><span class="comparison-property-action">View home <span aria-hidden="true">→</span></span></a></td><td data-label="Location">Huber Heights</td><td data-label="Bedrooms">4</td><td data-label="Bathrooms">2.5</td><td data-label="Sleeps">10</td><td data-label="Beds">2 kings · 3 queens</td><td data-label="Parking">Free on-site parking</td><td data-label="Standout">Game room and private movie room</td></tr>'+
+'<tr><td data-label="Property"><a href="/koi-house-kettering"><span class="comparison-property-name">Koi House of Kettering</span><span class="comparison-property-action">View home <span aria-hidden="true">→</span></span></a></td><td data-label="Location">Kettering</td><td data-label="Bedrooms">4</td><td data-label="Bathrooms">2</td><td data-label="Sleeps">8</td><td data-label="Beds">2 kings · 1 queen · 1 queen Murphy bed</td><td data-label="Parking">Free on-site parking</td><td data-label="Standout">Theater, game room and kids’ zone</td></tr>'+
+'<tr><td data-label="Property"><a href="/meadow-run-retreat"><span class="comparison-property-name">Meadow Run Retreat</span><span class="comparison-property-action">View home <span aria-hidden="true">→</span></span></a></td><td data-label="Location">Beavercreek</td><td data-label="Bedrooms">3</td><td data-label="Bathrooms">1</td><td data-label="Sleeps">6</td><td data-label="Beds">1 king · 1 queen · 1 double</td><td data-label="Parking">Free on-site parking</td><td data-label="Standout">Hot tub, fire pit and wooded setting</td></tr>'+
+'<tr><td data-label="Property"><a href="/tandem-trails-retreat-xenia"><span class="comparison-property-name">Tandem-Trails Retreat</span><span class="comparison-property-action">View home <span aria-hidden="true">→</span></span></a></td><td data-label="Location">Xenia</td><td data-label="Bedrooms">2</td><td data-label="Bathrooms">1</td><td data-label="Sleeps">4</td><td data-label="Beds">1 king · 2 twins</td><td data-label="Parking">Free on-site parking</td><td data-label="Standout">Direct access to Xenia’s paved bike-trail network</td></tr>'+
+'</tbody></table></div>';
+target.parentNode.insertBefore(section,target);
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",addComparison);else addComparison();
+
+})();
+});</script>
+
+<script type="application/ld+json" id="dayton-airbnbs-entity-schema">
+{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.daytonareastays.com/#organization","name":"Dayton Area Stays","alternateName":"DaytonAreaStays.com","url":"https://www.daytonareastays.com/","description":"Locally owned and professionally managed vacation rentals serving visitors to the Dayton, Ohio area.","areaServed":[{"@type":"City","name":"Beavercreek","containedInPlace":{"@type":"State","name":"Ohio"}},{"@type":"City","name":"Huber Heights","containedInPlace":{"@type":"State","name":"Ohio"}},{"@type":"City","name":"Kettering","containedInPlace":{"@type":"State","name":"Ohio"}},{"@type":"City","name":"Miamisburg","containedInPlace":{"@type":"State","name":"Ohio"}},{"@type":"City","name":"Xenia","containedInPlace":{"@type":"State","name":"Ohio"}}],"contactPoint":{"@type":"ContactPoint","contactType":"reservations and guest support","availableLanguage":"English","url":"https://www.daytonareastays.com/contact"},"member":{"@id":"https://www.daytonareastays.com/#renee-mcclure"}},{"@type":"Person","@id":"https://www.daytonareastays.com/#renee-mcclure","name":"Renee","jobTitle":"Dayton-area vacation rental host and manager","url":"https://www.daytonareastays.com/about","worksFor":{"@id":"https://www.daytonareastays.com/#organization"}}]}
+</script>
+<script id="dayton-airbnbs-entity-linker">window.dasAfterInitialLoad(function(){
+(function(){
+function linkEntities(){
+Array.prototype.slice.call(document.querySelectorAll('script[type="application/ld+json"]')).forEach(function(s){
+if(s.id==="dayton-airbnbs-entity-schema")return;
+try{
+var d=JSON.parse(s.textContent||"");
+if(d&&d["@type"]==="VacationRental"){
+if(!d["@id"])d["@id"]=(d.url||location.href)+"#vacation-rental";
+d.provider={"@id":"https://www.daytonareastays.com/#organization"};
+d.brand={"@id":"https://www.daytonareastays.com/#organization"};
+s.textContent=JSON.stringify(d);
+}
+}catch(e){}
+});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",linkEntities);else linkEntities();
+
+})();
+});</script>
+<script id="dayton-deferred-map-library">
+if(["/properties","/tandem-trails-retreat-xenia","/miamisburg-bike-trail-lodging"].indexOf(location.pathname.replace(/\/$/,""))!==-1){
+(function () {
+  'use strict';
+  var leafletPromise;
+  function asset(kind, urls, index) {
+    return new Promise(function (resolve, reject) {
+      if (index >= urls.length) { reject(new Error('Map library unavailable')); return; }
+      var node = document.createElement(kind === 'script' ? 'script' : 'link');
+      var done = false;
+      var timer = setTimeout(fail, 8000);
+      function fail() {
+        if (done) return;
+        done = true; clearTimeout(timer); node.remove();
+        asset(kind, urls, index + 1).then(resolve, reject);
+      }
+      node.onload = function () { if (!done) { done = true; clearTimeout(timer); resolve(); } };
+      node.onerror = fail;
+      if (kind === 'script') { node.src = urls[index]; node.async = true; }
+      else { node.rel = 'stylesheet'; node.href = urls[index]; }
+      document.head.appendChild(node);
+    });
+  }
+  function library() {
+    if (!leafletPromise) {
+      var roots = ['https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.'];
+      leafletPromise = Promise.all([
+        asset('style', roots.map(function (s) { return s + 'css'; }), 0),
+        window.L ? Promise.resolve() : asset('script', roots.map(function (s) { return s + 'js'; }), 0)
+      ]).catch(function (error) { leafletPromise = null; throw error; });
+    }
+    return leafletPromise;
+  }
+  window.dasWhenMapVisible = function (id, initialize) {
+    function observe() {
+      var element = document.getElementById(id);
+      if (!element || element.dataset.dasLazyMap) return;
+      element.dataset.dasLazyMap = 'waiting';
+      function start() {
+        if (element.dataset.dasLazyMap === 'loading' || element.dataset.dasLazyMap === 'ready') return;
+        element.dataset.dasLazyMap = 'loading';
+        element.setAttribute('aria-busy', 'true');
+        element.textContent = 'Loading map…';
+        library().then(function () {
+          element.textContent = '';
+          initialize();
+          element.dataset.dasLazyMap = 'ready';
+          element.setAttribute('aria-busy', 'false');
+          if (window.ResizeObserver && element._dasMap) {
+            new ResizeObserver(function () { element._dasMap.invalidateSize({ pan: false }); }).observe(element);
+          }
+        }).catch(function () {
+          element.dataset.dasLazyMap = 'error';
+          element.setAttribute('aria-busy', 'false');
+          element.textContent = 'The map could not load. ';
+          var retry = document.createElement('button');
+          retry.type = 'button'; retry.textContent = 'Retry map';
+          retry.addEventListener('click', start);
+          element.appendChild(retry);
+        });
+      }
+      if (window.IntersectionObserver) {
+        var observer = new IntersectionObserver(function (entries) {
+          if (entries.some(function (entry) { return entry.isIntersecting; })) { observer.disconnect(); start(); }
+        }, { rootMargin: '300px 0px' });
+        observer.observe(element);
+      } else start();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe, { once: true });
+    else observe();
+  };
+})();
+
+}
+</script>
+
+
+
+
+<script id="das-koi-hosted-image-20261019">
+(function(){'use strict';var broken='0c4b40c0-ef0e-463e-ae48-15d4c5f927d3.jpeg',replacement="https://static1.squarespace.com/static/6aa9b14fe350cc7e9077a574/t/6ad627a04537e87953157484/1792419744595/fast-0c4b40c0-ef0e-463e-ae48-15d4c5f927d3.webp";function repair(root){if(!root||root.nodeType!==1&&root.nodeType!==9)return;var imgs=root.tagName==='IMG'?[root]:root.querySelectorAll('img');Array.prototype.forEach.call(imgs,function(img){if((img.getAttribute('src')||'').indexOf(broken)<0&&(img.getAttribute('data-src')||'').indexOf(broken)<0)return;img.removeAttribute('srcset');img.removeAttribute('data-srcset');img.setAttribute('src',replacement);if(img.hasAttribute('data-src'))img.setAttribute('data-src',replacement);});}repair(document);var observer=new MutationObserver(function(records){records.forEach(function(record){record.addedNodes.forEach(repair);});});observer.observe(document.documentElement,{childList:true,subtree:true});function done(){repair(document);observer.disconnect();}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',done,{once:true});else done();window.addEventListener('load',function(){repair(document);},{once:true});})();
+</script>
+
+
+
+
+
+
+
+
+
+
+
+<script id="das-upcoming-events-20261026">(function(){'use strict';if(location.pathname.replace(/\/$/,'')!=='/dayton-area-guide')return;function refresh(){var root=document.getElementById('dayton-guest-events');if(!root)return;var parts=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date()),date={};parts.forEach(function(p){date[p.type]=p.value;});var today=date.year+'-'+date.month+'-'+date.day;if(root.dataset.filteredDay===today)return;root.dataset.filteredDay=today;var cutoff=new Date(Date.UTC(Number(date.year),Number(date.month)-1,Number(date.day)+9)).toISOString().slice(0,10);root.querySelectorAll('.dge-event[data-end]').forEach(function(el){var end=el.getAttribute('data-end'),start=el.getAttribute('data-start');el.hidden=end<today||!!start&&start>cutoff;});root.querySelectorAll('details').forEach(function(group){var count=group.querySelectorAll('.dge-event:not([hidden])').length,badge=group.querySelector('.dge-count');if(badge)badge.textContent=count+' event'+(count===1?'':'s');group.hidden=count===0;});var range=root.querySelector('.dge-range'),year=range&&(range.textContent.match(/20\d{2}/)||[])[0];if(year==='2026'){root.querySelectorAll('.dge-also a').forEach(function(a){var text=a.textContent,end=a.getAttribute('data-end');if(!end){if(text.indexOf('SALEM: Blood To Drink')===0&&text.indexOf('14–25')>-1)end='2026-10-25';else if(text.indexOf('The Stinky Cheese Man')===0&&text.indexOf('13–24')>-1)end='2026-10-24';else if(text.indexOf('Something Rotten!')===0&&text.indexOf('Nov. 8')>-1)end='2026-11-08';if(end)a.setAttribute('data-end',end);}if(end){a.hidden=end<today;if(a.nextElementSibling&&a.nextElementSibling.tagName==='BR')a.nextElementSibling.hidden=a.hidden;}});}var also=root.querySelector('.dge-also');if(also)also.hidden=!also.querySelector('a:not([hidden])');if(!root.querySelector('.dge-event:not([hidden])')&&!root.querySelector('.dge-also a:not([hidden])')&&!root.querySelector('.dge-empty')){var p=document.createElement('p');p.className='dge-empty';p.innerHTML='New event selections are being refreshed. <a href="https://www.daytonlive.org/events/" target="_blank" rel="noopener noreferrer">See the current Dayton Live calendar ↗</a>';root.appendChild(p);}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();window.addEventListener('pageshow',refresh);document.addEventListener('visibilitychange',function(){if(!document.hidden)refresh();});setInterval(refresh,60000);})();</script>
+<script id="das-link-policy-20261029">
+(function(){
+'use strict';
+var homes=['/cottage-damore-miamisburg','/deer-bluff-landing-huber-heights','/koi-house-kettering','/meadow-run-retreat','/tandem-trails-retreat-xenia'];
+function path(p){return p.replace(/[/]$/,'')||'/';}
+function apply(a){
+ if(!a||!a.matches('a[href]')||a.hasAttribute('download'))return;
+ var u;try{u=new URL(a.getAttribute('href'),location.href);}catch(e){return;}
+ if(!/^https?:$/.test(u.protocol))return;
+ var internal=[location.hostname,'www.daytonareastays.com','daytonareastays.com'].indexOf(u.hostname)!==-1;
+ var samePage=internal&&path(u.pathname)===path(location.pathname)&&u.search===location.search;
+ var ownerrez=u.hostname==='ownerrez.com'||u.hostname.endsWith('.ownerrez.com');
+ var propertyPage=homes.indexOf(path(location.pathname))!==-1;
+ var newTab=!samePage&&!(ownerrez&&propertyPage)&&(!internal||homes.indexOf(path(u.pathname))!==-1);
+ var target=newTab?'_blank':'_self';
+ if(a.getAttribute('target')!==target)a.setAttribute('target',target);
+ if(newTab&&!a.relList.contains('noopener'))a.relList.add('noopener');
+}
+function scan(root){if(root.nodeType!==1&&root.nodeType!==9)return;if(root.matches&&root.matches('a[href]'))apply(root);root.querySelectorAll('a[href]').forEach(apply);}
+function init(){scan(document);new MutationObserver(function(records){records.forEach(function(r){if(r.type==='attributes')apply(r.target);else r.addedNodes.forEach(scan);});}).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href','target']});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+function prepare(e){var el=e.target;apply(el&&el.closest?el.closest('a[href]'):null);}
+document.addEventListener('click',prepare,true);document.addEventListener('auxclick',prepare,true);
+})();
+</script>
+<script id="das-koi-primary-photo-20261029">
+(function(){
+'use strict';
+var photo='https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium';
+var cards='.dayton-property-card,.cmr-property-tile,.das-lodging-tile,.sp-stay-tile,.ds-card,.wk-stay-tile,.rd-stay-tile,.das-stay-tile,.mini-stay,.closing-home';
+function update(img){
+ if(!img||img.tagName!=='IMG'||img.closest('.gallery-slide'))return;
+ var card=img.closest(cards);if(!card)return;
+ var koi=/koi/i.test(img.alt)||Array.from(card.querySelectorAll('a[href]')).some(function(a){try{return new URL(a.href,location.href).pathname.replace(/[/]$/,'')==='/koi-house-kettering';}catch(e){return false;}});
+ if(!koi)return;
+ img.setAttribute('data-das-optimized','1');
+ img.removeAttribute('srcset');img.removeAttribute('data-srcset');
+ if(img.getAttribute('src')!==photo)img.setAttribute('src',photo);
+ ['data-src','data-image'].forEach(function(a){if(img.hasAttribute(a)&&img.getAttribute(a)!==photo)img.setAttribute(a,photo);});
+ if(img.alt!=='Full Kitchen with Eat-in Counter at Koi House of Kettering')img.alt='Full Kitchen with Eat-in Counter at Koi House of Kettering';
+ img.decoding='async';
+}
+function scan(root){if(root.nodeType!==1&&root.nodeType!==9)return;if(root.tagName==='IMG')update(root);root.querySelectorAll('img').forEach(update);}
+function init(){scan(document);new MutationObserver(function(records){records.forEach(function(r){if(r.type==='attributes')update(r.target);else r.addedNodes.forEach(scan);});}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src','srcset','data-src','data-srcset','data-image']});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+window.addEventListener('load',function(){scan(document);},{once:true});
+})();
+</script>
+<style id="das-property-gallery-size-20261029">main .property-detail .property-gallery{max-width:840px!important;width:100%;margin-left:auto;margin-right:auto;box-sizing:border-box}</style>
