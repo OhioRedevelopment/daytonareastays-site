@@ -154,6 +154,7 @@ window.DAS_HOMES = [
     parking: "Free driveway parking",
     review: null,
     isNew: true,
+    tile: { title: "Sauna & Game Room Stay", details: "4 bedrooms + kids’ room · 3 baths" },
     card: { img: "https://uc.orez.io/i/fdce64a12cb44a308164c3bfebc13923-Large", alt: "Game room with arcade cabinets and shuffleboard at The Arbor Hideaway" },
     strip: { img: "https://uc.orez.io/i/fdce64a12cb44a308164c3bfebc13923-Medium", alt: "Game room at The Arbor Hideaway", beds: "4 bedrooms + kids’ room · 3 baths" }
   }

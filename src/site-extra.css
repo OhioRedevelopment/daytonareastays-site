@@ -16,3 +16,7 @@
 }
 /* Shorter photo gallery (was 16:10, about 560px tall on a laptop). */
 body.collection-6b0e3d69f1303b6cfe17e34c .property-gallery img{aspect-ratio:2/1!important;max-height:440px;object-fit:cover}
+/* "All homes" tile rows on guide pages: 6 homes = 3 + 3 on desktop. */
+@media (min-width:768px){
+  .das-lodging-grid.das-lodging-grid-all{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:820px;margin-left:auto;margin-right:auto}
+}

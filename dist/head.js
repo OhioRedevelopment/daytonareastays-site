@@ -157,6 +157,7 @@ window.DAS_HOMES = [
     parking: "Free driveway parking",
     review: null,
     isNew: true,
+    tile: { title: "Sauna & Game Room Stay", details: "4 bedrooms + kids’ room · 3 baths" },
     card: { img: "https://uc.orez.io/i/fdce64a12cb44a308164c3bfebc13923-Large", alt: "Game room with arcade cabinets and shuffleboard at The Arbor Hideaway" },
     strip: { img: "https://uc.orez.io/i/fdce64a12cb44a308164c3bfebc13923-Medium", alt: "Game room at The Arbor Hideaway", beds: "4 bedrooms + kids’ room · 3 baths" }
   }
@@ -260,6 +261,30 @@ window.DAS_HOMES = [
     run(); setTimeout(run, 600); window.addEventListener('load', run);
     var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(run, 150); });
   }
+  /* "All homes" tile rows on guide pages (.das-lodging-grid, e.g. Family Coming to Dayton, Weddings).
+     Only rows that already list every other home get the missing (new) homes, so curated
+     "homes near X" rows are left alone. The new tile copies an existing tile's markup. */
+  function addLodgingTiles() {
+    Array.prototype.forEach.call(document.querySelectorAll('.das-lodging-grid'), function (grid) {
+      var tiles = grid.querySelectorAll(':scope > a.das-lodging-tile');
+      if (!tiles.length) return;
+      var have = {};
+      Array.prototype.forEach.call(tiles, function (a) { try { have[new URL(a.href, location.href).pathname.replace(/\/$/, '')] = 1; } catch (e) {} });
+      var missing = DAS.homes.filter(function (h) { return !have[h.path]; });
+      if (!missing.length || missing.some(function (h) { return !h.isNew; })) return;
+      missing.forEach(function (h) {
+        var a = tiles[tiles.length - 1].cloneNode(true), t = h.tile || {};
+        a.href = h.path; a.setAttribute('aria-label', 'View ' + h.name + ' in ' + h.city); a.setAttribute('data-das-generated', '1');
+        var img = a.querySelector('img');
+        if (img) { img.src = h.strip.img; img.alt = h.strip.alt; img.removeAttribute('srcset'); }
+        var strong = a.querySelector('strong'); if (strong) strong.textContent = (t.title || h.name) + ' \u2197';
+        var city = a.querySelector('.das-lodging-city'); if (city) city.textContent = h.city;
+        var det = a.querySelector('.das-lodging-details'); if (det) det.textContent = t.details || (h.bedrooms + ' bedrooms · ' + h.bathrooms + ' baths');
+        grid.appendChild(a);
+      });
+      grid.classList.add('das-lodging-grid-all');
+    });
+  }
   DAS.addMissingMapPins = function (element) {
     var map = element && element._dasMap, L = window.L;
     if (!map || !L) return;
@@ -273,7 +298,8 @@ window.DAS_HOMES = [
       m.setStyle({ className: 'stay-marker' });
     });
   };
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addCards, { once: true }); else addCards();
+  function start() { addCards(); addLodgingTiles(); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true }); else start();
   window.addEventListener('load', addCards, { once: true });
   window.addEventListener('mercury:load', addCards);
 })();
