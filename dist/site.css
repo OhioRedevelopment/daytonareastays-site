@@ -326,3 +326,11 @@ main .property-detail .property-gallery{max-width:840px!important;width:100%;mar
 @media (max-width:767px){
   #das-property-home-strip .das-home-row a.das-home-card:last-child{grid-column:auto;width:auto;justify-self:stretch}
 }
+/* The Arbor Hideaway page (Squarespace collection 6b0e3d69f1303b6cfe17e34c). */
+/* Same top spacing as the other property pages (Meadow Run, Koi House, etc.) — removes the big gap under the header. */
+@media (min-width:768px){
+  body.collection-6b0e3d69f1303b6cfe17e34c main .page-section{padding-top:0!important}
+  body.collection-6b0e3d69f1303b6cfe17e34c main .page-section > .content-wrapper{transform:translateY(-55px)!important;margin-bottom:-55px!important}
+}
+/* Shorter photo gallery (was 16:10, about 560px tall on a laptop). */
+body.collection-6b0e3d69f1303b6cfe17e34c .property-gallery img{aspect-ratio:2/1!important;max-height:440px;object-fit:cover}
