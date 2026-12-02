@@ -8,6 +8,9 @@
   To add a home: copy one entry, change the values, save. To remove a home: delete its entry.
   Order here = order on the site.
 */
+/* Display order for the home cards (Tony, Dec 2, 2026). Homes not named here follow, in list order. */
+window.DAS_ORDER = ["/deer-bluff-landing-huber-heights", "/koi-house-kettering", "/meadow-run-retreat", "/tandem-trails-retreat-xenia", "/the-arbor-hideaway-west-carrollton", "/cottage-damore-miamisburg"];
+
 window.DAS_HOMES = [
   {
     path: "/cottage-damore-miamisburg",
@@ -31,6 +34,9 @@ window.DAS_HOMES = [
     standout: "Walkable downtown location near the Great Miami River Trail",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests consistently mention walkability, comfort, cleanliness and Renee’s attentive communication.", url: "https://www.airbnb.com/rooms/862457541449175550" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp", alt: "Cottage d’Amore exterior in downtown Miamisburg" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.92/5", "Vrbo verified reviews · 4.90/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp", alt: "Cottage d’Amore exterior", beds: "3 bedrooms · 2 baths" }
   },
   {
@@ -55,6 +61,9 @@ window.DAS_HOMES = [
     standout: "Game room and private movie room",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.96/5", summary: "Airbnb recognizes Deer Bluff Landing as a Guest Favorite and a top 5% home based on ratings, reviews and reliability.", url: "https://www.airbnb.com/rooms/1676853958728910589" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp", alt: "Colorful game room at Deer Bluff Landing in Huber Heights" },
+    badge: { text: "Guest favorite", small: "Top 5% of homes" },
+    ratings: ["Airbnb verified reviews · 4.96/5", "Vrbo verified reviews · 5.00/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp", alt: "Deer Bluff Landing game room", beds: "4 bedrooms · 2.5 baths" }
   },
   {
@@ -79,6 +88,9 @@ window.DAS_HOMES = [
     standout: "Theater, game room and kids’ zone",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.95/5", summary: "Guests describe the home as neat, accurate to the listing and conveniently located near restaurants and amenities.", url: "https://www.airbnb.com/rooms/1442120625005240974" },
+    card: { img: "https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium", alt: "Full Kitchen with Eat-in Counter at Koi House of Kettering" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.95/5", "Vrbo verified reviews · 5.00/5"],
     strip: { img: "https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium", alt: "Full Kitchen with Eat-in Counter at Koi House of Kettering", beds: "4 bedrooms · 2 baths" }
   },
   {
@@ -103,6 +115,9 @@ window.DAS_HOMES = [
     standout: "Hot tub, fire pit and wooded setting",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests repeatedly mention cleanliness, comfortable beds, cozy design and Renee’s quick communication.", url: "https://www.airbnb.com/rooms/1234381288265927432" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp", alt: "Feature kitchen at Meadow Run Retreat in Beavercreek" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.92/5", "Vrbo verified reviews · 4.90/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp", alt: "Kitchen at Meadow Run Retreat", beds: "3 bedrooms · 1 bath" }
   },
   {
@@ -127,6 +142,9 @@ window.DAS_HOMES = [
     standout: "Direct access to Xenia’s paved bike-trail network",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.93/5", summary: "Guests frequently mention bike access, cleanliness, comfort, location and Renee’s hospitality.", url: "https://www.airbnb.com/rooms/898815190848249365" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/1c000c28-2205-4496-9dab-87e5cf682f91/fast-f952a548d08c46178fcca40efed449b6.webp?content-type=image%2Fwebp", alt: "Tandem-Trails Retreat exterior in Xenia" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.93/5", "Vrbo verified reviews · 5.00/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/c453b2cc-beac-44d4-9e4b-93998e0ed294/guide-tandem-kitchen-1000.webp?content-type=image%2Fwebp", alt: "Kitchen at Tandem-Trails Retreat", beds: "2 bedrooms · 1 bath" }
   },
   {
