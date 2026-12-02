@@ -109,6 +109,11 @@ html.das-warm-house #siteWrapper #page article.property-detail > div.ratings{dis
 html.das-warm-house #siteWrapper #page article.property-detail p,html.das-warm-house #siteWrapper #page article.property-detail li{font-size:16px;line-height:1.6;color:var(--dwh-ink)}
 html.das-warm-house #siteWrapper #page article.property-detail > div.detail-grid > section{display:block!important;width:100%!important;max-width:none!important;grid-column:auto!important;box-sizing:border-box}
 html.das-warm-house #siteWrapper #page article.property-detail a{color:var(--dwh-teal)}
+/* Guest reviews: two per row, wide and short */
+html.das-warm-house #siteWrapper #page article.property-detail .das-quotes{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+html.das-warm-house #siteWrapper #page article.property-detail .das-quotes blockquote{margin:0!important;padding:14px 20px!important}
+html.das-warm-house #siteWrapper #page article.property-detail .das-quotes blockquote,html.das-warm-house #siteWrapper #page article.property-detail .das-quotes blockquote *{text-align:left!important}
+@media(max-width:767px){html.das-warm-house #siteWrapper #page article.property-detail .das-quotes{grid-template-columns:1fr!important}}
 /* Booking choices: one clear direct button, the rest as small links */
 html.das-warm-house #siteWrapper #page article.property-detail > nav.dayton-booking-choices{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center!important;gap:8px 18px!important}
 html.das-warm-house #siteWrapper #page article.property-detail > nav.dayton-booking-choices a.dayton-booking-choice-direct{background:var(--dwh-teal)!important;color:#fff!important;border-radius:999px!important;padding:12px 22px!important;flex:0 0 auto!important;width:auto!important;min-height:0!important}
