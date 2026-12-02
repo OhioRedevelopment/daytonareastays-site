@@ -550,14 +550,15 @@ window.DAS_HOMES = [
   'use strict';
   var LIVE = true; /* live since Dec 2, 2026 (Tony) */
   var KEY = 'das-warm-page';
-  var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true } };
+  var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true },
+    '/dayton-area-guide': { homeNames: true, preview: true } }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
-  function flag() {
+  function flag(cfg) {
     try {
       var m = location.search.match(/[?&]das-warm-page=([01])/);
       if (m) { if (m[1] === '1') sessionStorage.setItem(KEY, '1'); else sessionStorage.removeItem(KEY); }
-      return LIVE || sessionStorage.getItem(KEY) === '1';
-    } catch (e) { return LIVE || /[?&]das-warm-page=1/.test(location.search); }
+      return (LIVE && !cfg.preview) || sessionStorage.getItem(KEY) === '1';
+    } catch (e) { return (LIVE && !cfg.preview) || /[?&]das-warm-page=1/.test(location.search); }
   }
   function fonts() {
     if (document.getElementById('dwh-fonts')) return;
@@ -626,14 +627,26 @@ window.DAS_HOMES = [
     fe0.classList.add('dwp-moved-empty');
     secs.slice(1).forEach(function (sec) { if (!sec.querySelector('.fe-block')) sec.classList.add('dwp-moved-empty'); });
   }
+  /* Guide pages: the home tiles still carry old marketing titles ("Hot Tub Retreat"); show each home's real name from homes.js */
+  function homeNames() {
+    if (!window.DAS) return;
+    var map = {};
+    DAS.homes.forEach(function (h) { map[h.path.replace(/\/$/, '')] = h; });
+    var tiles = document.querySelectorAll('a.das-stay-tile, a.das-lodging-tile');
+    for (var i = 0; i < tiles.length; i++) {
+      var h = map[tiles[i].pathname.replace(/\/$/, '')], st = tiles[i].querySelector('strong');
+      if (h && st && st.firstChild && st.firstChild.nodeType === 3) st.firstChild.nodeValue = h.name + ' ';
+    }
+  }
   function run() {
     var cfg = PAGES[path()];
-    if (!cfg || !flag()) return;
+    if (!cfg || !flag(cfg)) return;
     document.documentElement.classList.add('das-warm-page');
     fonts();
     if (cfg.twoColumn) twoColumn(cfg.twoColumn);
     if (cfg.homesPhoto) homesPhoto();
     if (cfg.chips && window.DAS) credChips();
+    if (cfg.homeNames) homeNames();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); }, { once: true });
