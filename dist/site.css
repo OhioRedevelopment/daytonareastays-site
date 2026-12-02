@@ -338,3 +338,7 @@ body.collection-6b0e3d69f1303b6cfe17e34c .property-gallery img{aspect-ratio:2/1!
 @media (min-width:768px){
   .das-lodging-grid.das-lodging-grid-all{grid-template-columns:repeat(3,minmax(0,1fr))!important;max-width:820px;margin-left:auto;margin-right:auto}
 }
+/* Warm homepage preview: lighter, daytime-looking hero photo (Tony, Dec 2, 2026). */
+html body #das-warm .hero img.bg{filter:brightness(1.38) saturate(1.12) contrast(.92) sepia(.04)}
+html body #das-warm .hero:after{background:linear-gradient(180deg,rgba(18,38,45,0) 0%,rgba(18,38,45,.12) 40%,rgba(18,38,45,.55) 100%)}
+html body #das-warm .hero .big,html body #das-warm .hero h1,html body #das-warm .hero p.sub{text-shadow:0 2px 14px rgba(0,0,0,.45)}
