@@ -114,6 +114,9 @@ html.das-warm-house #siteWrapper #page article.property-detail .das-quotes{grid-
 html.das-warm-house #siteWrapper #page article.property-detail .das-quotes blockquote{margin:0!important;padding:14px 20px!important}
 html.das-warm-house #siteWrapper #page article.property-detail .das-quotes blockquote,html.das-warm-house #siteWrapper #page article.property-detail .das-quotes blockquote *{text-align:left!important}
 @media(max-width:767px){html.das-warm-house #siteWrapper #page article.property-detail .das-quotes{grid-template-columns:1fr!important}}
+/* Airbnb Guest favorite / Top 5% badge */
+html.das-warm-house #siteWrapper #page p.dwh-badge{display:inline-flex!important;align-items:center;gap:6px;background:#fdf3dc!important;color:#6f5210!important;border:1px solid #efd59a;border-radius:999px;padding:6px 14px!important;font-weight:700!important;font-size:14px!important;line-height:1.3!important;margin:0 0 12px!important}
+html.das-warm-house #siteWrapper #page p.dwh-badge .dwh-star{color:#d9962b}
 /* Booking choices: one clear direct button, the rest as small links */
 html.das-warm-house #siteWrapper #page article.property-detail > nav.dayton-booking-choices{display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center!important;gap:8px 18px!important}
 html.das-warm-house #siteWrapper #page article.property-detail > nav.dayton-booking-choices a.dayton-booking-choice-direct{background:var(--dwh-teal)!important;color:#fff!important;border-radius:999px!important;padding:12px 22px!important;flex:0 0 auto!important;width:auto!important;min-height:0!important}
