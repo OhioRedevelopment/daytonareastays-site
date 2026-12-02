@@ -10,7 +10,7 @@
   var LIVE = true; /* live since Dec 2, 2026 (Tony) */
   var KEY = 'das-warm-page';
   var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true },
-    '/dayton-area-guide': { homeNames: true, preview: true } }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
+    '/dayton-area-guide': { homeNames: true, guide: true, preview: true } }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
   function flag(cfg) {
     try {
@@ -97,6 +97,167 @@
       if (h && st && st.firstChild && st.firstChild.nodeType === 3) st.firstChild.nodeValue = h.name + ' ';
     }
   }
+  /* ---------- Dayton Area Guide redesign (Tony, Dec 2, 2026: items 1–6) ----------
+     1. "Nearest home" on each attraction  2. one homes strip + "More" on long text  3. sticky category bar
+     4. photos on attraction cards (free-license Wikimedia Commons photos, credited)  5. events from the list below
+     (expired ones hide themselves)  6. one heading style.
+     To update events: edit EVENTS (start/end as YYYY-MM-DD). Drive times: OpenStreetMap routing, no traffic, Dec 2, 2026. */
+  var NEAR = { /* venue: [home path, minutes] */
+    afm: ['/deer-bluff-landing-huber-heights', 14], carillon: ['/koi-house-kettering', 8], dai: ['/koi-house-kettering', 12],
+    packard: ['/koi-house-kettering', 9], boonshoft: ['/koi-house-kettering', 15], clifton: ['/tandem-trails-retreat-xenia', 18],
+    youngs: ['/tandem-trails-retreat-xenia', 12], ys: ['/tandem-trails-retreat-xenia', 11], schuster: ['/koi-house-kettering', 10],
+    ballpark: ['/koi-house-kettering', 10], onpar: ['/meadow-run-retreat', 7], fraze: ['/koi-house-kettering', 3],
+    rose: ['/deer-bluff-landing-huber-heights', 9], round1: ['/meadow-run-retreat', 11], grist: ['/koi-house-kettering', 9],
+    cox: ['/the-arbor-hideaway-west-carrollton', 4], udarena: ['/koi-house-kettering', 11] };
+  var VENUES = [ /* card title pattern -> venue */
+    [/air force museum|museum of the u\.?s\.? air force/i, 'afm'], [/carillon/i, 'carillon'], [/dayton art institute/i, 'dai'],
+    [/packard/i, 'packard'], [/boonshoft/i, 'boonshoft'], [/clifton mill/i, 'clifton'], [/young.s jersey dairy/i, 'youngs'],
+    [/^yellow springs/i, 'ys'], [/^dayton live/i, 'schuster'], [/dragons/i, 'ballpark'], [/pins mechanical/i, 'ballpark'],
+    [/on par/i, 'onpar'], [/fraze/i, 'fraze'], [/rose music/i, 'rose'], [/round1|round one/i, 'round1'], [/^grist$/i, 'grist'],
+    [/five rivers metroparks/i, 'cox', 'Cox Arboretum'] ];
+  var C = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  var PHOTOS = { /* venue: [image, credit, license, Commons file] */
+    carillon: [C + '7/7f/Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg/900px-Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg', 'Jsteeber', 'CC BY-SA 4.0', 'Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg'],
+    dai: [C + '7/72/The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg/900px-The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg', 'Warren LeMay', 'CC BY-SA 2.0', 'The_Dayton_Art_Institute,_Belmonte_Park,_Grafton_Hill,_Dayton,_OH.jpg'],
+    packard: [C + '2/23/1937_Packard_Coupe.jpg/900px-1937_Packard_Coupe.jpg', "Don O'Brien", 'CC BY 2.0', '1937_Packard_Coupe.jpg'],
+    boonshoft: [C + 'c/c6/Boonshoftmuseumof_discovery1.JPG/900px-Boonshoftmuseumof_discovery1.JPG', 'Texas141', 'CC BY-SA 3.0', 'Boonshoftmuseumof_discovery1.JPG'],
+    clifton: [C + 'f/f9/Clifton_Mill_in_Clifton%2C_Ohio_2.jpg/900px-Clifton_Mill_in_Clifton%2C_Ohio_2.jpg', 'Eoline', 'CC0', 'Clifton_Mill_in_Clifton,_Ohio_2.jpg'],
+    ys: [C + '8/8e/Yellow_Springs_Station.jpg/900px-Yellow_Springs_Station.jpg', 'Jamie Holly', 'CC BY-SA 2.0', 'Yellow_Springs_Station.jpg'],
+    schuster: [C + 'f/f8/Schuster_Center_2017.jpg/900px-Schuster_Center_2017.jpg', 'TastyPoutine', 'CC BY-SA 4.0', 'Schuster_Center_2017.jpg'],
+    ballpark: [C + 'e/eb/Day_Air_Ballpark.jpg/900px-Day_Air_Ballpark.jpg', 'Godrags01', 'CC BY-SA 4.0', 'Day_Air_Ballpark.jpg'],
+    fraze: [C + '8/8e/Frazeentrance.jpg/900px-Frazeentrance.jpg', 'Coastermom', 'CC BY 3.0', 'Frazeentrance.jpg'],
+    onpar: [C + '3/36/Duckpin_bowling_in_Pittsburgh_02.jpg/900px-Duckpin_bowling_in_Pittsburgh_02.jpg', 'Nosferattus', 'CC0', 'Duckpin_bowling_in_Pittsburgh_02.jpg'],
+    cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/900px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'] };
+  var EVENTS_UPDATED = 'Dec. 2, 2026';
+  var EVENTS = [ /* start, end, title, where, when, url */
+    ['2026-11-24', '2026-12-30', 'A Carillon Christmas', 'Carillon Historical Park · Dayton', 'Evenings from 5 p.m. · Closed Dec. 24–25', 'https://www.daytonhistory.org/'],
+    ['2026-11-27', '2026-12-30', 'Legendary Lights of Clifton Mill', 'Historic Clifton Mill · Clifton', 'Nightly, 6–9 p.m. · Check the site for final dates', 'https://cliftonmill.com/christmas-lights'],
+    ['2026-11-13', '2027-01-02', 'Deck the Diamond', 'Day Air Ballpark · Dayton', 'Dec. 5–6, then nightly Dec. 8–Jan. 2 (not Christmas)', 'https://www.dragonsdeckthediamond.com/'],
+    ['2026-11-12', '2026-12-28', 'Santa Claus: The Musical / The Gift of Christmas', 'La Comedia Dinner Theatre · Springboro', 'Selected performances', 'https://www.lacomedia.com/'],
+    ['2026-10-17', '2027-01-10', 'Wall Power! Spectacular Quilts', 'Dayton Art Institute · Dayton', 'Exhibition through Jan. 10', 'https://www.daytonartinstitute.org/'],
+    ['2026-12-04', '2026-12-06', 'A Christmas Story: The Musical', 'Schuster Center · Dayton', 'Dec. 4–6', 'https://www.daytonlive.org/events/christmas-story/'],
+    ['2026-12-11', '2026-12-20', 'The Nutcracker', 'Dayton Ballet & Dayton Philharmonic · Schuster Center', 'Dec. 11–13 and 18–20', 'https://www.daytonlive.org/events/nutcracker/'],
+    ['2026-12-12', '2026-12-12', 'Flyers Men’s Basketball vs. South Florida', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'],
+    ['2026-12-13', '2026-12-13', 'Two Worlds: Above and Below the Sea', 'Victoria Theatre · Dayton', 'David Doubilet & Jennifer Hayes', 'https://www.daytonlive.org/'],
+    ['2026-12-15', '2026-12-15', 'Flyers Men’s Basketball vs. UT Rio Grande Valley', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'],
+    ['2026-12-16', '2026-12-16', 'Handel’s Messiah', 'Dayton Philharmonic · Schuster Center', 'One night only', 'https://www.daytonlive.org/events/handels-messiah/'],
+    ['2026-12-23', '2026-12-23', 'Flyers Men’s Basketball vs. Southeastern Louisiana', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'] ];
+  var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  function d8(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
+  function homeBy(p) { for (var i = 0; i < DAS.homes.length; i++) if (DAS.homes[i].path === p) return DAS.homes[i]; return null; }
+  function el(tag, cls, html) { var e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function venueOf(title) {
+    for (var i = 0; i < VENUES.length; i++) if (VENUES[i][0].test(title)) return { key: VENUES[i][1], label: VENUES[i][2] || '' };
+    return null;
+  }
+  function guide() {
+    if (document.querySelector('.dwp-catbar')) return;
+    var main = document.querySelector('.da-guide.das-guide-main');
+    if (!main) return;
+    document.documentElement.classList.add('dwp-guide');
+    /* 2a. one homes strip (all our homes, site order); the repeats further down are hidden */
+    var strips = document.querySelectorAll('.das-stay-strip');
+    for (var s = 1; s < strips.length; s++) strips[s].classList.add('dwp-hide');
+    if (strips[0]) {
+      var order = window.DAS_ORDER || [], homes = DAS.homes.slice().sort(function (a, b) {
+        var i = order.indexOf(a.path), j = order.indexOf(b.path); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
+      }).filter(function (h) { return h.card && h.card.img; });
+      var hd = strips[0].querySelector('.das-stay-heading'), grid = strips[0].querySelector('.das-stay-grid');
+      if (hd) hd.textContent = 'Stay close to it all: our ' + homes.length + ' Dayton-area homes';
+      if (grid) {
+        grid.classList.add('dwp-stay-grid');
+        grid.innerHTML = homes.map(function (h) {
+          return '<a class="das-stay-tile" href="' + DAS.esc(h.path) + '"><img src="' + DAS.esc(h.card.img) + '" alt="' + DAS.esc(h.card.alt || h.name) + '" loading="lazy" decoding="async">' +
+            '<span class="das-stay-copy"><strong>' + DAS.esc(h.name) + ' <span aria-hidden="true" class="das-stay-arrow">→</span></strong><span class="das-stay-city">' + DAS.esc(h.city) + '</span>' +
+            '<span class="das-stay-details">' + h.bedrooms + ' bedrooms · ' + h.bathrooms + ' bath' + (h.bathrooms == 1 ? '' : 's') + ' · sleeps ' + h.sleeps + '</span></span></a>';
+        }).join('');
+      }
+    }
+    /* 1 + 4. nearest home and photo on each attraction card */
+    var cards = main.querySelectorAll('#das-dayton-shortlist .shortlist-card, #attractions article, #entertainment article');
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c], h3 = card.querySelector('h3');
+      if (!h3 || card.querySelector('.dwp-near')) continue;
+      var v = venueOf(h3.textContent.trim());
+      if (!v) continue;
+      var n = NEAR[v.key], home = n && homeBy(n[0]);
+      if (home) {
+        var near = el('a', 'dwp-near', '<span class="dwp-near-ic" aria-hidden="true">⌂</span>' + (v.label ? DAS.esc(v.label) + ': ' : '') + 'about ' + n[1] + ' min from <b>' + DAS.esc(home.name) + '</b>');
+        near.href = home.path;
+        var more = card.querySelector('a.more, a:last-of-type');
+        if (more && more.parentNode === card) card.insertBefore(near, more); else card.appendChild(near);
+      }
+      var ph = PHOTOS[v.key];
+      if (ph && card.tagName === 'ARTICLE' && !card.querySelector('img')) {
+        var fig = el('figure', 'dwp-card-photo', '<img src="' + ph[0] + '" alt="' + DAS.esc(h3.textContent.trim()) + '" loading="lazy" decoding="async">' +
+          '<figcaption><a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ph[3]) + '" target="_blank" rel="noopener">Photo: ' + DAS.esc(ph[1]) + ' · ' + ph[2] + '</a></figcaption>');
+        card.insertBefore(fig, card.firstChild);
+        card.classList.add('dwp-has-photo');
+      }
+    }
+    /* 2b. long descriptions show 3 lines with a "More" button (the full text stays on the page for Google) */
+    var ps = main.querySelectorAll('section article p, #more-to-explore article p');
+    for (var p = 0; p < ps.length; p++) {
+      var para = ps[p];
+      if (para.classList.contains('dwp-clamp') || para.textContent.trim().length < 150) continue;
+      para.classList.add('dwp-clamp');
+      var btn = el('button', 'dwp-more', 'More');
+      btn.type = 'button';
+      btn.addEventListener('click', (function (pp) { return function (e) {
+        var open = pp.classList.toggle('dwp-open'); e.currentTarget.textContent = open ? 'Less' : 'More';
+      }; })(para));
+      para.parentNode.insertBefore(btn, para.nextSibling);
+    }
+    /* 5. events */
+    events();
+    /* 3. category bar that stays at the top while scrolling */
+    var map = document.querySelector('.dayton-map-section');
+    if (map && !map.id) map.id = 'dwp-map';
+    var links = [['dayton-guest-events', 'Events'], ['das-dayton-shortlist', 'Top 6'], ['attractions', 'Attractions'], ['entertainment', 'Entertainment'],
+      ['restaurants', 'Food'], ['more-to-explore', 'Outdoors & more'], [map ? map.id : '', 'Map']].filter(function (l) { return l[0] && document.getElementById(l[0]); });
+    var bar = el('nav', 'dwp-catbar', '<div class="dwp-catbar-in">' + links.map(function (l) { return '<a href="#' + l[0] + '" data-id="' + l[0] + '">' + l[1] + '</a>'; }).join('') +
+      '<a class="dwp-catbar-cta" href="/properties">See our homes</a></div>');
+    bar.setAttribute('aria-label', 'Guide sections');
+    document.body.appendChild(bar);
+    var hero = document.querySelector('.guide-hero');
+    function spy() {
+      var show = !hero || hero.getBoundingClientRect().bottom < 0;
+      bar.classList.toggle('dwp-on', show);
+      var cur = '';
+      links.forEach(function (l) { var t = document.getElementById(l[0]); if (t && t.getBoundingClientRect().top < 140) cur = l[0]; });
+      var as = bar.querySelectorAll('a[data-id]');
+      for (var i = 0; i < as.length; i++) as[i].classList.toggle('dwp-cur', as[i].getAttribute('data-id') === cur);
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+  }
+  function events() {
+    var box = document.getElementById('dayton-guest-events');
+    if (!box || box.querySelector('.dwp-events')) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var horizon = new Date(today.getTime() + 60 * 864e5);
+    var list = EVENTS.filter(function (e) { return d8(e[1]) >= today && d8(e[0]) <= horizon; })
+      .sort(function (a, b) { var A = d8(a[0]) < today ? today : d8(a[0]), B = d8(b[0]) < today ? today : d8(b[0]); return A - B || d8(a[1]) - d8(b[1]); });
+    /* hide the old hand-typed list */
+    var kids = box.children;
+    for (var k = 0; k < kids.length; k++) if (!/^H2$/.test(kids[k].tagName) && !kids[k].classList.contains('dge-sub')) kids[k].classList.add('dwp-hide');
+    var wrap = el('div', 'dwp-events');
+    if (!list.length) {
+      wrap.innerHTML = '<p class="dwp-ev-note">New events are on the way. In the meantime, see <a href="#attractions">the top attractions</a> below.</p>';
+    } else {
+      wrap.innerHTML = '<p class="dwp-ev-note">Updated ' + EVENTS_UPDATED + ' · Dates and times can change, so check the official site before you go.</p><div class="dwp-ev-list">' +
+        list.map(function (e, i) {
+          var s = d8(e[0]), f = d8(e[1]), on = s <= today && f > s;
+          var badge = on ? '<span class="dwp-ev-m">Now</span><strong>thru</strong><span class="dwp-ev-m">' + MON[f.getMonth()] + ' ' + f.getDate() + '</span>'
+            : '<span class="dwp-ev-m">' + MON[s.getMonth()] + '</span><strong>' + s.getDate() + (f > s && f.getMonth() === s.getMonth() ? '–' + f.getDate() : '') + '</strong>' + (f > s && f.getMonth() !== s.getMonth() ? '<span class="dwp-ev-m">–' + MON[f.getMonth()] + ' ' + f.getDate() + '</span>' : '');
+          return '<article class="dwp-ev' + (i >= 6 ? ' dwp-ev-extra' : '') + '"><div class="dwp-ev-date">' + badge + '</div><div class="dwp-ev-info"><h3>' + DAS.esc(e[2]) + '</h3><p>' + DAS.esc(e[3]) + ' · ' + DAS.esc(e[4]) + '</p></div>' +
+            '<a class="dwp-ev-link" href="' + e[5] + '" target="_blank" rel="noopener">Details ↗</a></article>';
+        }).join('') + '</div>' + (list.length > 6 ? '<button type="button" class="dwp-more dwp-ev-all">Show all ' + list.length + ' events</button>' : '');
+    }
+    box.appendChild(wrap);
+    var all = wrap.querySelector('.dwp-ev-all');
+    if (all) all.addEventListener('click', function () { wrap.classList.add('dwp-ev-open'); all.remove(); });
+  }
   function run() {
     var cfg = PAGES[path()];
     if (!cfg || !flag(cfg)) return;
@@ -106,6 +267,7 @@
     if (cfg.homesPhoto) homesPhoto();
     if (cfg.chips && window.DAS) credChips();
     if (cfg.homeNames) homeNames();
+    if (cfg.guide && window.DAS) guide();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); }, { once: true });
