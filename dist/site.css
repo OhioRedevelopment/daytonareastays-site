@@ -562,3 +562,4 @@ html.das-warm-page body #siteWrapper #footer-sections p{color:#3f5358!important}
 html.das-warm-page body #siteWrapper #footer-sections .planning-links a{background:#315f70!important;color:#fff!important;border-color:#315f70!important}
 html.das-warm-page body,html.das-warm-page body #siteWrapper #footer-sections,html.das-warm-page body #das-privacy-link{background:#e6efee!important}
 @media(max-width:767px){html.das-warm-page #siteWrapper #page#page .sqs-site-style-form{padding:18px 16px!important}html.das-warm-page #siteWrapper #page#page .dwp-home-name{font-size:12px;padding:4px 10px}}
+html.das-warm-page #siteWrapper #page#page form .caption-text,html.das-warm-page #siteWrapper #page#page form .caption{color:#263330!important;opacity:1!important}
