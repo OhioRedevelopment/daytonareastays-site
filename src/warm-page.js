@@ -116,6 +116,7 @@
     [/on par/i, 'onpar'], [/fraze/i, 'fraze'], [/rose music/i, 'rose'], [/round1|round one/i, 'round1'], [/^grist$/i, 'grist'],
     [/five rivers metroparks/i, 'cox', 'Cox Arboretum'] ];
   var C = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
+  var U = 'https://images.unsplash.com/'; /* Unsplash License: free to use, credit appreciated */
   var PHOTOS = { /* venue: [image, credit, license, Commons file] */
     carillon: [C + '7/7f/Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg/960px-Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg', 'Jsteeber', 'CC BY-SA 4.0', 'Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg'],
     dai: [C + '7/72/The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg/960px-The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg', 'Warren LeMay', 'CC BY-SA 2.0', 'The_Dayton_Art_Institute,_Belmonte_Park,_Grafton_Hill,_Dayton,_OH.jpg'],
@@ -127,7 +128,11 @@
     ballpark: [C + 'e/eb/Day_Air_Ballpark.jpg/960px-Day_Air_Ballpark.jpg', 'Godrags01', 'CC BY-SA 4.0', 'Day_Air_Ballpark.jpg'],
     fraze: [C + '8/8e/Frazeentrance.jpg/960px-Frazeentrance.jpg', 'Coastermom', 'CC BY 3.0', 'Frazeentrance.jpg'],
     onpar: [C + '3/36/Duckpin_bowling_in_Pittsburgh_02.jpg/960px-Duckpin_bowling_in_Pittsburgh_02.jpg', 'Nosferattus', 'CC0', 'Duckpin_bowling_in_Pittsburgh_02.jpg'],
-    cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/960px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'] };
+    cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/960px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'],
+    afm: [C + '5/5a/United_States_Air_Force_-_Northrop_Grumman_B-2_Spirit_Stealth_Bomber_4.jpg/960px-United_States_Air_Force_-_Northrop_Grumman_B-2_Spirit_Stealth_Bomber_4.jpg', 'James St. John', 'CC BY 2.0', 'United_States_Air_Force_-_Northrop_Grumman_B-2_Spirit_Stealth_Bomber_4.jpg'],
+    youngs: [U + 'photo-1726054625412-796b67492050?w=960&q=75&auto=format&fit=crop', 'Meg Jenson', 'Unsplash', 'https://unsplash.com/photos/ZUcI_fFhG5k'],
+    rose: [U + 'photo-1584521347968-ebb12c65f9bd?w=960&q=75&auto=format&fit=crop', 'Unsplash', 'Unsplash', 'https://unsplash.com/photos/PRakfbPONWU'],
+    round1: [U + 'photo-1553640627-57a6de3bf0ff?w=960&q=75&auto=format&fit=crop', 'Matt & Chris Pua', 'Unsplash', 'https://unsplash.com/photos/_aSOc5RT-8U'] };
   /* Events come from the shared list in src/events.js (refreshed every 3 days); the list below is only a fallback. */
   var EVENTS_UPDATED = (window.DAS_EVENTS && DAS_EVENTS.updated) || 'Dec. 2, 2026';
   var EVENTS = (window.DAS_EVENTS && DAS_EVENTS.list) || [ /* start, end, title, where, when, url */
@@ -195,7 +200,7 @@
       var ph = PHOTOS[v.key];
       if (ph && card.tagName === 'ARTICLE' && !card.querySelector('img')) {
         var fig = el('figure', 'dwp-card-photo', '<img src="' + ph[0] + '" alt="' + DAS.esc(h3.textContent.trim()) + '" loading="lazy" decoding="async">' +
-          '<figcaption><a href="https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ph[3]) + '" target="_blank" rel="noopener">Photo: ' + DAS.esc(ph[1]) + ' · ' + ph[2] + '</a></figcaption>');
+          '<figcaption><a href="' + (/^https?:/.test(ph[3]) ? ph[3] : 'https://commons.wikimedia.org/wiki/File:' + encodeURIComponent(ph[3])) + '" target="_blank" rel="noopener">Photo: ' + DAS.esc(ph[1] === ph[2] ? ph[1] : ph[1] + ' · ' + ph[2]) + '</a></figcaption>');
         card.insertBefore(fig, card.firstChild);
         card.classList.add('dwp-has-photo');
       }
