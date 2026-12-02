@@ -585,3 +585,5 @@ html.das-warm-page #page .dwp-home{position:relative;display:block;overflow:hidd
 html.das-warm-page #page .dwp-home img{width:100%!important;height:100%!important;object-fit:cover;display:block}
 html.das-warm-page #page .dwp-home-name{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.92);color:#1d3f4b;border-radius:999px;padding:4px 10px;font:700 12px/1.2 Manrope,system-ui,sans-serif}
 @media(max-width:767px){html.das-warm-page #page .dwp-contact .dwp-col-r{min-height:340px}}
+/* Contact: the form card and the homes photos end at the same line (Tony, Dec 2) */
+html.das-warm-page #page .dwp-contact .dwp-formblock > .sqs-block{padding-bottom:0!important}
