@@ -91,6 +91,9 @@
     if (eyebrow) eyebrow.remove();
     if (lead) lead.remove();
     if (gallery) gallery.id = gallery.id || 'dwh-gallery';
+    /* The mosaic already shows photos 1-3, so the gallery below opens on photo 4 (arrows still go back) */
+    var radios = gallery ? gallery.querySelectorAll('input.gallery-radio') : [];
+    if (radios.length > 3) radios[3].checked = true;
 
     glance(a, h);
 
