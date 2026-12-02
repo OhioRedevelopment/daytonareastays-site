@@ -542,7 +542,7 @@ window.DAS_HOMES = [
 /* Warm design for the content pages (About, Contact, guide pages) — Tony, Dec 2, 2026.
    Restyles the existing Squarespace pages (no text changes): cream background, serif headings,
    white form cards, rounded photos and the warm footer used on the homepage.
-   Contact: the stock photo is replaced with photos of our own homes.
+   About/Contact get a clean two-column layout; on Contact the stock photo is replaced with photos of our own homes.
 
    PREVIEW ONLY until Tony approves: add ?das-warm-page=1 to a page URL (stays on for the browser tab),
    ?das-warm-page=0 turns it off. To make it live, set LIVE = true. Pages it applies to: PAGES below. */
@@ -550,7 +550,7 @@ window.DAS_HOMES = [
   'use strict';
   var LIVE = false;
   var KEY = 'das-warm-page';
-  var PAGES = { '/about': { chips: true }, '/contact': { homesPhoto: true } };
+  var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true } };
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
   function flag() {
     try {
@@ -566,12 +566,12 @@ window.DAS_HOMES = [
     l.href = 'https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@400;600;700;800&display=swap';
     document.head.appendChild(l);
   }
-  /* Contact: swap the stock photo for four of our homes, linking to the Properties page */
+  /* Contact: in place of the stock photo, four of our homes (linking to the Properties page),
+     sized to match the heading + form column on the left */
   function homesPhoto() {
     if (!window.DAS || document.querySelector('.dwp-homes')) return;
-    var img = document.querySelector('#page section .sqs-image-content img, #page section .fluid-image-container img');
-    var box = img && (img.closest('.fluid-image-container') || img.parentNode);
-    if (!box) return;
+    var col = document.querySelector('.dwp-contact .dwp-col-r');
+    if (!col) return;
     var order = window.DAS_ORDER || [], homes = DAS.homes.slice().sort(function (a, b) {
       var i = order.indexOf(a.path), j = order.indexOf(b.path); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
     }).filter(function (h) { return h.card && h.card.img; }).slice(0, 4);
@@ -581,8 +581,8 @@ window.DAS_HOMES = [
     a.innerHTML = homes.map(function (h) {
       return '<span class="dwp-home"><img src="' + DAS.esc(h.card.img) + '" alt="' + DAS.esc(h.card.alt || h.name) + '" loading="lazy" decoding="async"><span class="dwp-home-name">' + DAS.esc(h.shortName || h.name) + ' · ' + DAS.esc(h.city) + '</span></span>';
     }).join('');
-    box.appendChild(a);
-    box.classList.add('dwp-has-homes');
+    col.appendChild(a);
+    var photo = col.querySelector('.dwp-photo'); if (photo) photo.style.display = 'none';
   }
   /* About: the credentials line ("Airbnb Superhost · 396 guest reviews · ...") becomes a row of chips */
   function credChips() {
@@ -599,11 +599,39 @@ window.DAS_HOMES = [
       return;
     }
   }
+  /* About and Contact: one clean two-column layout in place of Squarespace's grid (which left big gaps).
+     about:   text centered on the left; Renee's photo with the contact form centered under it on the right.
+     contact: heading, text and form on the left; our homes' photos on the right, the same height. */
+  function twoColumn(mode) {
+    if (document.querySelector('.dwp-about')) return;
+    var secs = Array.prototype.slice.call(document.querySelectorAll('#page section.page-section'));
+    var fe0 = secs[0] && secs[0].querySelector('.fluid-engine');
+    if (!fe0) return;
+    var blocks = Array.prototype.slice.call(document.querySelectorAll('#page section.page-section .fe-block'));
+    var img = blocks.filter(function (b) { return b.querySelector('img') && !b.querySelector('form'); })[0];
+    var form = blocks.filter(function (b) { return b.querySelector('form'); })[0];
+    if (!img || !form) return;
+    var w = document.createElement('div'), L = document.createElement('div'), R = document.createElement('div');
+    w.className = 'dwp-about' + (mode === 'contact' ? ' dwp-contact' : ''); L.className = 'dwp-col-l'; R.className = 'dwp-col-r';
+    w.appendChild(L); w.appendChild(R);
+    blocks.forEach(function (b) {
+      if (b === img || b === form) return;
+      if (b.closest('section') !== secs[0]) b.classList.add('dwp-gap');
+      L.appendChild(b);
+    });
+    img.classList.add('dwp-photo'); R.appendChild(img);
+    form.classList.add('dwp-formblock');
+    (mode === 'contact' ? L : R).appendChild(form);
+    fe0.parentNode.insertBefore(w, fe0);
+    fe0.classList.add('dwp-moved-empty');
+    secs.slice(1).forEach(function (sec) { if (!sec.querySelector('.fe-block')) sec.classList.add('dwp-moved-empty'); });
+  }
   function run() {
     var cfg = PAGES[path()];
     if (!cfg || !flag()) return;
     document.documentElement.classList.add('das-warm-page');
     fonts();
+    if (cfg.twoColumn) twoColumn(cfg.twoColumn);
     if (cfg.homesPhoto) homesPhoto();
     if (cfg.chips && window.DAS) credChips();
   }
