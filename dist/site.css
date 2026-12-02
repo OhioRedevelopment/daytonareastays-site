@@ -596,3 +596,47 @@ html.das-warm-page #siteWrapper #page .da-guide .shortlist-card{background:#fff!
 html.das-warm-page #siteWrapper #page .das-stay-strip{background:#fff!important;border-color:#ebe2d3!important}
 /* Dayton Area Guide: no "get the guide" sign-up box on the guide itself (Tony, Dec 2) */
 html.das-warm-page #siteWrapper #page .das-guide-signup{display:none!important}
+/* Dayton Area Guide redesign (warm-page.js guide(), Tony Dec 2, 2026; preview until approved) */
+html.das-warm-page #siteWrapper #page .dwp-hide{display:none!important}
+html.das-warm-page #siteWrapper #page .da-guide section h2{background:none!important;color:#1d3f4b!important;box-shadow:none!important;border:0!important;padding:0!important;margin:6px 0 10px!important;font-size:clamp(28px,3.4vw,40px)!important;line-height:1.15!important;text-align:center}
+html.das-warm-page #siteWrapper #page .da-guide section h2 .section-icon{display:none!important}
+html.das-warm-page #siteWrapper #page .da-guide section h2.shortlist-heading{font-size:clamp(26px,3vw,36px)!important}
+html.das-warm-page #siteWrapper #page .dwp-stay-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+html.das-warm-page #siteWrapper #page .dwp-stay-grid .das-stay-tile{text-decoration:none!important}
+html.das-warm-page #siteWrapper #page .dwp-stay-grid .das-stay-tile img{aspect-ratio:3/2;height:auto!important;width:100%!important;object-fit:cover}
+html.das-warm-page #siteWrapper #page .das-stay-heading{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#1d3f4b!important}
+html.das-warm-page #siteWrapper #page .dwp-card-photo{margin:-16px -16px 12px!important;padding:0!important;position:relative;border-radius:14px 14px 0 0;overflow:hidden;background:#ebe2d3}
+html.das-warm-page #siteWrapper #page .dwp-card-photo img{display:block;width:100%!important;height:190px!important;object-fit:cover;margin:0!important;border-radius:0!important}
+html.das-warm-page #siteWrapper #page .dwp-card-photo figcaption{position:absolute;right:6px;bottom:5px;margin:0;font:500 10px/1.2 Manrope,system-ui,sans-serif}
+html.das-warm-page #siteWrapper #page .dwp-card-photo figcaption a{color:#fff!important;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:999px;text-decoration:none!important}
+html.das-warm-page #siteWrapper #page article.dwp-has-photo{overflow:hidden}
+html.das-warm-page #siteWrapper #page .dwp-near{display:inline-flex;align-items:center;gap:6px;margin:8px auto 10px;padding:6px 12px;border-radius:999px;background:#f3ece0;border:1px solid #e6d9c3;color:#1d3f4b!important;font:600 13px/1.3 Manrope,system-ui,sans-serif;text-decoration:none!important;max-width:100%}
+html.das-warm-page #siteWrapper #page .dwp-near b{font-weight:800}
+html.das-warm-page #siteWrapper #page .dwp-near:hover{background:#ebe0cc}
+html.das-warm-page #siteWrapper #page .dwp-near-ic{color:#b8893b;font-size:15px}
+html.das-warm-page #siteWrapper #page .dwp-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+html.das-warm-page #siteWrapper #page .dwp-clamp.dwp-open{display:block;-webkit-line-clamp:unset;overflow:visible}
+html.das-warm-page #siteWrapper #page .dwp-more{display:block;margin:2px auto 8px;background:none;border:0;padding:2px 6px;color:#2f5d6b;font:700 13px/1.3 Manrope,system-ui,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.dwp-catbar{position:fixed;left:0;right:0;top:0;z-index:9990;background:rgba(252,250,247,.97);border-bottom:1px solid #ebe2d3;box-shadow:0 2px 12px rgba(60,45,20,.08);transform:translateY(-110%);transition:transform .2s ease}
+.dwp-catbar.dwp-on{transform:none}
+.dwp-catbar-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:4px;padding:8px 14px;overflow-x:auto;scrollbar-width:none}
+.dwp-catbar-in::-webkit-scrollbar{display:none}
+.dwp-catbar a{flex:0 0 auto;padding:7px 12px;border-radius:999px;color:#1d3f4b!important;text-decoration:none!important;font:700 13px/1 Manrope,system-ui,sans-serif;white-space:nowrap}
+.dwp-catbar a:hover{background:#f3ece0}
+.dwp-catbar a.dwp-cur{background:#1d3f4b;color:#fff!important}
+.dwp-catbar a.dwp-catbar-cta{margin-left:auto;background:#2f5d6b;color:#fff!important}
+html.dwp-guide #siteWrapper #page .da-guide section{scroll-margin-top:64px}
+html.das-warm-page #siteWrapper #page .dwp-events{max-width:900px;margin:0 auto}
+html.das-warm-page #siteWrapper #page .dwp-ev-note{text-align:center;color:#6b6257;font:500 13px/1.4 Manrope,system-ui,sans-serif;margin:0 0 14px}
+html.das-warm-page #siteWrapper #page .dwp-ev-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+html.das-warm-page #siteWrapper #page .dwp-ev{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #ebe2d3;border-radius:14px;padding:10px 12px;text-align:left}
+html.das-warm-page #siteWrapper #page .dwp-ev-extra{display:none}
+html.das-warm-page #siteWrapper #page .dwp-ev-open .dwp-ev-extra{display:flex}
+html.das-warm-page #siteWrapper #page .dwp-ev-date{flex:0 0 62px;text-align:center;background:#1d3f4b;color:#fff;border-radius:10px;padding:6px 4px;line-height:1.1}
+html.das-warm-page #siteWrapper #page .dwp-ev-date strong{display:block;font:700 18px/1.1 Fraunces,Georgia,serif;color:#fff}
+html.das-warm-page #siteWrapper #page .dwp-ev-m{display:block;font:700 10px/1.2 Manrope,system-ui,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#f1d9a6}
+html.das-warm-page #siteWrapper #page .dwp-ev-info{flex:1;min-width:0}
+html.das-warm-page #siteWrapper #page .dwp-ev-info h3{margin:0 0 2px!important;font:700 15px/1.25 Manrope,system-ui,sans-serif!important;color:#1d3f4b!important;text-align:left!important}
+html.das-warm-page #siteWrapper #page .dwp-ev-info p{margin:0!important;font:500 12.5px/1.35 Manrope,system-ui,sans-serif!important;color:#5d564d!important;text-align:left!important}
+html.das-warm-page #siteWrapper #page .dwp-ev-link{flex:0 0 auto;color:#2f5d6b!important;font:700 12.5px/1 Manrope,system-ui,sans-serif;text-decoration:underline!important;text-underline-offset:3px}
+@media(max-width:767px){html.das-warm-page #siteWrapper #page .dwp-stay-grid{grid-template-columns:1fr 1fr!important}html.das-warm-page #siteWrapper #page .dwp-ev-list{grid-template-columns:1fr}html.das-warm-page #siteWrapper #page .dwp-card-photo img{height:160px!important}}
