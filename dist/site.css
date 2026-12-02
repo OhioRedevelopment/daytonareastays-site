@@ -368,3 +368,7 @@ html body #das-warm table.das-compare-table a *{color:inherit!important;backgrou
   #das-warm table.das-compare-table td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;text-align:right}
   #das-warm table.das-compare-table td:before{content:attr(data-label);font-weight:600;color:#2f4f5a;text-align:left}
 }
+/* Warm Properties page: the page is a copy of the longer warm homepage, so Squarespace kept its tall layout grid.
+   Let the grid fit the shorter content (removes the big gap above the footer). Only on the warm Properties page. */
+html.das-warm-props #page .fluid-engine{grid-template-rows:auto!important;height:auto!important;min-height:0!important}
+html.das-warm-props #page .fluid-engine > .fe-block{grid-row:1 / 2!important;height:auto!important}
