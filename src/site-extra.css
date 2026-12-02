@@ -322,3 +322,6 @@ html.das-warm-page #siteWrapper #page .dwp-ev-info h3{margin:0 0 2px!important;f
 html.das-warm-page #siteWrapper #page .dwp-ev-info p{margin:0!important;font:500 12.5px/1.35 Manrope,system-ui,sans-serif!important;color:#5d564d!important;text-align:left!important}
 html.das-warm-page #siteWrapper #page .dwp-ev-link{flex:0 0 auto;color:#2f5d6b!important;font:700 12.5px/1 Manrope,system-ui,sans-serif;text-decoration:underline!important;text-underline-offset:3px}
 @media(max-width:767px){html.das-warm-page #siteWrapper #page .dwp-stay-grid{grid-template-columns:1fr 1fr!important}html.das-warm-page #siteWrapper #page .dwp-ev-list{grid-template-columns:1fr}html.das-warm-page #siteWrapper #page .dwp-card-photo img{height:160px!important}}
+/* Guide: 3 cards per row on wide screens, shorter photos */
+@media(min-width:900px){html.das-warm-page #siteWrapper #page #attractions .cards,html.das-warm-page #siteWrapper #page #entertainment .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.das-warm-page #siteWrapper #page .dwp-stay-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}}
+html.das-warm-page #siteWrapper #page .dwp-card-photo img{height:150px!important}
