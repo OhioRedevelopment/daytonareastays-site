@@ -351,3 +351,20 @@ html body #siteWrapper #page .dayton-property-gallery[data-das-from-list] .dayto
 html body #siteWrapper #page .dayton-property-gallery[data-das-from-list] .dayton-booking-choices a.dayton-booking-choice:not(.dayton-booking-choice-direct){flex:0 0 auto!important;width:auto!important;min-height:0!important;height:auto!important;padding:0!important;margin:0!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;font-size:12px!important;line-height:1.3!important;font-weight:400!important;white-space:nowrap!important;color:#4a6470!important;text-decoration:underline!important;gap:0!important}
 html body #siteWrapper #page .dayton-property-gallery[data-das-from-list] .dayton-booking-choices a.dayton-booking-choice:not(.dayton-booking-choice-direct) small{display:none!important}
 @media(max-width:400px){html body #siteWrapper #page .dayton-property-gallery[data-das-from-list] .dayton-booking-choices a.dayton-booking-choice:not(.dayton-booking-choice-direct){font-size:11px!important}html body #siteWrapper #page .dayton-property-gallery[data-das-from-list] .dayton-booking-choices.dayton-booking-choices{gap:5px 10px!important}}
+/* Warm Properties page (Tony, Dec 2, 2026): comparison table in the warm style. */
+#das-warm .das-compare{padding:8px 0 64px}
+#das-warm .das-compare .w{max-width:1100px;margin:0 auto;padding:0 20px;text-align:center}
+#das-warm .das-compare-wrap{margin-top:22px;overflow-x:auto;background:#fff;border:1px solid #e6ddd0;border-radius:16px;box-shadow:0 6px 24px rgba(40,50,60,.06)}
+#das-warm table.das-compare-table{width:100%;border-collapse:collapse;font-size:14px;text-align:left;margin:0}
+#das-warm table.das-compare-table th{background:#f6f1ea;color:#2f4f5a;font-weight:600;padding:12px 14px;border-bottom:1px solid #e6ddd0;white-space:nowrap}
+#das-warm table.das-compare-table td{padding:12px 14px;border-bottom:1px solid #efe8de;vertical-align:top;color:#33464e}
+#das-warm table.das-compare-table tr:last-child td{border-bottom:0}
+html body #das-warm table.das-compare-table a{display:inline!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important;min-height:0!important;color:#2f5b6b!important;font-weight:600!important;text-decoration:none!important;text-align:left!important}
+html body #das-warm table.das-compare-table a *{color:inherit!important;background:none!important}
+#das-warm table.das-compare-table .comparison-property-action{display:block;font-size:12px;font-weight:400;text-decoration:underline;margin-top:2px}
+@media(max-width:760px){
+  #das-warm table.das-compare-table thead{display:none}
+  #das-warm table.das-compare-table tr{display:block;padding:12px 14px;border-bottom:1px solid #efe8de}
+  #das-warm table.das-compare-table td{display:flex;justify-content:space-between;gap:12px;padding:4px 0;border:0;text-align:right}
+  #das-warm table.das-compare-table td:before{content:attr(data-label);font-weight:600;color:#2f4f5a;text-align:left}
+}
