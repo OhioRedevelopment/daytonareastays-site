@@ -382,7 +382,7 @@ window.DAS_HOMES = [
       var cmp = document.createElement('section');
       cmp.className = 'das-compare';
       cmp.innerHTML = '<div class="w"><p class="eyebrow">Side by side</p><h2 class="sec serif">Compare the homes</h2>' +
-        '<div class="das-compare-wrap"><table class="dayton-comparison-table das-compare-table"><thead><tr><th>Home</th><th>Location</th><th>Bedrooms</th><th>Baths</th><th>Sleeps</th><th>Beds</th><th>Parking</th><th>Standout</th></tr></thead><tbody>' +
+        '<div class="das-compare-wrap"><table class="das-compare-table"><thead><tr><th>Home</th><th>Location</th><th>Bedrooms</th><th>Baths</th><th>Sleeps</th><th>Beds</th><th>Parking</th><th>Standout</th></tr></thead><tbody>' +
         DAS.comparisonRows() + '</tbody></table></div></div>';
       our.parentNode.insertBefore(cmp, our.nextSibling);
       /* Same home order as the cards */
