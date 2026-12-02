@@ -548,7 +548,7 @@ window.DAS_HOMES = [
    ?das-warm-page=0 turns it off. To make it live, set LIVE = true. Pages it applies to: PAGES below. */
 (function () {
   'use strict';
-  var LIVE = false;
+  var LIVE = true; /* live since Dec 2, 2026 (Tony) */
   var KEY = 'das-warm-page';
   var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true } };
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
