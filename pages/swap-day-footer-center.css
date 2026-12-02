@@ -1,0 +1,6 @@
+/* SWAP DAY (Tony, Dec 2, 2026): center the footer's last row of "Plan your Dayton-area stay" links under the full rows of 4.
+   NOT LIVE. On swap day, add this to the end of src/site-extra.css and rebuild (python3 build.py). Tested on the preview page Dec 2. */
+@media(min-width:768px){
+html body #siteWrapper #footer-sections .planning-links nav.das-footer-compact-grid.das-footer-compact-grid{display:flex!important;flex-wrap:wrap!important;justify-content:center!important}
+html body #siteWrapper #footer-sections .planning-links nav.das-footer-compact-grid.das-footer-compact-grid > a{flex:0 0 calc((100% - 36px) / 4)!important;max-width:calc((100% - 36px) / 4)!important;box-sizing:border-box!important}
+}
