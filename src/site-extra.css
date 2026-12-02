@@ -118,7 +118,7 @@ html.das-warm-house #siteWrapper #page article.property-detail > nav.dayton-book
 /* Phone bar */
 .dwh-bar{display:none}
 @media(max-width:767px){
-html.das-warm-house #siteWrapper #page article.property-detail > section.dwh-hero{grid-template-columns:1fr;gap:22px;padding-top:110px!important}
+html.das-warm-house #siteWrapper #page article.property-detail > section.dwh-hero{grid-template-columns:1fr;gap:22px;padding-top:16px!important}
 html.das-warm-house #siteWrapper #page a.dwh-mosaic{order:-1;height:260px;grid-template-columns:1fr;grid-template-rows:1fr}
 html.das-warm-house #siteWrapper #page a.dwh-mosaic img:not(:first-child){display:none!important}
 html.das-warm-house #siteWrapper #page .dwh-hero h1{font-size:34px!important}
