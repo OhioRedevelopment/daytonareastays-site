@@ -594,3 +594,5 @@ html.das-warm-page #siteWrapper #page .da-guide h2,html.das-warm-page #siteWrapp
 html.das-warm-page #siteWrapper #page#page .da-guide .guide-hero h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:-.01em;color:#fff!important}
 html.das-warm-page #siteWrapper #page .da-guide .shortlist-card{background:#fff!important;border-color:#ebe2d3!important}
 html.das-warm-page #siteWrapper #page .das-stay-strip{background:#fff!important;border-color:#ebe2d3!important}
+/* Dayton Area Guide: no "get the guide" sign-up box on the guide itself (Tony, Dec 2) */
+html.das-warm-page #siteWrapper #page .das-guide-signup{display:none!important}
