@@ -528,3 +528,37 @@ html.das-warm-house #siteWrapper #page#page details.dwh-glance > summary::after,
 .property-detail.das-gen .das-faq details{border-bottom:1px solid rgba(0,0,0,.12);padding:12px 0}
 .property-detail.das-gen .das-faq summary{cursor:pointer;font-weight:600;font-size:17px}
 .property-detail.das-gen .das-faq details p{margin:8px 0 0}
+
+/* Warm content pages (About, Contact, guides). Only active when src/warm-page.js adds html.das-warm-page (preview: ?das-warm-page=1). */
+html.das-warm-page #siteWrapper #page#page,html.das-warm-page #siteWrapper #page#page section.page-section.page-section,html.das-warm-page #siteWrapper #page#page .section-background.section-background{background:#fcfaf7!important;background-color:#fcfaf7!important}
+html.das-warm-page #siteWrapper #page#page h1,html.das-warm-page #siteWrapper #page#page h2,html.das-warm-page #siteWrapper #page#page h3{font-family:Fraunces,Georgia,"Times New Roman",serif!important;font-weight:600!important;color:#1d3f4b!important;letter-spacing:-.01em}
+html.das-warm-page #siteWrapper #page#page p,html.das-warm-page #siteWrapper #page#page li,html.das-warm-page #siteWrapper #page#page label,html.das-warm-page #siteWrapper #page#page legend{font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;color:#263330}
+html.das-warm-page #siteWrapper #page#page p a{color:#315f70!important}
+html.das-warm-page #siteWrapper #page#page .sqs-site-style-form{background:#fff!important;border-radius:18px!important;box-shadow:0 14px 40px rgba(20,40,50,.10)!important;padding:26px 28px!important}
+html.das-warm-page #siteWrapper #page#page form input:not([type=checkbox]):not([type=radio]),html.das-warm-page #siteWrapper #page#page form textarea,html.das-warm-page #siteWrapper #page#page form select{background:#fff!important;border:1px solid #d9d4ca!important;border-radius:12px!important;box-shadow:none!important}
+html.das-warm-page #siteWrapper #page#page form input:focus,html.das-warm-page #siteWrapper #page#page form textarea:focus{border-color:#315f70!important;outline:2px solid rgba(49,95,112,.18)!important}
+html.das-warm-page #siteWrapper #page#page form button[type=submit],html.das-warm-page #siteWrapper #page#page form .form-button-wrapper button{background:#315f70!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:13px 30px!important;font-family:Manrope,system-ui,sans-serif!important;font-weight:700!important;letter-spacing:.02em}
+html.das-warm-page #siteWrapper #page#page .sqs-image-content,html.das-warm-page #siteWrapper #page#page .fluid-image-container{border-radius:18px!important;overflow:hidden!important}
+html.das-warm-page #siteWrapper #page#page .fluid-image-container.dwp-has-homes > *:not(.dwp-homes){display:none!important}
+html.das-warm-page #siteWrapper #page#page a.dwp-homes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;text-decoration:none!important}
+html.das-warm-page #siteWrapper #page#page .dwp-home{position:relative;display:block;overflow:hidden;border-radius:14px}
+html.das-warm-page #siteWrapper #page#page .dwp-home img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+html.das-warm-page #siteWrapper #page#page .dwp-home-name{position:absolute;left:10px;bottom:10px;background:rgba(255,255,255,.92);color:#1d3f4b;border-radius:999px;padding:5px 12px;font:700 13px/1.2 Manrope,system-ui,sans-serif}
+html.das-warm-page #siteWrapper #page#page form label,html.das-warm-page #siteWrapper #page#page form legend,html.das-warm-page #siteWrapper #page#page form .title,html.das-warm-page #siteWrapper #page#page form label span,html.das-warm-page #siteWrapper #page#page form legend span{color:#263330!important;opacity:1!important}
+html.das-warm-page #siteWrapper #page#page .dwp-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:4px 0 14px}
+html.das-warm-page #siteWrapper #page#page .dwp-chip{display:inline-flex;align-items:center;gap:5px;background:#f3efe8;border-radius:999px;padding:6px 13px;font:600 14px/1.3 Manrope,system-ui,sans-serif;color:#263330}
+html.das-warm-page #siteWrapper #page#page .dwp-star{color:#e0a63a}
+/* Warm footer (same as the homepage) */
+html.das-warm-page footer.sections,html.das-warm-page footer.sections .page-section,html.das-warm-page footer.sections .section-background{background:#e6efee!important;background-color:#e6efee!important}
+html.das-warm-page footer.sections .page-section{border-top:1px solid #d5e2e1}
+html.das-warm-page footer.sections h1,html.das-warm-page footer.sections h2,html.das-warm-page footer.sections h3{color:#1d3f4b!important}
+html.das-warm-page footer.sections p,html.das-warm-page footer.sections li,html.das-warm-page footer.sections span{color:#3f5358!important}
+html.das-warm-page footer.sections a:not([class*=button]):not([style*=background]){color:#315f70!important}
+html.das-warm-page footer.sections .planning-links a{background:#315f70!important;color:#fff!important;border-color:#315f70!important}
+html.das-warm-page footer.sections hr{border-color:#cddcdb!important;background:#cddcdb!important}
+html.das-warm-page body #siteWrapper #footer-sections section.page-section,html.das-warm-page body #siteWrapper #footer-sections .section-background,html.das-warm-page body #siteWrapper #footer-sections .section-border{background:#e6efee!important;background-color:#e6efee!important}
+html.das-warm-page body #siteWrapper #footer-sections h2{color:#1d3f4b!important}
+html.das-warm-page body #siteWrapper #footer-sections p{color:#3f5358!important}
+html.das-warm-page body #siteWrapper #footer-sections .planning-links a{background:#315f70!important;color:#fff!important;border-color:#315f70!important}
+html.das-warm-page body,html.das-warm-page body #siteWrapper #footer-sections,html.das-warm-page body #das-privacy-link{background:#e6efee!important}
+@media(max-width:767px){html.das-warm-page #siteWrapper #page#page .sqs-site-style-form{padding:18px 16px!important}html.das-warm-page #siteWrapper #page#page .dwp-home-name{font-size:12px;padding:4px 10px}}
