@@ -128,8 +128,9 @@
     fraze: [C + '8/8e/Frazeentrance.jpg/960px-Frazeentrance.jpg', 'Coastermom', 'CC BY 3.0', 'Frazeentrance.jpg'],
     onpar: [C + '3/36/Duckpin_bowling_in_Pittsburgh_02.jpg/960px-Duckpin_bowling_in_Pittsburgh_02.jpg', 'Nosferattus', 'CC0', 'Duckpin_bowling_in_Pittsburgh_02.jpg'],
     cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/960px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'] };
-  var EVENTS_UPDATED = 'Dec. 2, 2026';
-  var EVENTS = [ /* start, end, title, where, when, url */
+  /* Events come from the shared list in src/events.js (refreshed every 3 days); the list below is only a fallback. */
+  var EVENTS_UPDATED = (window.DAS_EVENTS && DAS_EVENTS.updated) || 'Dec. 2, 2026';
+  var EVENTS = (window.DAS_EVENTS && DAS_EVENTS.list) || [ /* start, end, title, where, when, url */
     ['2026-11-24', '2026-12-30', 'A Carillon Christmas', 'Carillon Historical Park · Dayton', 'Evenings from 5 p.m. · Closed Dec. 24–25', 'https://www.daytonhistory.org/'],
     ['2026-11-27', '2026-12-30', 'Legendary Lights of Clifton Mill', 'Historic Clifton Mill · Clifton', 'Nightly, 6–9 p.m. · Check the site for final dates', 'https://cliftonmill.com/christmas-lights'],
     ['2026-11-13', '2027-01-02', 'Deck the Diamond', 'Day Air Ballpark · Dayton', 'Dec. 5–6, then nightly Dec. 8–Jan. 2 (not Christmas)', 'https://www.dragonsdeckthediamond.com/'],

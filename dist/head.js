@@ -181,6 +181,37 @@ window.DAS_HOMES = [
   }
 ];
 
+/* Dayton Area Guide — "What's Happening Nearby" events (one shared list).
+   Used by the live Guide page (src/guide-events.js) and the warm Guide design (src/warm-page.js).
+   Refreshed every 3 days by a Claude scheduled task (Tony approved Dec 2, 2026): it edits ONLY this file,
+   runs build.py and commits. Each event: [start, end (YYYY-MM-DD), title, where, when, official URL].
+   Keep events from major local venues/organizers, verified on the official site, ~4 weeks ahead.
+   Past events hide themselves on the page, so stale rows are harmless but should be pruned. */
+window.DAS_EVENTS = {
+  updated: 'Dec. 2, 2026',
+  verified: '2026-12-02',
+  list: [
+    ['2026-11-24', '2026-12-30', 'A Carillon Christmas', 'Carillon Historical Park · Dayton', 'Evenings from 5 p.m. · Closed Dec. 24–25', 'https://www.daytonhistory.org/'],
+    ['2026-11-27', '2026-12-30', 'Legendary Lights of Clifton Mill', 'Historic Clifton Mill · Clifton', 'Nightly, 6–9 p.m. · Check the site for final dates', 'https://cliftonmill.com/christmas-lights'],
+    ['2026-11-13', '2027-01-02', 'Deck the Diamond', 'Day Air Ballpark · Dayton', 'Dec. 5–6, then nightly Dec. 8–Jan. 2 (not Christmas)', 'https://www.dragonsdeckthediamond.com/'],
+    ['2026-11-12', '2026-12-28', 'Santa Claus: The Musical / The Gift of Christmas', 'La Comedia Dinner Theatre · Springboro', 'Selected performances', 'https://www.lacomedia.com/'],
+    ['2026-10-17', '2027-01-10', 'Wall Power! Spectacular Quilts', 'Dayton Art Institute · Dayton', 'Exhibition through Jan. 10', 'https://www.daytonartinstitute.org/'],
+    ['2026-12-04', '2026-12-04', 'Dayton Holiday Festival Kickoff & Grande Illumination', 'Courthouse Square & Dayton Arcade · Downtown Dayton', '5–8 p.m. · Tree lighting 6:30 p.m. · Mostly free', 'https://downtowndayton.org/things-to-do/holiday-festival'],
+    ['2026-12-04', '2026-12-04', 'Christmas With The Petersens', 'Victoria Theatre · Dayton', 'One night only', 'https://www.daytonlive.org/events/christmas-with-the-petersens/'],
+    ['2026-12-04', '2026-12-06', 'A Christmas Story: The Musical', 'Schuster Center · Dayton', 'Dec. 4–6', 'https://www.daytonlive.org/events/christmas-story/'],
+    ['2026-12-06', '2026-12-06', 'Flyers Women’s Basketball vs. Mount St. Mary’s', 'UD Arena · Dayton', '1 p.m.', 'https://daytonflyers.com/sports/womens-basketball/schedule'],
+    ['2026-12-11', '2026-12-20', 'The Nutcracker', 'Dayton Ballet & Dayton Philharmonic · Schuster Center', 'Dec. 11–13 and 18–20 · Sensory-friendly show Dec. 18', 'https://www.daytonlive.org/events/nutcracker/'],
+    ['2026-12-12', '2026-12-12', 'Flyers Men’s Basketball vs. South Florida', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'],
+    ['2026-12-13', '2026-12-13', 'Two Worlds: Above and Below the Sea', 'Victoria Theatre · Dayton', 'David Doubilet & Jennifer Hayes', 'https://www.daytonlive.org/'],
+    ['2026-12-13', '2026-12-13', 'Flyers Women’s Basketball vs. Delaware State', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/womens-basketball/schedule'],
+    ['2026-12-15', '2026-12-15', 'Flyers Men’s Basketball vs. UT Rio Grande Valley', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'],
+    ['2026-12-16', '2026-12-16', 'Handel’s Messiah', 'Dayton Philharmonic · Schuster Center', 'One night only', 'https://www.daytonlive.org/events/handels-messiah/'],
+    ['2026-12-18', '2026-12-19', 'The Littlest Angel', 'Dayton Contemporary Dance Company · UD Boll Theatre', 'Dec. 18 & 19', 'https://www.daytonlive.org/events/the-littlest-angel/'],
+    ['2026-12-19', '2026-12-19', 'O Christmas Tea: A British Comedy', 'Victoria Theatre · Dayton', 'One night only', 'https://www.daytonlive.org/events/o-christmas-tea/'],
+    ['2026-12-23', '2026-12-23', 'Flyers Men’s Basketball vs. Southeastern Louisiana', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule']
+  ]
+};
+
 /* Builds the lookup tables the site scripts use, all from window.DAS_HOMES. */
 (function () {
   'use strict';
@@ -669,8 +700,9 @@ window.DAS_HOMES = [
     fraze: [C + '8/8e/Frazeentrance.jpg/960px-Frazeentrance.jpg', 'Coastermom', 'CC BY 3.0', 'Frazeentrance.jpg'],
     onpar: [C + '3/36/Duckpin_bowling_in_Pittsburgh_02.jpg/960px-Duckpin_bowling_in_Pittsburgh_02.jpg', 'Nosferattus', 'CC0', 'Duckpin_bowling_in_Pittsburgh_02.jpg'],
     cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/960px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'] };
-  var EVENTS_UPDATED = 'Dec. 2, 2026';
-  var EVENTS = [ /* start, end, title, where, when, url */
+  /* Events come from the shared list in src/events.js (refreshed every 3 days); the list below is only a fallback. */
+  var EVENTS_UPDATED = (window.DAS_EVENTS && DAS_EVENTS.updated) || 'Dec. 2, 2026';
+  var EVENTS = (window.DAS_EVENTS && DAS_EVENTS.list) || [ /* start, end, title, where, when, url */
     ['2026-11-24', '2026-12-30', 'A Carillon Christmas', 'Carillon Historical Park · Dayton', 'Evenings from 5 p.m. · Closed Dec. 24–25', 'https://www.daytonhistory.org/'],
     ['2026-11-27', '2026-12-30', 'Legendary Lights of Clifton Mill', 'Historic Clifton Mill · Clifton', 'Nightly, 6–9 p.m. · Check the site for final dates', 'https://cliftonmill.com/christmas-lights'],
     ['2026-11-13', '2027-01-02', 'Deck the Diamond', 'Day Air Ballpark · Dayton', 'Dec. 5–6, then nightly Dec. 8–Jan. 2 (not Christmas)', 'https://www.dragonsdeckthediamond.com/'],
@@ -816,6 +848,79 @@ window.DAS_HOMES = [
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run, { once: true }); else run();
   window.addEventListener('load', function () { run(); setTimeout(run, 1500); }, { once: true });
+})();
+
+/* Live Dayton Area Guide: rebuild "What's Happening Nearby" (#dayton-guest-events) from window.DAS_EVENTS
+   (src/events.js) so the section never goes stale. Keeps the original look (same dge-* classes).
+   Shows the next 10 days in two date groups; ongoing events appear in the first group.
+   Skipped when the warm Guide design is on (src/warm-page.js renders its own list from the same data).
+   If DAS_EVENTS is missing, the hand-typed list in the Squarespace code block stays as it was. */
+(function () {
+  'use strict';
+  if (location.pathname.replace(/\/$/, '') !== '/dayton-area-guide') return;
+  var MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+  var MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+  function todayET() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return p.year + '-' + p.month + '-' + p.day;
+  }
+  function add(ymd, n) { var p = ymd.split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +p[2] + n)).toISOString().slice(0, 10); }
+  function parts(ymd) { var p = ymd.split('-'); return { y: +p[0], m: +p[1] - 1, d: +p[2] }; }
+  function rangeLabel(a, b) {
+    var A = parts(a), B = parts(b);
+    if (a === b) return MONTH[A.m] + ' ' + A.d;
+    return A.m === B.m ? MONTH[A.m] + ' ' + A.d + '–' + B.d : MONTH[A.m] + ' ' + A.d + '–' + MONTH[B.m] + ' ' + B.d;
+  }
+  function badge(s, e, today) {
+    var S = parts(s), E = parts(e);
+    if (s < today && e > today) return '<span>THRU ' + MON[E.m] + '</span><strong>' + E.d + '</strong>'; /* already running */
+    if (s === e) return '<span>' + MON[S.m] + '</span><strong>' + S.d + '</strong>';
+    if (S.m === E.m) return '<span>' + MON[S.m] + '</span><strong>' + S.d + '–' + E.d + '</strong>';
+    return '<span>' + MON[S.m] + '–' + MON[E.m] + '</span><strong>' + S.d + '–' + E.d + '</strong>';
+  }
+  function longRun(e) { var a = parts(e[0]), b = parts(e[1]); return (Date.UTC(b.y, b.m, b.d) - Date.UTC(a.y, a.m, a.d)) / 864e5 >= 8 ? 1 : 0; }
+  function render() {
+    var root = document.getElementById('dayton-guest-events');
+    var data = window.DAS_EVENTS;
+    if (!root || !data || !data.list || document.documentElement.classList.contains('das-warm-page')) return;
+    var today = todayET();
+    if (root.getAttribute('data-das-built') === today) return;
+    var g1 = [today, add(today, 4)], g2 = [add(today, 5), add(today, 9)];
+    var list = data.list.filter(function (e) { return e[1] >= today && e[0] <= g2[1]; })
+      .sort(function (a, b) { /* dated events first, long-running ones (8+ days) after them */
+        return longRun(a) - longRun(b) || (a[0] < today ? today : a[0]).localeCompare(b[0] < today ? today : b[0]) || a[1].localeCompare(b[1]); });
+    function article(e) {
+      return '<article class="dge-event" data-start="' + e[0] + '" data-end="' + e[1] + '"><div class="dge-date">' + badge(e[0], e[1], today) + '</div>' +
+        '<div class="dge-info"><h3>' + esc(e[2]) + '</h3><p>' + esc(e[3]) + ' · ' + esc(e[4]) + '</p></div>' +
+        '<a href="' + esc(e[5]) + '" target="_blank" rel="noopener noreferrer">Details ↗</a></article>';
+    }
+    var used = {}, groups = [g1, g2].map(function (g, gi) {
+      var items = list.filter(function (e, i) {
+        if (used[i]) return false;
+        var hit = e[0] <= g[1] && e[1] >= g[0];
+        if (hit) used[i] = 1;
+        return hit;
+      });
+      if (!items.length) return '';
+      return '<details' + (gi === 0 ? ' open' : '') + '><summary><span>' + rangeLabel(g[0], g[1]) + '<span class="dge-count">' + items.length + ' event' + (items.length === 1 ? '' : 's') + '</span></span></summary>' +
+        items.map(article).join('') + '</details>';
+    }).join('');
+    var html = '<p class="dge-range">' + rangeLabel(g1[0], g2[1]) + ', ' + parts(today).y + '</p>' +
+      '<p class="dge-updated">Verified ' + esc(data.updated) + ' · Refreshed every 3 days · Tap a date group to view events</p>' +
+      (groups || '<p class="dge-empty">Nothing on our list for the next 10 days. <a href="https://www.daytonlive.org/events/" target="_blank" rel="noopener noreferrer">See the current Dayton Live calendar ↗</a></p>') +
+      '<p class="dge-note">Selected events at major local venues. Dates and ticket availability can change. Multi-day listings keep their full dates.</p>';
+    /* keep the heading and subtitle; replace the hand-typed rest */
+    var kids = Array.prototype.slice.call(root.children);
+    kids.forEach(function (k) { if (k.tagName !== 'H2' && !k.classList.contains('dge-sub')) k.remove(); });
+    root.insertAdjacentHTML('beforeend', html);
+    root.setAttribute('data-das-built', today);
+    root.dataset.filteredDay = today; /* the older filter script (das-upcoming-events) then leaves it alone */
+  }
+  function go() { setTimeout(render, 0); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go, { once: true }); else go();
+  window.addEventListener('pageshow', go);
 })();
 
 __dasRun("das-subscriber-popup-guard","\n(function(){try{\n  var p=new URLSearchParams(location.search);\n  var fromEmail=/email/i.test(p.get('utm_medium')||'')||/sender|newsletter/i.test(p.get('utm_source')||'')||/sender\\.net/i.test(document.referrer||'');\n  if(fromEmail){localStorage.setItem('das_subscriber','1');}\n  if(localStorage.getItem('das_subscriber')==='1'){\n    document.cookie='sender_popup_shown_dR6ZLz='+Math.floor(Date.now()/1000)+'; path=/; max-age=31536000; SameSite=Lax';\n  }\n}catch(e){}})();\n");
