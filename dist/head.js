@@ -405,7 +405,7 @@ window.DAS_HOMES = [
    browser tab), ?das-warm-house=0 turns it off. To make it live for everyone, set LIVE = true. */
 (function () {
   'use strict';
-  var LIVE = false;
+  var LIVE = true; /* Live for everyone since Dec 2, 2026 (Tony). Set false to go back to preview-only. */
   var KEY = 'das-warm-house';
   function flag() {
     try {
