@@ -95,6 +95,15 @@
     var radios = gallery ? gallery.querySelectorAll('input.gallery-radio') : [];
     if (radios.length > 3) radios[3].checked = true;
 
+    /* "Guest favorite / Top 5%" becomes a gold badge at the top of its box instead of a list line */
+    Array.prototype.forEach.call(a.querySelectorAll('#property-stay-details li'), function (li) {
+      if (!/guest favorite|top \d+%/i.test(li.textContent)) return;
+      var box = li.closest('section') || li.parentNode;
+      var badge = el('p', 'dwh-badge', '<span class="dwh-star">★</span> ' + esc(li.textContent.replace(/\s*recognition\s*/i, ' ').replace(/\s+/g, ' ').trim()));
+      box.insertBefore(badge, box.firstChild);
+      li.remove();
+    });
+
     glance(a, h);
 
     /* Phones: a slim "Check dates" bar */
