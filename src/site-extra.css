@@ -269,3 +269,10 @@ html.das-warm-page #page .dwp-home-name{position:absolute;left:8px;bottom:8px;ma
 @media(max-width:767px){html.das-warm-page #page .dwp-contact .dwp-col-r{min-height:340px}}
 /* Contact: the form card and the homes photos end at the same line (Tony, Dec 2) */
 html.das-warm-page #page .dwp-contact .dwp-formblock > .sqs-block{padding-bottom:0!important}
+/* Dayton Area Guide (warm-page.js, preview until Tony approves): warm sand sections, white cards, serif headings */
+html.das-warm-page #siteWrapper #page .da-guide section,html.das-warm-page #siteWrapper #page .da-guide section#dayton-guest-events,html.das-warm-page #siteWrapper #page .da-guide section#das-dayton-shortlist{background:#f6f1e8!important;border:1px solid #ebe2d3!important;border-top:4px solid #2f5d6b!important;box-shadow:0 2px 14px rgba(60,45,20,.05)!important}
+html.das-warm-page #siteWrapper #page .das-guide-signup{background:#fff!important;border:1px solid #ebe2d3!important}
+html.das-warm-page #siteWrapper #page .da-guide h2,html.das-warm-page #siteWrapper #page .das-guide-signup h2{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;color:#1d3f4b!important;letter-spacing:-.01em}
+html.das-warm-page #siteWrapper #page#page .da-guide .guide-hero h1{font-family:Fraunces,Georgia,serif!important;font-weight:600!important;letter-spacing:-.01em;color:#fff!important}
+html.das-warm-page #siteWrapper #page .da-guide .shortlist-card{background:#fff!important;border-color:#ebe2d3!important}
+html.das-warm-page #siteWrapper #page .das-stay-strip{background:#fff!important;border-color:#ebe2d3!important}
