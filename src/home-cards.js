@@ -10,10 +10,21 @@
     return '<strong class="city-name">' + esc(h.city) + '</strong> · ' + esc(h.bedroomsNote || plural(h.bedrooms, 'bedroom', 'bedrooms')) + ' · ' + esc(plural(h.bathrooms, 'bathroom', 'bathrooms')) + ' · Sleeps ' + esc(h.sleeps);
   }
   function ratingRow(h) {
-    var spans = h.review ? ['<span><span class="rating-star">★</span> ' + esc(h.review.rating) + '</span>'] : ['<span><span class="rating-star">★</span> New listing</span>'];
+    var list = h.ratings && h.ratings.length ? h.ratings : (h.review ? [h.review.rating] : ['New listing']);
+    var spans = list.map(function (r) { return '<span><span class="rating-star">★</span> ' + esc(r) + '</span>'; });
     return '<div class="dayton-rating-row" aria-label="Guest ratings">' + spans.join('') + '</div>';
   }
-  function badge(h) { return h.isNew ? '<div class="airbnb-photo-badge">New</div>' : ''; }
+  function badge(h) {
+    if (h.badge) return '<div class="airbnb-photo-badge">' + esc(h.badge.text) + (h.badge.small ? '<small>' + esc(h.badge.small) + '</small>' : '') + '</div>';
+    return h.isNew ? '<div class="airbnb-photo-badge">New</div>' : '';
+  }
+  /* Cards from the list (Dec 2, 2026). While testing, only with ?das-cards=list in the address; set FROM_LIST = true to make it the default. */
+  var FROM_LIST = false;
+  try { if (/[?&]das-cards=list\b/.test(location.search)) FROM_LIST = true; if (/[?&]das-cards=old\b/.test(location.search)) FROM_LIST = false; } catch (e) {}
+  function ordered() {
+    var order = window.DAS_ORDER || [], pos = function (h) { var i = order.indexOf(h.path); return i < 0 ? 1000 + DAS.homes.indexOf(h) : i; };
+    return DAS.homes.slice().sort(function (a, b) { return pos(a) - pos(b); });
+  }
   function img(h, eager) {
     var c = h.card || { img: h.strip.img, alt: h.strip.alt };
     return '<img width="600" height="400" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" src="' + esc(c.img) + '" alt="' + esc(c.alt) + '">';
@@ -22,15 +33,15 @@
     if (!h[ch]) return '';
     return '<a href="' + esc(h[ch]) + '" class="dayton-booking-choice' + (ch === 'direct' ? ' dayton-booking-choice-direct' : '') + '" target="_blank" rel="noopener noreferrer" data-booking-channel="' + ch + '" data-das-location="property_card" aria-label="' + esc(label + ' — ' + h.name) + '"><span>' + esc(label) + ' ↗</span>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</a>';
   }
-  function homeCard(h) {
-    return '<article class="dayton-property-card" data-das-generated="1"><div class="dayton-image-wrap">' + img(h) + badge(h) + '</div>' +
+  function homeCard(h, eager) {
+    return '<article class="dayton-property-card" data-das-generated="1"><div class="dayton-image-wrap">' + img(h, eager) + badge(h) + '</div>' +
       '<div class="das-card-title-row"><h2>' + esc(h.name) + '</h2><a href="' + esc(h.path) + '" class="das-card-view">View this home ↗</a></div>' +
       ratingRow(h) + '<p>' + summary(h) + '</p><div class="dayton-card-actions"></div>' +
       '<nav class="dayton-booking-choices" aria-label="Book ' + esc(h.name) + '" data-booking-choices="' + esc(h.path) + '">' +
       choice(h, 'direct', 'Book direct & save', 'No booking fees') + choice(h, 'google', 'View on Google', 'Compare rates') + choice(h, 'airbnb', 'Book on Airbnb') + choice(h, 'vrbo', 'Book on Vrbo') + '</nav></article>';
   }
-  function propertiesCard(h) {
-    return '<article class="dayton-property-card" data-das-generated="1"><h2>' + esc(h.name) + '</h2><div class="dayton-image-wrap">' + img(h) + badge(h) + '</div>' +
+  function propertiesCard(h, eager) {
+    return '<article class="dayton-property-card" data-das-generated="1"><h2>' + esc(h.name) + '</h2><div class="dayton-image-wrap">' + img(h, eager) + badge(h) + '</div>' +
       ratingRow(h) + '<p>' + summary(h) + '</p><div class="dayton-card-actions"><a href="' + esc(h.path) + '">View property details</a><a class="dayton-book-direct" href="' + esc(h.direct) + '">Check availability and book direct</a></div></article>';
   }
   function shown(gallery, h) {
@@ -43,7 +54,14 @@
     if (p === '/' || p === '/home') { gallery = document.querySelector('#dayton-home-rentals .dayton-property-gallery'); build = homeCard; }
     else if (p === '/properties') { gallery = document.querySelector('main .dayton-property-gallery'); build = propertiesCard; }
     if (!gallery) return;
-    DAS.homes.forEach(function (h) { if (!shown(gallery, h)) gallery.insertAdjacentHTML('beforeend', build(h)); });
+    if (FROM_LIST) {
+      if (gallery.getAttribute('data-das-from-list') === '1') return;
+      gallery.setAttribute('data-das-from-list', '1');
+      Array.prototype.forEach.call(gallery.querySelectorAll(':scope > .dayton-property-card'), function (c) { c.remove(); });
+      gallery.insertAdjacentHTML('beforeend', ordered().map(function (h, i) { return build(h, i < 2); }).join(''));
+    } else {
+      DAS.homes.forEach(function (h) { if (!shown(gallery, h)) gallery.insertAdjacentHTML('beforeend', build(h)); });
+    }
     if (build === homeCard) evenUp(gallery);
   }
   /* A home with no Google link has one less row of booking links, which pulled its ratings and city line
