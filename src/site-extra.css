@@ -325,3 +325,11 @@ html.das-warm-page #siteWrapper #page .dwp-ev-link{flex:0 0 auto;color:#2f5d6b!i
 /* Guide: 3 cards per row on wide screens, shorter photos */
 @media(min-width:900px){html.das-warm-page #siteWrapper #page #attractions .cards,html.das-warm-page #siteWrapper #page #entertainment .cards{grid-template-columns:repeat(3,minmax(0,1fr))!important}html.das-warm-page #siteWrapper #page .dwp-stay-grid{grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:8px!important}}
 html.das-warm-page #siteWrapper #page .dwp-card-photo img{height:150px!important}
+/* Guide on phones: each card section becomes a swipeable row (one card tall instead of a long stack); festivals card full width on desktop */
+html.das-warm-page #siteWrapper #page#page .da-guide section h2{background:none!important;color:#1d3f4b!important;box-shadow:none!important;border:0!important;padding:0!important}
+html.dwp-guide #siteWrapper #page .das-mobile-stay-pair,html.dwp-guide #siteWrapper #page .das-mobile-more-picks{display:none!important}
+html.das-warm-page #siteWrapper #page .dwp-near{flex-wrap:wrap;justify-content:center;text-align:center}
+@media(min-width:900px){html.das-warm-page #siteWrapper #page #attractions .cards>article:last-child:nth-child(3n+1){grid-column:1/-1}}
+@media(max-width:767px){html.dwp-guide #siteWrapper #page .da-guide section .cards,html.dwp-guide #siteWrapper #page .da-guide section .explore-grid,html.dwp-guide #siteWrapper #page .dwp-stay-grid,html.dwp-guide #siteWrapper #page .shortlist-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:10px!important;padding:2px 2px 10px!important;-webkit-overflow-scrolling:touch}
+html.dwp-guide #siteWrapper #page .da-guide section .cards>*,html.dwp-guide #siteWrapper #page .da-guide section .explore-grid>*,html.dwp-guide #siteWrapper #page .shortlist-grid>*{flex:0 0 84%!important;max-width:84%!important;scroll-snap-align:start;margin:0!important}
+html.dwp-guide #siteWrapper #page .dwp-stay-grid>*{flex:0 0 46%!important;max-width:46%!important;scroll-snap-align:start}}
