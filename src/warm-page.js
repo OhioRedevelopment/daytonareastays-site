@@ -117,17 +117,17 @@
     [/five rivers metroparks/i, 'cox', 'Cox Arboretum'] ];
   var C = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
   var PHOTOS = { /* venue: [image, credit, license, Commons file] */
-    carillon: [C + '7/7f/Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg/900px-Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg', 'Jsteeber', 'CC BY-SA 4.0', 'Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg'],
-    dai: [C + '7/72/The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg/900px-The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg', 'Warren LeMay', 'CC BY-SA 2.0', 'The_Dayton_Art_Institute,_Belmonte_Park,_Grafton_Hill,_Dayton,_OH.jpg'],
-    packard: [C + '2/23/1937_Packard_Coupe.jpg/900px-1937_Packard_Coupe.jpg', "Don O'Brien", 'CC BY 2.0', '1937_Packard_Coupe.jpg'],
-    boonshoft: [C + 'c/c6/Boonshoftmuseumof_discovery1.JPG/900px-Boonshoftmuseumof_discovery1.JPG', 'Texas141', 'CC BY-SA 3.0', 'Boonshoftmuseumof_discovery1.JPG'],
-    clifton: [C + 'f/f9/Clifton_Mill_in_Clifton%2C_Ohio_2.jpg/900px-Clifton_Mill_in_Clifton%2C_Ohio_2.jpg', 'Eoline', 'CC0', 'Clifton_Mill_in_Clifton,_Ohio_2.jpg'],
-    ys: [C + '8/8e/Yellow_Springs_Station.jpg/900px-Yellow_Springs_Station.jpg', 'Jamie Holly', 'CC BY-SA 2.0', 'Yellow_Springs_Station.jpg'],
-    schuster: [C + 'f/f8/Schuster_Center_2017.jpg/900px-Schuster_Center_2017.jpg', 'TastyPoutine', 'CC BY-SA 4.0', 'Schuster_Center_2017.jpg'],
-    ballpark: [C + 'e/eb/Day_Air_Ballpark.jpg/900px-Day_Air_Ballpark.jpg', 'Godrags01', 'CC BY-SA 4.0', 'Day_Air_Ballpark.jpg'],
-    fraze: [C + '8/8e/Frazeentrance.jpg/900px-Frazeentrance.jpg', 'Coastermom', 'CC BY 3.0', 'Frazeentrance.jpg'],
-    onpar: [C + '3/36/Duckpin_bowling_in_Pittsburgh_02.jpg/900px-Duckpin_bowling_in_Pittsburgh_02.jpg', 'Nosferattus', 'CC0', 'Duckpin_bowling_in_Pittsburgh_02.jpg'],
-    cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/900px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'] };
+    carillon: [C + '7/7f/Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg/960px-Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg', 'Jsteeber', 'CC BY-SA 4.0', 'Deeds_Carillon_Carillon_Historical_Park_Dayton_Ohio.jpg'],
+    dai: [C + '7/72/The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg/960px-The_Dayton_Art_Institute%2C_Belmonte_Park%2C_Grafton_Hill%2C_Dayton%2C_OH.jpg', 'Warren LeMay', 'CC BY-SA 2.0', 'The_Dayton_Art_Institute,_Belmonte_Park,_Grafton_Hill,_Dayton,_OH.jpg'],
+    packard: [C + '2/23/1937_Packard_Coupe.jpg/960px-1937_Packard_Coupe.jpg', "Don O'Brien", 'CC BY 2.0', '1937_Packard_Coupe.jpg'],
+    boonshoft: [C + 'c/c6/Boonshoftmuseumof_discovery1.JPG/960px-Boonshoftmuseumof_discovery1.JPG', 'Texas141', 'CC BY-SA 3.0', 'Boonshoftmuseumof_discovery1.JPG'],
+    clifton: [C + 'f/f9/Clifton_Mill_in_Clifton%2C_Ohio_2.jpg/960px-Clifton_Mill_in_Clifton%2C_Ohio_2.jpg', 'Eoline', 'CC0', 'Clifton_Mill_in_Clifton,_Ohio_2.jpg'],
+    ys: [C + '8/8e/Yellow_Springs_Station.jpg/960px-Yellow_Springs_Station.jpg', 'Jamie Holly', 'CC BY-SA 2.0', 'Yellow_Springs_Station.jpg'],
+    schuster: [C + 'f/f8/Schuster_Center_2017.jpg/960px-Schuster_Center_2017.jpg', 'TastyPoutine', 'CC BY-SA 4.0', 'Schuster_Center_2017.jpg'],
+    ballpark: [C + 'e/eb/Day_Air_Ballpark.jpg/960px-Day_Air_Ballpark.jpg', 'Godrags01', 'CC BY-SA 4.0', 'Day_Air_Ballpark.jpg'],
+    fraze: [C + '8/8e/Frazeentrance.jpg/960px-Frazeentrance.jpg', 'Coastermom', 'CC BY 3.0', 'Frazeentrance.jpg'],
+    onpar: [C + '3/36/Duckpin_bowling_in_Pittsburgh_02.jpg/960px-Duckpin_bowling_in_Pittsburgh_02.jpg', 'Nosferattus', 'CC0', 'Duckpin_bowling_in_Pittsburgh_02.jpg'],
+    cox: [C + '1/18/CoxArboretum_MetroPark2.jpeg/960px-CoxArboretum_MetroPark2.jpeg', 'Gisela A.', 'CC BY 2.0', 'CoxArboretum_MetroPark2.jpeg'] };
   var EVENTS_UPDATED = 'Dec. 2, 2026';
   var EVENTS = [ /* start, end, title, where, when, url */
     ['2026-11-24', '2026-12-30', 'A Carillon Christmas', 'Carillon Historical Park · Dayton', 'Evenings from 5 p.m. · Closed Dec. 24–25', 'https://www.daytonhistory.org/'],
@@ -157,7 +157,11 @@
     document.documentElement.classList.add('dwp-guide');
     /* 2a. one homes strip (all our homes, site order); the repeats further down are hidden */
     var strips = document.querySelectorAll('.das-stay-strip');
-    for (var s = 1; s < strips.length; s++) strips[s].classList.add('dwp-hide');
+    for (var s = 1; s < strips.length; s++) {
+      strips[s].classList.add('dwp-hide');
+      var pv = strips[s].previousElementSibling, nx = strips[s].nextElementSibling; /* rejoin the card grid the strip used to split */
+      if (pv && nx && pv.classList.contains('cards') && nx.classList.contains('cards')) { while (nx.firstChild) pv.appendChild(nx.firstChild); nx.classList.add('dwp-hide'); }
+    }
     if (strips[0]) {
       var order = window.DAS_ORDER || [], homes = DAS.homes.slice().sort(function (a, b) {
         var i = order.indexOf(a.path), j = order.indexOf(b.path); return (i < 0 ? 99 : i) - (j < 0 ? 99 : j);
