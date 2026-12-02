@@ -11,6 +11,9 @@ window.__dasRun=window.__dasRun||function(id,code){try{(0,eval)(code);}catch(e){
   To add a home: copy one entry, change the values, save. To remove a home: delete its entry.
   Order here = order on the site.
 */
+/* Display order for the home cards (Tony, Dec 2, 2026). Homes not named here follow, in list order. */
+window.DAS_ORDER = ["/deer-bluff-landing-huber-heights", "/koi-house-kettering", "/meadow-run-retreat", "/tandem-trails-retreat-xenia", "/the-arbor-hideaway-west-carrollton", "/cottage-damore-miamisburg"];
+
 window.DAS_HOMES = [
   {
     path: "/cottage-damore-miamisburg",
@@ -34,6 +37,9 @@ window.DAS_HOMES = [
     standout: "Walkable downtown location near the Great Miami River Trail",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests consistently mention walkability, comfort, cleanliness and Renee’s attentive communication.", url: "https://www.airbnb.com/rooms/862457541449175550" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp", alt: "Cottage d’Amore exterior in downtown Miamisburg" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.92/5", "Vrbo verified reviews · 4.90/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp", alt: "Cottage d’Amore exterior", beds: "3 bedrooms · 2 baths" }
   },
   {
@@ -58,6 +64,9 @@ window.DAS_HOMES = [
     standout: "Game room and private movie room",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.96/5", summary: "Airbnb recognizes Deer Bluff Landing as a Guest Favorite and a top 5% home based on ratings, reviews and reliability.", url: "https://www.airbnb.com/rooms/1676853958728910589" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp", alt: "Colorful game room at Deer Bluff Landing in Huber Heights" },
+    badge: { text: "Guest favorite", small: "Top 5% of homes" },
+    ratings: ["Airbnb verified reviews · 4.96/5", "Vrbo verified reviews · 5.00/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/98c0df31-5010-442d-ac4d-6505d1371b6f/fast-8130ed0b240e49aea8e8ebb8352030b8.webp?content-type=image%2Fwebp", alt: "Deer Bluff Landing game room", beds: "4 bedrooms · 2.5 baths" }
   },
   {
@@ -82,6 +91,9 @@ window.DAS_HOMES = [
     standout: "Theater, game room and kids’ zone",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.95/5", summary: "Guests describe the home as neat, accurate to the listing and conveniently located near restaurants and amenities.", url: "https://www.airbnb.com/rooms/1442120625005240974" },
+    card: { img: "https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium", alt: "Full Kitchen with Eat-in Counter at Koi House of Kettering" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.95/5", "Vrbo verified reviews · 5.00/5"],
     strip: { img: "https://uc.orez.io/i/c55689c6135b49c89d3ea516d0ac19bb-Medium", alt: "Full Kitchen with Eat-in Counter at Koi House of Kettering", beds: "4 bedrooms · 2 baths" }
   },
   {
@@ -106,6 +118,9 @@ window.DAS_HOMES = [
     standout: "Hot tub, fire pit and wooded setting",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests repeatedly mention cleanliness, comfortable beds, cozy design and Renee’s quick communication.", url: "https://www.airbnb.com/rooms/1234381288265927432" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp", alt: "Feature kitchen at Meadow Run Retreat in Beavercreek" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.92/5", "Vrbo verified reviews · 4.90/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/b486b38b-a649-4de1-b11e-c2edce73c4f2/fast-b0c81d458ebb4ae6a818c0c40e4ffaae.webp?content-type=image%2Fwebp", alt: "Kitchen at Meadow Run Retreat", beds: "3 bedrooms · 1 bath" }
   },
   {
@@ -130,6 +145,9 @@ window.DAS_HOMES = [
     standout: "Direct access to Xenia’s paved bike-trail network",
     parking: "Free on-site parking",
     review: { rating: "Airbnb verified reviews · 4.93/5", summary: "Guests frequently mention bike access, cleanliness, comfort, location and Renee’s hospitality.", url: "https://www.airbnb.com/rooms/898815190848249365" },
+    card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/1c000c28-2205-4496-9dab-87e5cf682f91/fast-f952a548d08c46178fcca40efed449b6.webp?content-type=image%2Fwebp", alt: "Tandem-Trails Retreat exterior in Xenia" },
+    badge: { text: "Guest favorite" },
+    ratings: ["Airbnb verified reviews · 4.93/5", "Vrbo verified reviews · 5.00/5"],
     strip: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/c453b2cc-beac-44d4-9e4b-93998e0ed294/guide-tandem-kitchen-1000.webp?content-type=image%2Fwebp", alt: "Kitchen at Tandem-Trails Retreat", beds: "2 bedrooms · 1 bath" }
   },
   {
@@ -212,10 +230,21 @@ window.DAS_HOMES = [
     return '<strong class="city-name">' + esc(h.city) + '</strong> · ' + esc(h.bedroomsNote || plural(h.bedrooms, 'bedroom', 'bedrooms')) + ' · ' + esc(plural(h.bathrooms, 'bathroom', 'bathrooms')) + ' · Sleeps ' + esc(h.sleeps);
   }
   function ratingRow(h) {
-    var spans = h.review ? ['<span><span class="rating-star">★</span> ' + esc(h.review.rating) + '</span>'] : ['<span><span class="rating-star">★</span> New listing</span>'];
+    var list = h.ratings && h.ratings.length ? h.ratings : (h.review ? [h.review.rating] : ['New listing']);
+    var spans = list.map(function (r) { return '<span><span class="rating-star">★</span> ' + esc(r) + '</span>'; });
     return '<div class="dayton-rating-row" aria-label="Guest ratings">' + spans.join('') + '</div>';
   }
-  function badge(h) { return h.isNew ? '<div class="airbnb-photo-badge">New</div>' : ''; }
+  function badge(h) {
+    if (h.badge) return '<div class="airbnb-photo-badge">' + esc(h.badge.text) + (h.badge.small ? '<small>' + esc(h.badge.small) + '</small>' : '') + '</div>';
+    return h.isNew ? '<div class="airbnb-photo-badge">New</div>' : '';
+  }
+  /* Cards from the list (Dec 2, 2026). While testing, only with ?das-cards=list in the address; set FROM_LIST = true to make it the default. */
+  var FROM_LIST = false;
+  try { if (/[?&]das-cards=list\b/.test(location.search)) FROM_LIST = true; if (/[?&]das-cards=old\b/.test(location.search)) FROM_LIST = false; } catch (e) {}
+  function ordered() {
+    var order = window.DAS_ORDER || [], pos = function (h) { var i = order.indexOf(h.path); return i < 0 ? 1000 + DAS.homes.indexOf(h) : i; };
+    return DAS.homes.slice().sort(function (a, b) { return pos(a) - pos(b); });
+  }
   function img(h, eager) {
     var c = h.card || { img: h.strip.img, alt: h.strip.alt };
     return '<img width="600" height="400" loading="' + (eager ? 'eager' : 'lazy') + '" decoding="async" src="' + esc(c.img) + '" alt="' + esc(c.alt) + '">';
@@ -224,15 +253,15 @@ window.DAS_HOMES = [
     if (!h[ch]) return '';
     return '<a href="' + esc(h[ch]) + '" class="dayton-booking-choice' + (ch === 'direct' ? ' dayton-booking-choice-direct' : '') + '" target="_blank" rel="noopener noreferrer" data-booking-channel="' + ch + '" data-das-location="property_card" aria-label="' + esc(label + ' — ' + h.name) + '"><span>' + esc(label) + ' ↗</span>' + (small ? '<small>' + esc(small) + '</small>' : '') + '</a>';
   }
-  function homeCard(h) {
-    return '<article class="dayton-property-card" data-das-generated="1"><div class="dayton-image-wrap">' + img(h) + badge(h) + '</div>' +
+  function homeCard(h, eager) {
+    return '<article class="dayton-property-card" data-das-generated="1"><div class="dayton-image-wrap">' + img(h, eager) + badge(h) + '</div>' +
       '<div class="das-card-title-row"><h2>' + esc(h.name) + '</h2><a href="' + esc(h.path) + '" class="das-card-view">View this home ↗</a></div>' +
       ratingRow(h) + '<p>' + summary(h) + '</p><div class="dayton-card-actions"></div>' +
       '<nav class="dayton-booking-choices" aria-label="Book ' + esc(h.name) + '" data-booking-choices="' + esc(h.path) + '">' +
       choice(h, 'direct', 'Book direct & save', 'No booking fees') + choice(h, 'google', 'View on Google', 'Compare rates') + choice(h, 'airbnb', 'Book on Airbnb') + choice(h, 'vrbo', 'Book on Vrbo') + '</nav></article>';
   }
-  function propertiesCard(h) {
-    return '<article class="dayton-property-card" data-das-generated="1"><h2>' + esc(h.name) + '</h2><div class="dayton-image-wrap">' + img(h) + badge(h) + '</div>' +
+  function propertiesCard(h, eager) {
+    return '<article class="dayton-property-card" data-das-generated="1"><h2>' + esc(h.name) + '</h2><div class="dayton-image-wrap">' + img(h, eager) + badge(h) + '</div>' +
       ratingRow(h) + '<p>' + summary(h) + '</p><div class="dayton-card-actions"><a href="' + esc(h.path) + '">View property details</a><a class="dayton-book-direct" href="' + esc(h.direct) + '">Check availability and book direct</a></div></article>';
   }
   function shown(gallery, h) {
@@ -245,7 +274,14 @@ window.DAS_HOMES = [
     if (p === '/' || p === '/home') { gallery = document.querySelector('#dayton-home-rentals .dayton-property-gallery'); build = homeCard; }
     else if (p === '/properties') { gallery = document.querySelector('main .dayton-property-gallery'); build = propertiesCard; }
     if (!gallery) return;
-    DAS.homes.forEach(function (h) { if (!shown(gallery, h)) gallery.insertAdjacentHTML('beforeend', build(h)); });
+    if (FROM_LIST) {
+      if (gallery.getAttribute('data-das-from-list') === '1') return;
+      gallery.setAttribute('data-das-from-list', '1');
+      Array.prototype.forEach.call(gallery.querySelectorAll(':scope > .dayton-property-card'), function (c) { c.remove(); });
+      gallery.insertAdjacentHTML('beforeend', ordered().map(function (h, i) { return build(h, i < 2); }).join(''));
+    } else {
+      DAS.homes.forEach(function (h) { if (!shown(gallery, h)) gallery.insertAdjacentHTML('beforeend', build(h)); });
+    }
     if (build === homeCard) evenUp(gallery);
   }
   /* A home with no Google link has one less row of booking links, which pulled its ratings and city line
