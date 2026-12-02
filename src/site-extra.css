@@ -333,3 +333,13 @@ html.das-warm-page #siteWrapper #page .dwp-near{flex-wrap:wrap;justify-content:c
 @media(max-width:767px){html.dwp-guide #siteWrapper #page .da-guide section .cards,html.dwp-guide #siteWrapper #page .da-guide section .explore-grid,html.dwp-guide #siteWrapper #page .dwp-stay-grid,html.dwp-guide #siteWrapper #page .shortlist-grid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;scroll-snap-type:x mandatory;gap:10px!important;padding:2px 2px 10px!important;-webkit-overflow-scrolling:touch}
 html.dwp-guide #siteWrapper #page .da-guide section .cards>*,html.dwp-guide #siteWrapper #page .da-guide section .explore-grid>*,html.dwp-guide #siteWrapper #page .shortlist-grid>*{flex:0 0 84%!important;max-width:84%!important;scroll-snap-align:start;margin:0!important}
 html.dwp-guide #siteWrapper #page .dwp-stay-grid>*{flex:0 0 46%!important;max-width:46%!important;scroll-snap-align:start}}
+/* Guide: brighter hero (same photo + filter as the homepage), dark heading text everywhere, smaller gap above the footer (Tony Dec 2) */
+html.dwp-guide #siteWrapper #page#page .da-guide .guide-hero{background-image:none!important;background-color:#2a4652!important;position:relative;overflow:hidden;isolation:isolate}
+html.dwp-guide #siteWrapper #page .da-guide .guide-hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp') 50% 60%/cover no-repeat;filter:brightness(1.18) saturate(.88) contrast(1.02)}
+html.dwp-guide #siteWrapper #page .da-guide .guide-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,38,45,.05) 0%,rgba(18,38,45,.15) 40%,rgba(18,38,45,.55) 100%)}
+html.dwp-guide #siteWrapper #page .da-guide .guide-hero h1,html.dwp-guide #siteWrapper #page .da-guide .guide-hero .intro,html.dwp-guide #siteWrapper #page .da-guide .guide-hero .guide-kicker{text-shadow:0 2px 16px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)}
+html.dwp-guide #siteWrapper #page#page .da-guide .guide-hero .guide-kicker{background:rgba(18,38,45,.55)!important;color:#fff!important;border-color:rgba(255,255,255,.55)!important}
+html.das-warm-page #siteWrapper #page#page .da-guide section h2{-webkit-text-fill-color:#1d3f4b!important}
+html.dwp-guide #siteWrapper #page .da-guide.das-guide-main{padding-bottom:0!important}
+html.dwp-guide #siteWrapper #page .da-guide.das-guide-main>section:last-of-type{margin-bottom:0!important}
+html.dwp-guide #siteWrapper #page .content-wrapper{padding-bottom:12px!important}
