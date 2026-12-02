@@ -245,3 +245,25 @@ html.das-warm-page body #siteWrapper #footer-sections .planning-links a{backgrou
 html.das-warm-page body,html.das-warm-page body #siteWrapper #footer-sections,html.das-warm-page body #das-privacy-link{background:#e6efee!important}
 @media(max-width:767px){html.das-warm-page #siteWrapper #page#page .sqs-site-style-form{padding:18px 16px!important}html.das-warm-page #siteWrapper #page#page .dwp-home-name{font-size:12px;padding:4px 10px}}
 html.das-warm-page #siteWrapper #page#page form .caption-text,html.das-warm-page #siteWrapper #page#page form .caption{color:#263330!important;opacity:1!important}
+/* About page two-column layout (warm-page.js twoColumn) */
+html.das-warm-page #page .dwp-about{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:48px;max-width:1180px;margin:0 auto;padding:20px 24px 50px;align-items:start;box-sizing:border-box}
+html.das-warm-page #page .dwp-about .fe-block{position:relative!important;grid-area:auto!important;width:auto!important;height:auto!important;inset:auto!important;transform:none!important}
+html.das-warm-page #page .dwp-col-l{display:flex;flex-direction:column;gap:18px;text-align:center}
+html.das-warm-page #page .dwp-col-l .fe-block *{text-align:center}
+html.das-warm-page #page .dwp-col-l .dwp-gap{margin-top:26px}
+html.das-warm-page #page .dwp-col-r{display:flex;flex-direction:column;align-items:center;gap:26px}
+html.das-warm-page #page .dwp-col-r .dwp-photo{width:240px!important;height:300px!important}
+html.das-warm-page #page .dwp-photo .sqs-block,html.das-warm-page #page .dwp-photo .sqs-block-content,html.das-warm-page #page .dwp-photo .fluid-image-component-root,html.das-warm-page #page .dwp-photo .fluid-image-animation-wrapper,html.das-warm-page #page .dwp-photo .fluid-image-container,html.das-warm-page #page .dwp-photo .js-content-mode-element-wrapper,html.das-warm-page #page .dwp-photo .js-content-mode-element{height:100%!important;width:100%!important}
+html.das-warm-page #page .dwp-photo img{width:100%!important;height:100%!important;object-fit:cover!important;object-position:center top}
+html.das-warm-page #page .dwp-col-r .dwp-formblock{width:100%!important;max-width:560px}
+html.das-warm-page #page .dwp-moved-empty{display:none!important}
+@media(max-width:767px){html.das-warm-page #page .dwp-about{grid-template-columns:1fr;gap:28px;padding:10px 16px 40px}}
+/* Contact page: heading + form left, our homes right at the same height */
+html.das-warm-page #page .dwp-about.dwp-contact{align-items:stretch}
+html.das-warm-page #page .dwp-contact .dwp-col-l{gap:14px}
+html.das-warm-page #page .dwp-contact .dwp-col-r{position:relative;min-height:420px}
+html.das-warm-page #page .dwp-contact .dwp-col-r > a.dwp-homes{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;text-decoration:none!important}
+html.das-warm-page #page .dwp-home{position:relative;display:block;overflow:hidden;border-radius:14px}
+html.das-warm-page #page .dwp-home img{width:100%!important;height:100%!important;object-fit:cover;display:block}
+html.das-warm-page #page .dwp-home-name{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.92);color:#1d3f4b;border-radius:999px;padding:4px 10px;font:700 12px/1.2 Manrope,system-ui,sans-serif}
+@media(max-width:767px){html.das-warm-page #page .dwp-contact .dwp-col-r{min-height:340px}}
