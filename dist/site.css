@@ -721,3 +721,11 @@ html.dwp-guide p.dwp-guide-links { margin: 6px 0 0; }
   html.dwp-guide .dwp-know-grid { grid-template-columns: 1fr; }
   html.dwp-guide .dwp-book-card { padding: 20px 16px 12px; }
 }
+
+/* css13b: guide round 2 polish */
+html.dwp-guide #page#page .dwp-trips a, html.dwp-guide #page#page .dwp-trips a *, html.dwp-guide #page#page a.dwp-guide-link, html.dwp-guide #page#page a.dwp-guide-link * { text-decoration: none !important; }
+html.dwp-guide #page#page .dwp-trips h2, html.dwp-guide #page#page .dwp-know h2, html.dwp-guide #page#page .dwp-book h2, html.dwp-guide .dwp-kicker { text-align: center; }
+html.dwp-guide .dwp-sub, html.dwp-guide .dwp-trip-more { text-align: center; margin-left: auto; margin-right: auto; }
+html.dwp-guide .dwp-trip, html.dwp-guide .dwp-trip-copy, html.dwp-guide .dwp-know-tile { text-align: left; }
+html.dwp-guide .dwp-book-card { text-align: center; }
+@media (min-width: 1101px) { html.dwp-guide .dwp-know-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } html.dwp-guide .dwp-know-tile { grid-column: span 2; } html.dwp-guide .dwp-know-tile:nth-child(n+4) { grid-column: span 3; } }
