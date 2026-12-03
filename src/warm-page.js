@@ -186,7 +186,7 @@
     dai: ['/what-to-do-on-a-rainy-day-in-dayton', 'More rainy-day ideas'],
     packard: ['/what-to-do-on-a-rainy-day-in-dayton', 'More rainy-day ideas'],
     ballpark: ['/dayton-youth-sports-tournament-lodging', 'Staying for a tournament weekend'] };
-  var TIPS = { /* DRAFTS for Renee to correct; not live */
+  var TIPS = { /* approved by Renee, Dec 2, 2026 */
     afm: 'Plan at least half a day and wear comfortable shoes; the galleries add up to a lot of walking. Admission and parking are free, 9 a.m. to 5 p.m. daily.',
     youngs: 'Go on a nice evening: get a cone, visit the animals, then play mini golf. Weekday evenings are calmer than summer weekends.',
     onpar: 'Our go-to backup for a cold or rainy night. Reserve a lane ahead on Friday and Saturday.',
@@ -230,7 +230,7 @@
       var chip = card.querySelector('.dwp-near');
       if (tipsOn && TIPS[v.key] && card.classList.contains('shortlist-card') && !card.querySelector('.dwp-tip')) {
         var p0 = card.querySelector('p');
-        var tip = el('p', 'dwp-tip', '<b>Renee’s tip</b> <span class="dwp-draft">draft</span> ' + DAS.esc(TIPS[v.key]));
+        var tip = el('p', 'dwp-tip', '<b>Renee’s tip</b> ' + DAS.esc(TIPS[v.key]));
         if (p0) p0.parentNode.insertBefore(tip, p0.nextSibling); else card.insertBefore(tip, chip);
       }
       var sg = STAYGUIDE[v.key];
@@ -343,7 +343,7 @@
       }; })(para));
       para.parentNode.insertBefore(btn, para.nextSibling);
     }
-    guideNext(main, strips[0], nextOn()); /* live Dec 2 (Tony); Renee's tips still preview-only */
+    guideNext(main, strips[0], true); /* live Dec 2 (Tony); Renee's tips approved Dec 2 */
     track0();
     /* 5. events */
     events();
