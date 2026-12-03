@@ -24,6 +24,7 @@ window.DAS_HOMES = [
     bedrooms: 3, bathrooms: 2, sleeps: 6,
     beds: "1 king · 1 queen · 1 double",
     propertyKey: "560f48b335de454fa5ac0045035c7911",
+    calendarWidget: "bf09c20bd33b4261bd603355b7e5f9a2", /* OwnerRez 3-month calendar widget (Dec 3, 2026) */
     direct: "https://app.ownerrez.com/widgets/dd5860016a534600b0750bad1813d210?view=form&propertyKey=560f48b335de454fa5ac0045035c7911",
     airbnb: "https://www.airbnb.com/rooms/862457541449175550",
     vrbo: "https://www.vrbo.com/2975631?dateless=true",
@@ -51,6 +52,7 @@ window.DAS_HOMES = [
     bedrooms: 4, bathrooms: 2.5, sleeps: 10,
     beds: "2 kings · 3 queens",
     propertyKey: "64767e61db4643a99ee95ecbe2ed81d7",
+    calendarWidget: "5dc17cf111cc405587e5bfc98c572ec3", /* OwnerRez 3-month calendar widget (Dec 3, 2026) */
     direct: "https://app.ownerrez.com/widgets/cc4b531e5ece44579113c6f9f966e274?view=form&propertyKey=64767e61db4643a99ee95ecbe2ed81d7",
     airbnb: "https://www.airbnb.com/rooms/1676853958728910589",
     vrbo: "https://www.vrbo.com/5252567?dateless=true",
@@ -78,6 +80,7 @@ window.DAS_HOMES = [
     bedrooms: 4, bathrooms: 2, sleeps: 8,
     beds: "2 kings · 1 queen · 1 queen Murphy bed",
     propertyKey: "49de42f59c0f4f31bdc15bce51ad6c68",
+    calendarWidget: "ccca102f55954499813b7ce49ebf1568", /* OwnerRez 3-month calendar widget (Dec 3, 2026) */
     direct: "https://app.ownerrez.com/widgets/2f5fba8834994efba329938691fb8357?view=form&propertyKey=49de42f59c0f4f31bdc15bce51ad6c68",
     airbnb: "https://www.airbnb.com/rooms/1442120625005240974",
     vrbo: "https://www.vrbo.com/4644203?dateless=true",
@@ -105,6 +108,7 @@ window.DAS_HOMES = [
     bedrooms: 3, bathrooms: 1, sleeps: 6,
     beds: "1 king · 1 queen · 1 double",
     propertyKey: "4c6f0f23e14349d4b70930047924180c",
+    calendarWidget: "5a77f9e801104223a39bb11dfe0c6a5d", /* OwnerRez 3-month calendar widget (Dec 3, 2026) */
     direct: "https://app.ownerrez.com/widgets/13ffd0de824e40d0be290a63ef161c82?view=form&propertyKey=4c6f0f23e14349d4b70930047924180c",
     airbnb: "https://www.airbnb.com/rooms/1234381288265927432",
     vrbo: "https://www.vrbo.com/4172543?dateless=true",
@@ -132,6 +136,7 @@ window.DAS_HOMES = [
     bedrooms: 2, bathrooms: 1, sleeps: 4,
     beds: "1 king · 2 twins",
     propertyKey: "3e2909564c2842ef9290354d51fa1a88",
+    calendarWidget: "c27b1823cdb94b89b24720f3e52a14ef", /* OwnerRez 3-month calendar widget (Dec 3, 2026) */
     direct: "https://app.ownerrez.com/widgets/8cd2b30b115346b882533fd97e4353fb?view=form&propertyKey=3e2909564c2842ef9290354d51fa1a88",
     airbnb: "https://www.airbnb.com/rooms/898815190848249365",
     vrbo: "https://www.vrbo.com/3492234?dateless=true",
@@ -161,6 +166,7 @@ window.DAS_HOMES = [
     beds: "2 kings · 2 queens · 1 single (kids’ room)",
     bedroomsNote: "4 bedrooms + kids’ room",
     propertyKey: "a9c594a77c4d44dab899734be8e18690",
+    calendarWidget: "bad8d32d647b4c458297a0c296801ade", /* OwnerRez 3-month calendar widget (Dec 3, 2026) */
     direct: "https://app.ownerrez.com/widgets/a774e04366cd443c80b293b25596cfed?view=form&propertyKey=a9c594a77c4d44dab899734be8e18690",
     airbnb: "https://www.airbnb.com/rooms/1820682058625481382",
     vrbo: "https://www.vrbo.com/5572529?dateless=true",
