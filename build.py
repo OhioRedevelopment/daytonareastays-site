@@ -72,7 +72,7 @@ window.__dasRun=window.__dasRun||function(id,code){try{(0,eval)(code);}catch(e){
 
 def build():
     header, footer = read("backup/header.html"), read("backup/footer.html")
-    css, head_js, foot_js = [], [RUNNER, read("src/homes.js"), read("src/events.js"), read("src/das-helpers.js"), read("src/home-cards.js"), read("src/warm-properties.js"), read("src/warm-house.js"), read("src/warm-page.js"), read("src/guide-events.js")], [RUNNER, read("src/house-page.js")]
+    css, head_js, foot_js = [], [RUNNER, read("src/homes.js"), read("src/events.js"), read("src/das-helpers.js"), read("src/home-cards.js"), read("src/warm-properties.js"), read("src/warm-house.js"), read("src/house-booking.js"), read("src/warm-page.js"), read("src/guide-events.js")], [RUNNER, read("src/house-page.js")]
     keep_inline_head = []
     for kind, attrs, body in parts(header):
         sid = script_id(attrs)
