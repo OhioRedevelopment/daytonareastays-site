@@ -671,3 +671,10 @@ html.dwp-guide #siteWrapper #page .da-guide section article:has(.dwp-near)>.dwp-
 html.dwp-guide #siteWrapper #page .da-guide .shortlist-card:has(.dwp-near){display:flex!important;flex-direction:column!important;position:relative!important;padding-bottom:52px!important}
 html.dwp-guide #siteWrapper #page .da-guide .shortlist-card:has(.dwp-near)>.dwp-near{margin-top:auto!important;align-self:center}
 html.dwp-guide #siteWrapper #page .da-guide .shortlist-card:has(.dwp-near)>.dwp-near+a{position:absolute!important;left:12px;right:12px;bottom:16px;display:flex!important;justify-content:center}
+/* Guide: chips on one line so they line up; a short last row of cards is centered (Tony Dec 2) */
+html.dwp-guide #siteWrapper #page .dwp-near{white-space:nowrap!important;flex-wrap:nowrap!important;font-size:12.5px!important;padding:6px 10px!important;gap:5px!important;max-width:100%}
+@media(min-width:900px){html.dwp-guide #siteWrapper #page #attractions .cards,html.dwp-guide #siteWrapper #page #entertainment .cards{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+html.dwp-guide #siteWrapper #page #attractions .cards>*,html.dwp-guide #siteWrapper #page #entertainment .cards>*{grid-column:span 2}
+html.dwp-guide #siteWrapper #page #attractions .cards>*:nth-last-child(2):nth-child(3n+1),html.dwp-guide #siteWrapper #page #entertainment .cards>*:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
+html.dwp-guide #siteWrapper #page #entertainment .cards>*:last-child:nth-child(3n+1){grid-column:3/span 2}
+html.dwp-guide #siteWrapper #page #attractions .cards>article:last-child:nth-child(3n+1){grid-column:1/-1}}
