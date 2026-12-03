@@ -343,3 +343,13 @@ html.das-warm-page #siteWrapper #page#page .da-guide section h2{-webkit-text-fil
 html.dwp-guide #siteWrapper #page .da-guide.das-guide-main{padding-bottom:0!important}
 html.dwp-guide #siteWrapper #page .da-guide.das-guide-main>section:last-of-type{margin-bottom:0!important}
 html.dwp-guide #siteWrapper #page .content-wrapper{padding-bottom:12px!important}
+/* Guide: bike-trails card matches the other cards; drive-time chips line up across each row (Tony Dec 2) */
+html.dwp-guide #siteWrapper #page #attractions article img.cycling-feature-photo{display:block!important;width:calc(100% + 32px)!important;max-width:none!important;height:150px!important;object-fit:cover!important;margin:-16px -16px 12px!important;border-radius:14px 14px 0 0!important;box-shadow:none!important}
+html.dwp-guide #siteWrapper #page #attractions article a.cycling-feature-link{background:none!important;color:rgb(58,31,15)!important;padding:0!important;border-radius:0!important;box-shadow:none!important;font:700 16px/1.3 'Nunito Sans',sans-serif!important;text-decoration:underline!important;text-decoration-thickness:1.5px!important;text-underline-offset:3px!important;display:inline-flex!important;justify-content:center;align-self:center}
+html.dwp-guide #siteWrapper #page #attractions article a.cycling-feature-link *{color:inherit!important}
+html.dwp-guide #siteWrapper #page .da-guide section article:has(.dwp-near){display:flex!important;flex-direction:column!important;position:relative!important;padding-bottom:58px!important}
+html.dwp-guide #siteWrapper #page .da-guide section article:has(.dwp-near)>.dwp-near{margin-top:auto!important;align-self:center}
+html.dwp-guide #siteWrapper #page .da-guide section article:has(.dwp-near)>.dwp-near+a{position:absolute!important;left:12px;right:12px;bottom:18px;display:flex!important;justify-content:center}
+html.dwp-guide #siteWrapper #page .da-guide .shortlist-card:has(.dwp-near){display:flex!important;flex-direction:column!important;position:relative!important;padding-bottom:52px!important}
+html.dwp-guide #siteWrapper #page .da-guide .shortlist-card:has(.dwp-near)>.dwp-near{margin-top:auto!important;align-self:center}
+html.dwp-guide #siteWrapper #page .da-guide .shortlist-card:has(.dwp-near)>.dwp-near+a{position:absolute!important;left:12px;right:12px;bottom:16px;display:flex!important;justify-content:center}
