@@ -724,7 +724,7 @@ window.DAS_EVENTS = {
     ['2026-12-15', '2026-12-15', 'Flyers Men’s Basketball vs. UT Rio Grande Valley', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'],
     ['2026-12-16', '2026-12-16', 'Handel’s Messiah', 'Dayton Philharmonic · Schuster Center', 'One night only', 'https://www.daytonlive.org/events/handels-messiah/'],
     ['2026-12-23', '2026-12-23', 'Flyers Men’s Basketball vs. Southeastern Louisiana', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'] ];
-  /* ---- Guide, round 2 (Dec 2, 2026). Click tracking runs live; the new sections below only show with ?das-guide-next=1 ---- */
+  /* ---- Guide, round 2 (Dec 2, 2026). Live Dec 2 (Tony). Renee's tip drafts only show with ?das-guide-next=1 until she approves ---- */
   function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {} }
   function track0() {
     if (window.__dwpTrack) return;
@@ -774,7 +774,7 @@ window.DAS_EVENTS = {
     ['Weddings & big events', '/weddings-and-events-lodging', 'rose', 'Stay together under one roof instead of three hotel rooms.'],
     ['Rainy-day ideas', '/what-to-do-on-a-rainy-day-in-dayton', 'boonshoft', 'Indoor plans for kids and grown-ups.'],
     ['College visits', '/places-to-stay-near-cedarville-university', 'clifton', 'Cedarville, Wright State and the University of Dayton.'] ];
-  function guideNext(main, strip) {
+  function guideNext(main, strip, tipsOn) {
     if (document.getElementById('dwp-trips')) return;
     document.documentElement.classList.add('dwp-next');
     /* #4 trip types, above the events */
@@ -800,7 +800,7 @@ window.DAS_EVENTS = {
       var v = venueOf(h3.textContent.trim());
       if (!v) continue;
       var chip = card.querySelector('.dwp-near');
-      if (TIPS[v.key] && card.classList.contains('shortlist-card') && !card.querySelector('.dwp-tip')) {
+      if (tipsOn && TIPS[v.key] && card.classList.contains('shortlist-card') && !card.querySelector('.dwp-tip')) {
         var p0 = card.querySelector('p');
         var tip = el('p', 'dwp-tip', '<b>Renee’s tip</b> <span class="dwp-draft">draft</span> ' + DAS.esc(TIPS[v.key]));
         if (p0) p0.parentNode.insertBefore(tip, p0.nextSibling); else card.insertBefore(tip, chip);
@@ -915,7 +915,7 @@ window.DAS_EVENTS = {
       }; })(para));
       para.parentNode.insertBefore(btn, para.nextSibling);
     }
-    if (nextOn()) guideNext(main, strips[0]);
+    guideNext(main, strips[0], nextOn()); /* live Dec 2 (Tony); Renee's tips still preview-only */
     track0();
     /* 5. events */
     events();
