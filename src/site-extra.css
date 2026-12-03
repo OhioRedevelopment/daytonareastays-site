@@ -411,3 +411,6 @@ html.dwp-guide .dwp-sub, html.dwp-guide .dwp-trip-more { text-align: center; mar
 html.dwp-guide .dwp-trip, html.dwp-guide .dwp-trip-copy, html.dwp-guide .dwp-know-tile { text-align: left; }
 html.dwp-guide .dwp-book-card { text-align: center; }
 @media (min-width: 1101px) { html.dwp-guide .dwp-know-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); } html.dwp-guide .dwp-know-tile { grid-column: span 2; } html.dwp-guide .dwp-know-tile:nth-child(n+4) { grid-column: span 3; } }
+
+/* css14: guide hero title all white (Tony Dec 2) */
+html.dwp-guide #page#page .guide-hero h1 span { color: #fff !important; -webkit-text-fill-color: #fff !important; }
