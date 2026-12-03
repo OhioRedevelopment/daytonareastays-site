@@ -251,7 +251,8 @@
         '<p>Pick your dates and group size to see which homes are open, with the full price before you book.</p>' +
         '<div class="ownerrez-widget" data-widget-type="Dayton Properties Search - Availability/Property Search" data-widgetid="a4ef5c4c0f704efdb944559bc694f1c2"></div></div>');
       bk.id = 'dwp-book';
-      strip.parentNode.insertBefore(bk, strip.nextSibling);
+      var slx = document.getElementById('das-dayton-shortlist') || strip;
+      slx.parentNode.insertBefore(bk, slx.nextSibling);
       var have = false, ss = document.scripts;
       for (var i = 0; i < ss.length; i++) if (/app\.ownerrez\.com\/widget\.js/.test(ss[i].src)) have = true;
       if (!have) { var sc = document.createElement('script'); sc.src = 'https://app.ownerrez.com/widget.js'; sc.async = true; document.body.appendChild(sc); }
