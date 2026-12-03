@@ -678,3 +678,46 @@ html.dwp-guide #siteWrapper #page #attractions .cards>*,html.dwp-guide #siteWrap
 html.dwp-guide #siteWrapper #page #attractions .cards>*:nth-last-child(2):nth-child(3n+1),html.dwp-guide #siteWrapper #page #entertainment .cards>*:nth-last-child(2):nth-child(3n+1){grid-column:2/span 2}
 html.dwp-guide #siteWrapper #page #entertainment .cards>*:last-child:nth-child(3n+1){grid-column:3/span 2}
 html.dwp-guide #siteWrapper #page #attractions .cards>article:last-child:nth-child(3n+1){grid-column:1/-1}}
+
+/* css13: Guide round 2 preview (?das-guide-next=1): trip types, date search, know before you go, tips, stay-near links */
+html.dwp-guide .dwp-trips, html.dwp-guide .dwp-know { background: #fffdf8; border-radius: 22px; padding: 34px 28px 28px; margin: 0 0 28px; box-shadow: 0 1px 0 rgba(29,63,75,.06); }
+html.dwp-guide .dwp-know { background: #f6f1e8; }
+html.dwp-guide .dwp-kicker { font: 600 12.5px/1.2 Inter, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #b4622f; margin: 0 0 6px; }
+html.dwp-guide #page#page .dwp-trips h2, html.dwp-guide #page#page .dwp-know h2, html.dwp-guide #page#page .dwp-book h2 { font-family: Fraunces, Georgia, serif; color: #1d3f4b; -webkit-text-fill-color: #1d3f4b; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; margin: 0 0 8px; text-align: left; }
+html.dwp-guide .dwp-sub { color: #4b5b60; margin: 0 0 20px; max-width: 760px; }
+html.dwp-guide .dwp-trip-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+html.dwp-guide .dwp-trip { position: relative; display: flex; flex-direction: column; background: #fff; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 18px rgba(29,63,75,.08); }
+html.dwp-guide a.dwp-trip-main { display: flex; flex-direction: column; text-decoration: none !important; color: #1d3f4b; flex: 1; }
+html.dwp-guide .dwp-trip img { width: 100%; height: 130px; object-fit: cover; display: block; }
+html.dwp-guide .dwp-trip-copy { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 6px; }
+html.dwp-guide .dwp-trip-copy strong { font: 600 16.5px/1.25 Fraunces, Georgia, serif; color: #1d3f4b; }
+html.dwp-guide .dwp-trip-copy span { font-size: 14px; line-height: 1.4; color: #4b5b60; }
+html.dwp-guide a.dwp-trip-main:hover strong { color: #b4622f; }
+html.dwp-guide a.dwp-trip-also { font-size: 13px; color: #2b6f7f; padding: 0 14px 4px; }
+html.dwp-guide .dwp-trip-cred { font-size: 10.5px; color: #8a9599; padding: 2px 14px 10px; }
+html.dwp-guide .dwp-trip-more { margin: 16px 0 0; font-size: 14.5px; color: #4b5b60; }
+html.dwp-guide .dwp-trip-more a { color: #2b6f7f; }
+html.dwp-guide .dwp-book { margin: 22px 0 28px; }
+html.dwp-guide .dwp-book-card { background: #fff; border-radius: 18px; padding: 26px 28px 18px; box-shadow: 0 8px 24px rgba(29,63,75,.10); border: 1px solid rgba(180,98,47,.18); }
+html.dwp-guide .dwp-book-card p { color: #4b5b60; margin: 0 0 14px; }
+html.dwp-guide .dwp-know-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 14px; }
+html.dwp-guide .dwp-know-tile { background: #fff; border-radius: 16px; padding: 18px 18px 14px; }
+html.dwp-guide #page#page .dwp-know-tile h3 { font: 600 17px/1.3 Fraunces, Georgia, serif; color: #1d3f4b; margin: 0 0 8px; }
+html.dwp-guide .dwp-know-tile p, html.dwp-guide .dwp-know-tile li { font-size: 14.5px; line-height: 1.5; color: #3d4b50; margin: 0 0 6px; }
+html.dwp-guide .dwp-know-tile ul { margin: 0; padding-left: 18px; }
+html.dwp-guide .dwp-know-tile .dwp-note { font-size: 12px; color: #8a9599; margin-top: 6px; }
+html.dwp-guide .dwp-know-tile a { color: #2b6f7f; }
+html.dwp-guide p.dwp-tip { background: #fbf3e7; border-left: 3px solid #b4622f; border-radius: 8px; padding: 8px 10px; font-size: 13.5px; line-height: 1.45; color: #3d4b50; margin: 8px 0 10px; }
+html.dwp-guide p.dwp-tip b { color: #b4622f; }
+html.dwp-guide .dwp-draft { display: inline-block; font: 700 10px/1 Inter, system-ui, sans-serif; text-transform: uppercase; letter-spacing: .08em; background: #ffe08a; color: #6b4b00; border-radius: 4px; padding: 3px 5px; vertical-align: 1px; }
+html.dwp-guide a.dwp-guide-link { display: block; font-size: 13.5px; font-weight: 600; color: #2b6f7f !important; text-decoration: none; margin: 4px 0 10px; }
+html.dwp-guide a.dwp-guide-link:hover { text-decoration: underline; }
+html.dwp-guide p.dwp-guide-links { margin: 6px 0 0; }
+@media (max-width: 1100px) { html.dwp-guide .dwp-trip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } html.dwp-guide .dwp-know-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) {
+  html.dwp-guide .dwp-trips, html.dwp-guide .dwp-know { padding: 24px 16px 20px; border-radius: 18px; }
+  html.dwp-guide .dwp-trip-grid { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; }
+  html.dwp-guide .dwp-trip { flex: 0 0 74%; scroll-snap-align: start; }
+  html.dwp-guide .dwp-know-grid { grid-template-columns: 1fr; }
+  html.dwp-guide .dwp-book-card { padding: 20px 16px 12px; }
+}
