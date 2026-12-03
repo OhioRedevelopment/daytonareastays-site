@@ -582,7 +582,7 @@ window.DAS_EVENTS = {
   var LIVE = true; /* live since Dec 2, 2026 (Tony) */
   var KEY = 'das-warm-page';
   var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true },
-    '/dayton-area-guide': { homeNames: true, guide: true, preview: true } }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
+    '/dayton-area-guide': { homeNames: true, guide: true } }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
   function flag(cfg) {
     try {
