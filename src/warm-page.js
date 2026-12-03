@@ -114,7 +114,7 @@
     [/packard/i, 'packard'], [/boonshoft/i, 'boonshoft'], [/clifton mill/i, 'clifton'], [/young.s jersey dairy/i, 'youngs'],
     [/^yellow springs/i, 'ys'], [/^dayton live/i, 'schuster'], [/dragons/i, 'ballpark'], [/pins mechanical/i, 'ballpark'],
     [/on par/i, 'onpar'], [/fraze/i, 'fraze'], [/rose music/i, 'rose'], [/round1|round one/i, 'round1'], [/^grist$/i, 'grist'],
-    [/five rivers metroparks/i, 'cox', 'Cox Arboretum'] ];
+    [/five rivers metroparks/i, 'cox'] ];
   var C = 'https://upload.wikimedia.org/wikipedia/commons/thumb/';
   var U = 'https://images.unsplash.com/'; /* Unsplash License: free to use, credit appreciated */
   var PHOTOS = { /* venue: [image, credit, license, Commons file] */
