@@ -748,3 +748,8 @@ html.dwp-guide #page#page .guide-hero h1 span { color: #fff !important; -webkit-
 #siteWrapper #page .das-book-fallback a,#siteWrapper #page .das-book-help a{color:#315f70!important;font-weight:600}
 #siteWrapper #page .das-book-help{font-size:15px!important;color:#5d6b70!important;margin:18px 0 0!important;text-align:left!important}
 @media (max-width:820px){#siteWrapper #page .das-book-grid{grid-template-columns:1fr;gap:18px}#siteWrapper #page .das-book-left{display:contents}#siteWrapper #page .das-book-head{order:1}#siteWrapper #page .das-book-box{order:2}#siteWrapper #page .das-book-cal{order:3}#siteWrapper #page .das-book-why{order:4;margin:0!important}#siteWrapper #page .das-book-help{order:5;margin:0!important}#siteWrapper #page section.das-book{padding:20px 16px!important}}
+
+/* css15: warm design for the 12 guide pages + Privacy (preview, Dec 3): lists read left-aligned in a centered column; section cards in the warm sand */
+html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content ul,html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content ol{display:table!important;text-align:left!important;margin-left:auto!important;margin-right:auto!important;max-width:700px;padding-left:22px!important}
+html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content li{text-align:left!important;margin-bottom:4px}
+html.das-warm-page #siteWrapper #page#page .ds-block{background:#f6f1e8!important;border-color:#e8dfcf!important;border-radius:22px!important}
