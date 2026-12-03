@@ -10,7 +10,21 @@
   var LIVE = true; /* live since Dec 2, 2026 (Tony) */
   var KEY = 'das-warm-page';
   var PAGES = { '/about': { chips: true, twoColumn: 'about' }, '/contact': { twoColumn: 'contact', homesPhoto: true },
-    '/dayton-area-guide': { homeNames: true, guide: true } }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
+    '/dayton-area-guide': { homeNames: true, guide: true } };
+  /* Step 3 + 4 (Tony Dec 3): the 12 guide/landing pages + Privacy, PREVIEW ONLY (?das-warm-page=1) until Tony says go live */
+  PAGES['/family-coming-to-dayton'] = { homeNames: true, preview: true };
+  PAGES['/weddings-and-events-lodging'] = { homeNames: true, preview: true };
+  PAGES['/stay-near-wright-patterson-afb'] = { homeNames: true, preview: true };
+  PAGES['/stay-near-air-force-museum'] = { homeNames: true, preview: true };
+  PAGES['/places-to-stay-near-cedarville-university'] = { homeNames: true, preview: true };
+  PAGES['/xenia-bike-trail-lodging'] = { homeNames: true, preview: true };
+  PAGES['/great-miami-river-trail'] = { homeNames: true, preview: true };
+  PAGES['/dayton-youth-sports-tournament-lodging'] = { homeNames: true, preview: true };
+  PAGES['/one-excellent-weekend-in-dayton'] = { homeNames: true, preview: true };
+  PAGES['/what-to-do-on-a-rainy-day-in-dayton'] = { homeNames: true, preview: true };
+  PAGES['/corporate-military-relocation-stays'] = { homeNames: true, preview: true };
+  PAGES['/4-paws-for-ability-lodging-xenia'] = { homeNames: true, preview: true };
+  PAGES['/privacy-policy'] = { homeNames: true, preview: true }; /* preview: true = only with ?das-warm-page=1, even when LIVE */
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
   function flag(cfg) {
     try {
