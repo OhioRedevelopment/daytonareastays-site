@@ -753,3 +753,10 @@ html.dwp-guide #page#page .guide-hero h1 span { color: #fff !important; -webkit-
 html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content ul,html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content ol{display:table!important;text-align:left!important;margin-left:auto!important;margin-right:auto!important;max-width:700px;padding-left:22px!important}
 html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content li{text-align:left!important;margin-bottom:4px}
 html.das-warm-page #siteWrapper #page#page .ds-block{background:#f6f1e8!important;border-color:#e8dfcf!important;border-radius:22px!important}
+
+/* css16: guide-page lists wrap cleanly; Privacy reads as a left-aligned document */
+html.das-warm-page:not(.dwp-guide) #siteWrapper #page#page .sqs-block-content li{list-style-position:outside!important}
+html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code .sqs-block-content{max-width:760px;margin:0 auto!important}
+html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code p,html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h2,html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h3{text-align:left!important}
+html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h2{font-size:26px!important;margin-top:28px!important}
+html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code ul{display:block!important;margin-left:0!important}
