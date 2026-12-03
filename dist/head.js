@@ -586,7 +586,7 @@ window.DAS_EVENTS = {
    browser tab), ?das-booking=0 turns it off. To make it live for everyone, set LIVE = true. */
 (function () {
   'use strict';
-  var LIVE = false;
+  var LIVE = true; /* Live for everyone since Dec 3, 2026 (Tony). Set false to go back to preview-only. */
   var KEY = 'das-booking';
   function flag() {
     try {
