@@ -19,6 +19,10 @@
       return (LIVE && !cfg.preview) || sessionStorage.getItem(KEY) === '1';
     } catch (e) { return (LIVE && !cfg.preview) || /[?&]das-warm-page=1/.test(location.search); }
   }
+  function nextOn() { /* second preview for new guide sections: ?das-guide-next=1 turns it on, =0 off */
+    try { var m = location.search.match(/[?&]das-guide-next=([01])/); if (m) { if (m[1] === '1') sessionStorage.setItem('das-guide-next', '1'); else sessionStorage.removeItem('das-guide-next'); }
+      return sessionStorage.getItem('das-guide-next') === '1'; } catch (e) { return /[?&]das-guide-next=1/.test(location.search); }
+  }
   function fonts() {
     if (document.getElementById('dwh-fonts')) return;
     var l = document.createElement('link');
@@ -148,6 +152,126 @@
     ['2026-12-15', '2026-12-15', 'Flyers Men’s Basketball vs. UT Rio Grande Valley', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'],
     ['2026-12-16', '2026-12-16', 'Handel’s Messiah', 'Dayton Philharmonic · Schuster Center', 'One night only', 'https://www.daytonlive.org/events/handels-messiah/'],
     ['2026-12-23', '2026-12-23', 'Flyers Men’s Basketball vs. Southeastern Louisiana', 'UD Arena · Dayton', 'Tip time to be announced', 'https://daytonflyers.com/sports/mens-basketball/schedule'] ];
+  /* ---- Guide, round 2 (Dec 2, 2026). Click tracking runs live; the new sections below only show with ?das-guide-next=1 ---- */
+  function track(name, params) { try { if (typeof window.gtag === 'function') window.gtag('event', name, params); } catch (e) {} }
+  function track0() {
+    if (window.__dwpTrack) return;
+    window.__dwpTrack = 1;
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest ? e.target.closest('a,button') : null;
+      if (!a || !a.closest('#page, .dwp-catbar')) return;
+      var t = a.classList.contains('dwp-near') ? 'nearest_home'
+        : a.closest('.dwp-catbar') ? (a.classList.contains('dwp-catbar-cta') ? 'catbar_cta' : 'catbar')
+        : a.closest('.dwp-trip') ? 'trip_card'
+        : a.classList.contains('dwp-guide-link') ? 'stay_guide'
+        : a.closest('.das-stay-tile') || a.classList.contains('das-stay-tile') ? 'home_tile'
+        : a.closest('.dwp-ev, .dwp-events') ? 'event'
+        : a.classList.contains('dwp-more') ? 'read_more'
+        : a.closest('#dwp-know') ? 'know_before'
+        : (a.hostname && a.hostname !== location.hostname) ? 'outbound' : 'internal';
+      track('guide_click', { click_type: t, link_text: (a.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 90), link_url: a.href || '' });
+    }, true);
+    window.addEventListener('blur', function () { /* a click inside the OwnerRez date search moves focus into its frame */
+      var f = document.activeElement;
+      if (f && f.tagName === 'IFRAME' && /ownerrez/.test(f.src || '') && !window.__dwpDates) { window.__dwpDates = 1; track('guide_date_search', { click_type: 'date_search' }); }
+    });
+  }
+  var STAYGUIDE = { /* venue: [guide page, link text] */
+    afm: ['/stay-near-air-force-museum', 'Where to stay near the Air Force Museum'],
+    ys: ['/xenia-bike-trail-lodging', 'Where to stay near the bike trails'],
+    clifton: ['/places-to-stay-near-cedarville-university', 'Where to stay near Cedarville'],
+    youngs: ['/places-to-stay-near-cedarville-university', 'Where to stay near Cedarville'],
+    carillon: ['/great-miami-river-trail', 'Stay near the Great Miami River Trail'],
+    boonshoft: ['/what-to-do-on-a-rainy-day-in-dayton', 'More rainy-day ideas'],
+    dai: ['/what-to-do-on-a-rainy-day-in-dayton', 'More rainy-day ideas'],
+    packard: ['/what-to-do-on-a-rainy-day-in-dayton', 'More rainy-day ideas'],
+    ballpark: ['/dayton-youth-sports-tournament-lodging', 'Staying for a tournament weekend'] };
+  var TIPS = { /* DRAFTS for Renee to correct; not live */
+    afm: 'Plan at least half a day and wear comfortable shoes; the galleries add up to a lot of walking. Admission and parking are free, 9 a.m. to 5 p.m. daily.',
+    youngs: 'Go on a nice evening: get a cone, visit the animals, then play mini golf. Weekday evenings are calmer than summer weekends.',
+    onpar: 'Our go-to backup for a cold or rainy night. Reserve a lane ahead on Friday and Saturday.',
+    grist: 'Small dining room, so make a reservation, especially on weekends.',
+    cox: 'For an easy family outing, climb the Tree Tower at Cox Arboretum. It takes a few minutes, the view is great, and it is free.',
+    ys: 'Park once and walk the downtown shops, then hike Glen Helen or Clifton Gorge nearby. Weekends are the busiest.' };
+  var TRIPS = [ /* [title, page, photo venue, line, extra link] */
+    ['Visiting family', '/family-coming-to-dayton', 'youngs', 'A home near the people you came to see, with room for everyone.'],
+    ['A weekend in Dayton', '/one-excellent-weekend-in-dayton', 'carillon', 'Our two-day plan: museums, food and the river.'],
+    ['Air Force Museum & Wright-Patt', '/stay-near-air-force-museum', 'afm', 'Free museum; our closest home is about 14 minutes away.', ['/stay-near-wright-patterson-afb', 'Wright-Patterson AFB']],
+    ['Youth sports weekends', '/dayton-youth-sports-tournament-lodging', 'ballpark', 'Room for the team family, with game rooms for downtime.'],
+    ['Bike trails', '/xenia-bike-trail-lodging', 'ys', 'The Xenia trail hub and the Little Miami Scenic Trail.', ['/great-miami-river-trail', 'Great Miami River Trail']],
+    ['Weddings & big events', '/weddings-and-events-lodging', 'rose', 'Stay together under one roof instead of three hotel rooms.'],
+    ['Rainy-day ideas', '/what-to-do-on-a-rainy-day-in-dayton', 'boonshoft', 'Indoor plans for kids and grown-ups.'],
+    ['College visits', '/places-to-stay-near-cedarville-university', 'clifton', 'Cedarville, Wright State and the University of Dayton.'] ];
+  function guideNext(main, strip) {
+    if (document.getElementById('dwp-trips')) return;
+    document.documentElement.classList.add('dwp-next');
+    /* #4 trip types, above the events */
+    var evs = document.getElementById('dayton-guest-events');
+    if (evs) {
+      var tr = el('section', 'dwp-trips', '<div class="dwp-wrap"><p class="dwp-kicker">Plan your trip</p><h2>What brings you to Dayton?</h2>' +
+        '<p class="dwp-sub">Pick your reason for visiting. Each guide has where to stay, what to do and how far it is from our homes.</p><div class="dwp-trip-grid">' +
+        TRIPS.map(function (t) {
+          var ph = PHOTOS[t[2]];
+          return '<div class="dwp-trip"><a class="dwp-trip-main" href="' + t[1] + '">' + (ph ? '<img src="' + ph[0] + '" alt="" loading="lazy" decoding="async">' : '') +
+            '<span class="dwp-trip-copy"><strong>' + DAS.esc(t[0]) + ' <span aria-hidden="true">→</span></strong><span>' + DAS.esc(t[3]) + '</span></span></a>' +
+            (t[4] ? '<a class="dwp-trip-also" href="' + t[4][0] + '">Also: ' + DAS.esc(t[4][1]) + '</a>' : '') +
+            (ph ? '<span class="dwp-trip-cred">Photo: ' + DAS.esc(ph[1] === ph[2] ? ph[1] : ph[1] + ' · ' + ph[2]) + '</span>' : '') + '</div>';
+        }).join('') + '</div><p class="dwp-trip-more">Also: <a href="/corporate-military-relocation-stays">Work, military &amp; longer stays</a> · <a href="/4-paws-for-ability-lodging-xenia">4 Paws for Ability families</a></p></div>');
+      tr.id = 'dwp-trips';
+      evs.parentNode.insertBefore(tr, evs);
+    }
+    /* #2 Renee's tips (drafts) and #7 links to the stay-near guides */
+    var cards = main.querySelectorAll('#das-dayton-shortlist .shortlist-card, #attractions article, #entertainment article');
+    for (var c = 0; c < cards.length; c++) {
+      var card = cards[c], h3 = card.querySelector('h3');
+      if (!h3) continue;
+      var v = venueOf(h3.textContent.trim());
+      if (!v) continue;
+      var chip = card.querySelector('.dwp-near');
+      if (TIPS[v.key] && card.classList.contains('shortlist-card') && !card.querySelector('.dwp-tip')) {
+        var p0 = card.querySelector('p');
+        var tip = el('p', 'dwp-tip', '<b>Renee’s tip</b> <span class="dwp-draft">draft</span> ' + DAS.esc(TIPS[v.key]));
+        if (p0) p0.parentNode.insertBefore(tip, p0.nextSibling); else card.insertBefore(tip, chip);
+      }
+      var sg = STAYGUIDE[v.key];
+      if (sg && !/pins/i.test(h3.textContent) && !card.querySelector('.dwp-guide-link') && sg[0] !== location.pathname) {
+        var gl = el('a', 'dwp-guide-link', DAS.esc(sg[1]) + ' <span aria-hidden="true">→</span>');
+        gl.href = sg[0];
+        if (chip) card.insertBefore(gl, chip); else card.appendChild(gl);
+      }
+    }
+    var bike = document.getElementById('suggested-trail-rides');
+    if (bike && !bike.querySelector('.dwp-guide-link')) {
+      var bl = el('p', 'dwp-guide-links', '<a class="dwp-guide-link" href="/xenia-bike-trail-lodging">Where to stay near the Xenia trails →</a><a class="dwp-guide-link" href="/great-miami-river-trail">Great Miami River Trail guide →</a>');
+      bike.appendChild(bl);
+    }
+    /* #6 date search across all homes, right after the homes strip */
+    if (strip && !document.getElementById('dwp-book')) {
+      var bk = el('section', 'dwp-book', '<div class="dwp-book-card"><h2>Check dates across all ' + DAS.homes.length + ' homes</h2>' +
+        '<p>Pick your dates and group size to see which homes are open, with the full price before you book.</p>' +
+        '<div class="ownerrez-widget" data-widget-type="Dayton Properties Search - Availability/Property Search" data-widgetid="a4ef5c4c0f704efdb944559bc694f1c2"></div></div>');
+      bk.id = 'dwp-book';
+      strip.parentNode.insertBefore(bk, strip.nextSibling);
+      var have = false, ss = document.scripts;
+      for (var i = 0; i < ss.length; i++) if (/app\.ownerrez\.com\/widget\.js/.test(ss[i].src)) have = true;
+      if (!have) { var sc = document.createElement('script'); sc.src = 'https://app.ownerrez.com/widget.js'; sc.async = true; document.body.appendChild(sc); }
+      else if (window.OwnerRez && OwnerRez.widgets && typeof OwnerRez.widgets.init === 'function') { try { OwnerRez.widgets.init(); } catch (e) {} }
+    }
+    /* #5 know before you go, above the map */
+    var mapSec = document.querySelector('.dayton-map-section');
+    if (mapSec && !document.getElementById('dwp-know')) {
+      var tiles = [
+        ['✈', 'Flying in', '<ul><li><b>Dayton (DAY):</b> about 20–40 min from our homes</li><li><b>Cincinnati (CVG):</b> about 1 hr 20 min–1 hr 40 min</li><li><b>Columbus (CMH):</b> about 1 hr 20 min–1 hr 45 min</li></ul><p class="dwp-note">Drive times without traffic.</p>'],
+        ['🚗', 'Getting around', '<p>Plan on a car. Our homes are about 10–25 minutes from downtown Dayton, and the big sights are spread across the region. Greater Dayton RTA runs city buses, and Uber and Lyft both operate here.</p>'],
+        ['🅿', 'Parking', '<p>Free parking at every one of our homes. The Air Force Museum and the MetroParks have free lots. Downtown has more than 13,000 spaces, and the city’s Oregon District Garage has a low evening rate.</p>'],
+        ['☀', 'Weather by season', '<ul><li><b>Winter:</b> highs near 37–42°F; about 20 inches of snow Dec.–Feb. in a normal year</li><li><b>Spring:</b> April highs near 65°F</li><li><b>Summer:</b> July highs near 86°F and humid</li><li><b>Fall:</b> September highs near 79°F</li></ul><p class="dwp-note">National Weather Service 1991–2020 normals for Dayton.</p>'],
+        ['★', 'Free things to do', '<ul><li><a href="https://www.nationalmuseum.af.mil/Visit/" target="_blank" rel="noopener">Air Force Museum</a>: free admission and parking, 9–5 daily</li><li><a href="https://www.metroparks.org/" target="_blank" rel="noopener">Five Rivers MetroParks</a>, including Cox Arboretum’s Tree Tower</li><li><a href="https://www.nps.gov/daav/" target="_blank" rel="noopener">Dayton Aviation Heritage park</a>: the Wright Cycle Company and Huffman Prairie</li><li>The Great Miami River and Little Miami trails</li></ul>'] ];
+      var kn = el('section', 'dwp-know', '<div class="dwp-wrap"><p class="dwp-kicker">Good to know</p><h2>Know before you go</h2><div class="dwp-know-grid">' +
+        tiles.map(function (t) { return '<div class="dwp-know-tile"><h3><span aria-hidden="true">' + t[0] + '</span> ' + t[1] + '</h3>' + t[2] + '</div>'; }).join('') + '</div></div>');
+      kn.id = 'dwp-know';
+      mapSec.parentNode.insertBefore(kn, mapSec);
+    }
+  }
   var MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   function d8(s) { var p = s.split('-'); return new Date(+p[0], +p[1] - 1, +p[2]); }
   function homeBy(p) { for (var i = 0; i < DAS.homes.length; i++) if (DAS.homes[i].path === p) return DAS.homes[i]; return null; }
@@ -218,13 +342,15 @@
       }; })(para));
       para.parentNode.insertBefore(btn, para.nextSibling);
     }
+    if (nextOn()) guideNext(main, strips[0]);
+    track0();
     /* 5. events */
     events();
     /* 3. category bar that stays at the top while scrolling */
     var map = document.querySelector('.dayton-map-section');
     if (map && !map.id) map.id = 'dwp-map';
-    var links = [['dayton-guest-events', 'Events'], ['das-dayton-shortlist', 'Top 6'], ['attractions', 'Attractions'], ['entertainment', 'Entertainment'],
-      ['restaurants', 'Food'], ['more-to-explore', 'Outdoors & more'], [map ? map.id : '', 'Map']].filter(function (l) { return l[0] && document.getElementById(l[0]); });
+    var links = [['dwp-trips', 'Trip ideas'], ['dayton-guest-events', 'Events'], ['das-dayton-shortlist', 'Top 6'], ['attractions', 'Attractions'], ['entertainment', 'Entertainment'],
+      ['restaurants', 'Food'], ['more-to-explore', 'Outdoors & more'], ['dwp-know', 'Know before'], [map ? map.id : '', 'Map']].filter(function (l) { return l[0] && document.getElementById(l[0]); });
     var bar = el('nav', 'dwp-catbar', '<div class="dwp-catbar-in">' + links.map(function (l) { return '<a href="#' + l[0] + '" data-id="' + l[0] + '">' + l[1] + '</a>'; }).join('') +
       '<a class="dwp-catbar-cta" href="/properties">See our homes</a></div>');
     bar.setAttribute('aria-label', 'Guide sections');
