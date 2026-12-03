@@ -760,3 +760,13 @@ html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-bloc
 html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code p,html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h2,html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h3{text-align:left!important}
 html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h2{font-size:26px!important;margin-top:28px!important}
 html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code ul{display:block!important;margin-left:0!important}
+
+/* css17 (Tony Dec 3): guide/landing page heroes use the brighter photo treatment (same as Guide + homepage), white heading; Privacy: less space at the top */
+html.das-warm-page body #siteWrapper main .das-story>.ds-hero{background:#2a4652!important;position:relative;overflow:hidden;isolation:isolate}
+html.das-warm-page body #siteWrapper main .das-story>.ds-hero::before{content:'';position:absolute;inset:0;z-index:-2;background:url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/cf6debc7-b7d5-4467-b721-c0a455ff3e2c/dayton-skyline-1500.webp?content-type=image%2Fwebp') 50% 60%/cover no-repeat;filter:brightness(1.18) saturate(.88) contrast(1.02)}
+html.das-warm-page body #siteWrapper main .das-story>.ds-hero::after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(18,38,45,.05) 0%,rgba(18,38,45,.15) 40%,rgba(18,38,45,.55) 100%)}
+html.das-warm-page body #siteWrapper main .das-story>.ds-hero :is(h1,h2,p,span,small),html.das-warm-page body #siteWrapper #page#page .das-story>.ds-hero :is(h1,h2,p,span,small){color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 2px 16px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.45)!important}
+@media(max-width:767px){html.das-warm-page body #siteWrapper main .das-story>.ds-hero::before{background-image:url('https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/19fd0ccd-269d-4289-b01d-1adb7565cae0/dayton-skyline-800.webp?content-type=image%2Fwebp')}}
+html.das-warm-page body#collection-6b001863d078d55924182876 #siteWrapper main .page-section .content-wrapper{padding-top:28px!important}
+html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code h1{margin-top:0!important}
+html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code .sqs-block-content>div>div>div:first-child,html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-code-container>div>div{padding-top:0!important}
