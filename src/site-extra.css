@@ -454,6 +454,5 @@ html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-bloc
 html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-block-code .sqs-block-content>div>div>div:first-child,html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-code-container>div>div{padding-top:0!important}
 /* WEB-1204-2 (Tony Dec 4; done Dec 9, 2026): homepage trust strip — titles and subtitles start at the same edge next to the
    circle icon, and no extra inline ★ in the Airbnb/Vrbo titles (the circle icon already shows the star). */
-#das-warm section.trust ul li > div{text-align:left!important}
-#das-warm section.trust ul li > div > strong,#das-warm section.trust ul li > div > span{text-align:left!important}
+html body #siteWrapper #page #das-warm section.trust ul li > div,html body #siteWrapper #page #das-warm section.trust ul li > div > *{text-align:left!important}
 #das-warm section.trust ul li > div > strong .star{display:none!important}
