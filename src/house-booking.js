@@ -73,7 +73,17 @@
     if (pad_ >= 1 && pad_ <= max) fad.value = String(pad_);
     if (pch >= 0 && pch <= max - 1) fch.value = String(pch);
 
+    var touched = !!(fin.value || urlParam('or_adults') || urlParam('or_children'));
+    function fitChildren() {
+      /* Children list only offers what still fits the home with the adults picked */
+      var ad = parseInt(fad.value, 10) || 1, room = Math.max(0, max - ad), cur = parseInt(fch.value, 10) || 0;
+      if (fch.options.length !== room + 1) { fch.innerHTML = opts(0, room, Math.min(cur, room)); }
+      if (cur > room) { fch.value = String(room); return true; }
+      return false;
+    }
     function update(changed) {
+      if (changed !== 'load' && changed !== 'click') touched = true;
+      var clipped = fitChildren();
       var a = parseDay(fin.value), d = parseDay(fout.value), msg = '';
       if (a && a < today) { msg = 'Check-in can’t be in the past. You can also pick dates on the next page.'; a = null; }
       if (a) {
@@ -84,11 +94,11 @@
       var ad = parseInt(fad.value, 10), ch = parseInt(fch.value, 10);
       if (!(ad >= 1 && ad <= max)) ad = 0;
       if (!(ch >= 0 && ch <= max)) ch = -1;
-      if (ad && ch > 0 && ad + ch > max) msg = msg || (h.shortName || h.name) + ' sleeps ' + max + '. The next page checks your group size.';
+      if (clipped) msg = msg || (h.shortName || h.name) + ' sleeps ' + max + ', so we lowered the number of children.';
       var q = [];
       if (a && d) { q.push('or_arrival=' + iso(a)); q.push('or_departure=' + iso(d)); }
-      if (ad) q.push('or_adults=' + ad);
-      if (ch >= 0) q.push('or_children=' + ch);
+      if (touched && ad) q.push('or_adults=' + ad);
+      if (touched && ch >= 0) q.push('or_children=' + ch);
       btn.setAttribute('href', h.direct + (q.length ? (h.direct.indexOf('?') < 0 ? '?' : '&') + q.join('&') : ''));
       hint.textContent = msg;
     }
