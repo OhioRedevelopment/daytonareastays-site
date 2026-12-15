@@ -774,3 +774,12 @@ html.das-warm-page body#collection-6b001863d078d55924182876 #page#page .sqs-bloc
    circle icon, and no extra inline ★ in the Airbnb/Vrbo titles (the circle icon already shows the star). */
 html body #siteWrapper #page #das-warm section.trust ul li > div,html body #siteWrapper #page #das-warm section.trust ul li > div > *{text-align:left!important}
 #das-warm section.trust ul li > div > strong .star{display:none!important}
+
+/* Book direct button that replaces the embedded OwnerRez booking box (Dec 15, 2026, TODO-012 / WEB-1204-5) */
+#siteWrapper #page .das-book-cta{text-align:center!important;padding:26px 22px!important}
+#siteWrapper #page .das-book-cta h3{font-family:Fraunces,Georgia,"Times New Roman",serif!important;font-weight:600!important;color:#1d3f4b!important;font-size:24px!important;line-height:1.2!important;margin:0 0 8px!important;text-align:center!important}
+#siteWrapper #page .das-book-cta p{font-size:15px!important;color:#5d6b70!important;margin:0 0 16px!important;text-align:center!important}
+#siteWrapper #page .das-book-cta a.das-book-btn{display:block!important;width:100%!important;box-sizing:border-box;padding:16px 18px!important;border-radius:999px!important;background:#315f70!important;color:#fff!important;font-weight:700!important;font-size:17px!important;line-height:1.2!important;text-decoration:none!important;text-align:center!important}
+#siteWrapper #page .das-book-cta a.das-book-btn:hover{filter:brightness(1.08)}
+#siteWrapper #page .das-book-cta a.das-book-btn:focus-visible{outline:3px solid #f3cc4d;outline-offset:3px}
+#siteWrapper #page .das-book-cta p.das-book-note{font-size:13px!important;margin:12px 0 0!important}

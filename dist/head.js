@@ -613,7 +613,6 @@ window.DAS_EVENTS = {
     } catch (e) { return LIVE || /[?&]das-booking=1/.test(location.search); }
   }
   function path() { return location.pathname.replace(/\/$/, '') || '/'; }
-  function bookingWidgetId(h) { var m = String(h.direct || '').match(/widgets\/([0-9a-f]{32})/i); return m ? m[1] : ''; }
   function track(name, extra) { try { if (window.gtag) gtag('event', name, extra || {}); } catch (e) {} }
 
   function loadOwnerRez() {
@@ -633,8 +632,7 @@ window.DAS_EVENTS = {
     var a = document.querySelector('article.property-detail');
     var h = window.DAS && DAS.find(path());
     if (!a || !h || document.getElementById('das-book')) return false;
-    var bw = bookingWidgetId(h);
-    if (!h.calendarWidget || !bw || !h.propertyKey) return false;
+    if (!h.calendarWidget || !h.direct || !h.propertyKey) return false;
     var esc = DAS.esc, short = h.shortName || h.name;
 
     var s = document.createElement('section');
@@ -645,13 +643,21 @@ window.DAS_EVENTS = {
       '<div class="das-book-grid">' +
         '<div class="das-book-left">' +
           '<div class="das-book-head"><h2>Check dates &amp; book direct</h2>' +
-          '<p>Shaded dates are booked. Choose your dates and guests in the booking box to see your full price. No booking fees, and you finish on our secure checkout.</p></div>' +
+          '<p>Shaded dates are booked. Tap Book direct to choose your dates and guests and see your full price. No booking fees, and you finish on our secure checkout.</p></div>' +
           '<div class="das-book-cal"><div class="ownerrez-widget" data-propertyid="' + esc(h.propertyKey) + '" data-widget-type="' + esc(short) + ' Calendar - Multiple Month Calendar" data-widgetid="' + esc(h.calendarWidget) + '"></div></div>' +
           '<ul class="das-book-why"><li>Same home and same host as on Airbnb and Vrbo</li><li>No Airbnb or Vrbo booking fees</li><li>You deal with Renee directly, before and during your stay</li></ul>' +
           '<p class="das-book-help">Questions first? Renee answers directly: <a href="tel:+19376721122">(937) 672-1122</a> · <a href="mailto:renee@daytonareastays.com">renee@daytonareastays.com</a></p>' +
         '</div>' +
-        '<div class="das-book-box"><div class="ownerrez-widget" data-propertyid="' + esc(h.propertyKey) + '" data-widget-type="' + esc(short) + ' Booking - Booking/Inquiry" data-widgetid="' + esc(bw) + '"></div>' +
-        '<p class="das-book-fallback">Booking box not loading? <a href="' + esc(h.direct) + '" target="_blank" rel="noopener">Open the booking page ↗</a></p></div>' +
+        /* Dec 15, 2026 (TODO-012 / WEB-1204-5): a button that opens OwnerRez's own booking page replaces the
+           embedded Booking/Inquiry box. The embedded box lost the guest's visit on iPhone/Safari (bookings showed
+           as "direct" in GA4) and its form sat off the left edge on phones. GA4 adds the visit id (_gl) to this
+           link on click because app.ownerrez.com is in the GA4 cross-domain list. */
+        '<div class="das-book-box das-book-cta">' +
+          '<h3>Ready to book ' + esc(short) + '?</h3>' +
+          '<p>Pick your dates and guests on our secure booking page to see your full price. No booking fees.</p>' +
+          '<a class="das-book-btn" data-das-direct="1" href="' + esc(h.direct) + '" target="_blank" rel="noopener">Book direct &amp; see your price</a>' +
+          '<p class="das-book-note">Opens our secure OwnerRez checkout in a new tab.</p>' +
+        '</div>' +
       '</div>';
 
     /* Place it right under "Home at a glance" (or the hero, or the photo gallery) */
@@ -669,6 +675,9 @@ window.DAS_EVENTS = {
       var sp = b.querySelector('span'); if (sp) sp.textContent = sp.textContent.replace(/\s*↗\s*$/, '');
       b.addEventListener('click', goTo, true);
     });
+
+    var btn = s.querySelector('a[data-das-direct]');
+    if (btn) btn.addEventListener('click', function () { track('booking_link_click', { click_type: 'book_direct_button', property_name: h.name }); });
 
     loadOwnerRez();
     return true;
