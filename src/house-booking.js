@@ -56,12 +56,13 @@
         /* Dec 15, 2026 (TODO-012 / WEB-1204-5): a button that opens OwnerRez's own booking page replaces the
            embedded Booking/Inquiry box. The embedded box lost the guest's visit on iPhone/Safari (bookings showed
            as "direct" in GA4) and its form sat off the left edge on phones. GA4 adds the visit id (_gl) to this
-           link on click because app.ownerrez.com is in the GA4 cross-domain list. */
+           link on click because app.ownerrez.com is in the GA4 cross-domain list. The site link policy opens
+           OwnerRez links from house pages in the same tab. */
         '<div class="das-book-box das-book-cta">' +
           '<h3>Ready to book ' + esc(short) + '?</h3>' +
           '<p>Pick your dates and guests on our secure booking page to see your full price. No booking fees.</p>' +
-          '<a class="das-book-btn" data-das-direct="1" href="' + esc(h.direct) + '" target="_blank" rel="noopener">Book direct &amp; see your price</a>' +
-          '<p class="das-book-note">Opens our secure OwnerRez checkout in a new tab.</p>' +
+          '<a class="das-book-btn" data-das-direct="1" data-das-location="book_section" href="' + esc(h.direct) + '">Book direct &amp; see your price</a>' +
+          '<p class="das-book-note">Takes you to our secure OwnerRez checkout.</p>' +
         '</div>' +
       '</div>';
 
@@ -81,8 +82,7 @@
       b.addEventListener('click', goTo, true);
     });
 
-    var btn = s.querySelector('a[data-das-direct]');
-    if (btn) btn.addEventListener('click', function () { track('booking_link_click', { click_type: 'book_direct_button', property_name: h.name }); });
+    /* Clicks on this button are already counted as booking_link_click by the site-wide link tracker. */
 
     loadOwnerRez();
     return true;
