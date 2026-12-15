@@ -37,7 +37,7 @@ window.DAS_HOMES = [
     seoFeatures: ["Family friendly", "Full kitchen", "Great Miami River Trail nearby", "Walkable downtown location"],
     glanceFeatures: ["Private patio and BBQ grill", "Walkable downtown Miamisburg"],
     standout: "Walkable downtown location near the Great Miami River Trail",
-    parking: "Free on-site parking",
+    parking: "Free street parking",
     review: { rating: "Airbnb verified reviews · 4.92/5", summary: "Guests consistently mention walkability, comfort, cleanliness and Renee’s attentive communication.", url: "https://www.airbnb.com/rooms/862457541449175550" },
     card: { img: "https://images.squarespace-cdn.com/content/6aa9b14fe350cc7e9077a574/fbc167be-e0dd-449b-9cc7-2cbcfc484da7/fast-7eaa6f306700465f9c5800bf15444a1d.webp?content-type=image%2Fwebp", alt: "Cottage d’Amore exterior in downtown Miamisburg" },
     badge: { text: "Guest favorite" },
