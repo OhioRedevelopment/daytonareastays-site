@@ -86,10 +86,10 @@
       var clipped = fitChildren();
       var a = parseDay(fin.value), d = parseDay(fout.value), msg = '';
       if (a && a < today) { msg = 'Check-in can’t be in the past. You can also pick dates on the next page.'; a = null; }
-      if (a) {
-        fout.min = iso(addDays(a, 1));
-        if (changed === 'in' && (!d || d <= a)) { d = null; fout.value = ''; }
-      } else { fout.min = iso(addDays(today, 1)); }
+      /* Only touch check-out's min when it really changes; resetting it while a guest types can wipe the box */
+      var outMin = iso(addDays(a || today, 1));
+      if (fout.getAttribute('min') !== outMin && document.activeElement !== fout) fout.setAttribute('min', outMin);
+      if (a && changed === 'in' && d && d <= a) { d = null; fout.value = ''; }
       if (a && d && d <= a) { msg = 'Check-out has to be after check-in.'; d = null; }
       var ad = parseInt(fad.value, 10), ch = parseInt(fch.value, 10);
       if (!(ad >= 1 && ad <= max)) ad = 0;
