@@ -697,16 +697,15 @@ window.DAS_EVENTS = {
       btn.setAttribute('href', h.direct + (q.length ? (h.direct.indexOf('?') < 0 ? '?' : '&') + q.join('&') : ''));
       hint.textContent = msg;
     }
-    fin.addEventListener('change', function () { update('in'); });
-    fin.addEventListener('input', function () { update('in'); });
-    fout.addEventListener('change', function () { update('out'); });
-    fout.addEventListener('input', function () { update('out'); });
-    fad.addEventListener('change', function () { update('ad'); });
-    fch.addEventListener('change', function () { update('ch'); });
-    /* Last check right before the guest leaves, so the link always matches what they see */
-    btn.addEventListener('mousedown', function () { try { update('click'); } catch (e) { btn.setAttribute('href', h.direct); } }, true);
-    btn.addEventListener('touchstart', function () { try { update('click'); } catch (e) { btn.setAttribute('href', h.direct); } }, { capture: true, passive: true });
-    btn.addEventListener('click', function () { try { update('click'); } catch (e) { btn.setAttribute('href', h.direct); } }, true);
+    function safe(which) { return function () { try { update(which); } catch (e) { btn.setAttribute('href', h.direct); } }; }
+    fin.addEventListener('change', safe('in'));
+    fin.addEventListener('input', safe('in'));
+    fout.addEventListener('change', safe('out'));
+    fout.addEventListener('input', safe('out'));
+    fad.addEventListener('change', safe('ad'));
+    fch.addEventListener('change', safe('ch'));
+    /* No rewrite at click time: GA4 adds the visit id (_gl) to the link as the guest presses it, and changing
+       the link then would drop it. The link is already up to date from the field events above. */
     update('load');
   }
 
