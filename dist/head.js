@@ -648,7 +648,7 @@ window.DAS_EVENTS = {
     var w = document.createElement('div');
     w.className = 'das-book-pick';
     w.innerHTML =
-      '<div class="das-book-pick-row">' +
+      '<div class="das-book-pick-row das-book-dates">' +
         '<label>Check-in<input type="date" class="das-in" min="' + iso(today) + '" autocomplete="off"></label>' +
         '<label>Check-out<input type="date" class="das-out" min="' + iso(addDays(today, 1)) + '" autocomplete="off"></label>' +
       '</div>' +

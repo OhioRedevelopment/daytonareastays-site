@@ -475,3 +475,4 @@ html body #siteWrapper #page #das-warm section.trust ul li > div,html body #site
 #siteWrapper #page .das-book-pick input:focus,#siteWrapper #page .das-book-pick select:focus{outline:3px solid #f3cc4d;outline-offset:1px}
 #siteWrapper #page .das-book-cta p.das-book-hint{min-height:0;font-size:13px!important;color:#8a4b12!important;margin:0!important;text-align:left!important}
 #siteWrapper #page .das-book-cta p.das-book-hint:empty{display:none!important}
+@media (max-width:430px){#siteWrapper #page .das-book-cta{padding:22px 16px!important}#siteWrapper #page .das-book-pick-row.das-book-dates{grid-template-columns:1fr}}
