@@ -53,6 +53,8 @@ def transform(sid, body):
         body = replace_once("initialize();", "initialize();if(id==='dayton-area-map'&&window.DAS&&DAS.addMissingMapPins)DAS.addMissingMapPins(element);", body, sid)
     elif sid == "das-guest-improvements-20261014-script":
         body = sub_once(r'var facts=\{\s*"/cottage-damore-miamisburg".*?\n\};', 'var facts=window.DAS?DAS.factsMap():{};', body, sid)
+        body = replace_once("['Full kitchen · Wi-Fi','Free on-site parking']", "['Full kitchen · Wi-Fi',f.parking||'Free on-site parking']", body, sid)
+        body = replace_once(" Longer-stay availability and terms require confirmation.'", "'", body, sid)
     elif sid == "das-property-home-strip-script":
         body = sub_once(r'var homes=\[\{"alt".*?\}\];', 'var homes=window.DAS?DAS.stripList():[];', body, sid)
         body = replace_once("'All five Dayton-area vacation rentals'", "'All our Dayton-area vacation rentals'", body, sid)

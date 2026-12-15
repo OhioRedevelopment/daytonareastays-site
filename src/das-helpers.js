@@ -17,7 +17,7 @@
     /* das-guest-improvements: "Home at a glance" */
     factsMap: function () {
       return by(function (h) {
-        return { name: h.name, capacity: (h.bedroomsNote || plural(h.bedrooms, 'bedroom', 'bedrooms')) + ' · ' + plural(h.bathrooms, 'bathroom', 'bathrooms') + ' · Sleeps ' + h.sleeps, beds: h.beds, features: h.glanceFeatures || [] };
+        return { name: h.name, capacity: (h.bedroomsNote || plural(h.bedrooms, 'bedroom', 'bedrooms')) + ' · ' + plural(h.bathrooms, 'bathroom', 'bathrooms') + ' · Sleeps ' + h.sleeps, beds: h.beds, features: h.glanceFeatures || [], parking: h.parking || '' };
       });
     },
     /* booking buttons (footer script) */
