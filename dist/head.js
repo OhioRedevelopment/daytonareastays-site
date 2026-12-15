@@ -628,6 +628,78 @@ window.DAS_EVENTS = {
     if (s) { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); track('book_section_jump', { click_type: 'book_direct' }); }
   }
 
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function parseDay(v) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(v || '').trim());
+    if (!m) return null;
+    var d = new Date(+m[1], +m[2] - 1, +m[3]);
+    return (d.getFullYear() === +m[1] && d.getMonth() === +m[2] - 1 && d.getDate() === +m[3]) ? d : null;
+  }
+  function addDays(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function urlParam(name) { var m = new RegExp('[?&]' + name + '=([^&#]*)').exec(location.search); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
+
+  function addPickers(box, h) {
+    var btn = box && box.querySelector('a.das-book-btn');
+    if (!btn) return;
+    var max = Math.max(1, Math.min(20, parseInt(h.sleeps, 10) || 8));
+    var today = new Date(); today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    var opts = function (from, to, sel) { var o = ''; for (var i = from; i <= to; i++) o += '<option value="' + i + '"' + (i === sel ? ' selected' : '') + '>' + i + '</option>'; return o; };
+    var w = document.createElement('div');
+    w.className = 'das-book-pick';
+    w.innerHTML =
+      '<div class="das-book-pick-row">' +
+        '<label>Check-in<input type="date" class="das-in" min="' + iso(today) + '" autocomplete="off"></label>' +
+        '<label>Check-out<input type="date" class="das-out" min="' + iso(addDays(today, 1)) + '" autocomplete="off"></label>' +
+      '</div>' +
+      '<div class="das-book-pick-row">' +
+        '<label>Adults<select class="das-ad">' + opts(1, max, 2 <= max ? 2 : 1) + '</select></label>' +
+        '<label>Children<select class="das-ch">' + opts(0, Math.max(0, max - 1), 0) + '</select></label>' +
+      '</div>' +
+      '<p class="das-book-hint" aria-live="polite"></p>';
+    box.insertBefore(w, btn);
+    var fin = w.querySelector('.das-in'), fout = w.querySelector('.das-out'), fad = w.querySelector('.das-ad'), fch = w.querySelector('.das-ch'), hint = w.querySelector('.das-book-hint');
+
+    /* Start from dates/guests already in this page's link (for example from an ad or email), if valid */
+    var pa = parseDay(urlParam('or_arrival')), pd = parseDay(urlParam('or_departure'));
+    if (pa && pa >= today) fin.value = iso(pa);
+    if (pd && pa && pd > pa) fout.value = iso(pd);
+    var pad_ = parseInt(urlParam('or_adults'), 10), pch = parseInt(urlParam('or_children'), 10);
+    if (pad_ >= 1 && pad_ <= max) fad.value = String(pad_);
+    if (pch >= 0 && pch <= max - 1) fch.value = String(pch);
+
+    function update(changed) {
+      var a = parseDay(fin.value), d = parseDay(fout.value), msg = '';
+      if (a && a < today) { msg = 'Check-in can’t be in the past. You can also pick dates on the next page.'; a = null; }
+      if (a) {
+        fout.min = iso(addDays(a, 1));
+        if (changed === 'in' && (!d || d <= a)) { d = null; fout.value = ''; }
+      } else { fout.min = iso(addDays(today, 1)); }
+      if (a && d && d <= a) { msg = 'Check-out has to be after check-in.'; d = null; }
+      var ad = parseInt(fad.value, 10), ch = parseInt(fch.value, 10);
+      if (!(ad >= 1 && ad <= max)) ad = 0;
+      if (!(ch >= 0 && ch <= max)) ch = -1;
+      if (ad && ch > 0 && ad + ch > max) msg = msg || (h.shortName || h.name) + ' sleeps ' + max + '. The next page checks your group size.';
+      var q = [];
+      if (a && d) { q.push('or_arrival=' + iso(a)); q.push('or_departure=' + iso(d)); }
+      if (ad) q.push('or_adults=' + ad);
+      if (ch >= 0) q.push('or_children=' + ch);
+      btn.setAttribute('href', h.direct + (q.length ? (h.direct.indexOf('?') < 0 ? '?' : '&') + q.join('&') : ''));
+      hint.textContent = msg;
+    }
+    fin.addEventListener('change', function () { update('in'); });
+    fin.addEventListener('input', function () { update('in'); });
+    fout.addEventListener('change', function () { update('out'); });
+    fout.addEventListener('input', function () { update('out'); });
+    fad.addEventListener('change', function () { update('ad'); });
+    fch.addEventListener('change', function () { update('ch'); });
+    /* Last check right before the guest leaves, so the link always matches what they see */
+    btn.addEventListener('mousedown', function () { try { update('click'); } catch (e) { btn.setAttribute('href', h.direct); } }, true);
+    btn.addEventListener('touchstart', function () { try { update('click'); } catch (e) { btn.setAttribute('href', h.direct); } }, { capture: true, passive: true });
+    btn.addEventListener('click', function () { try { update('click'); } catch (e) { btn.setAttribute('href', h.direct); } }, true);
+    update('load');
+  }
+
   function build() {
     var a = document.querySelector('article.property-detail');
     var h = window.DAS && DAS.find(path());
@@ -655,7 +727,7 @@ window.DAS_EVENTS = {
            OwnerRez links from house pages in the same tab. */
         '<div class="das-book-box das-book-cta">' +
           '<h3>Ready to book ' + esc(short) + '?</h3>' +
-          '<p>Pick your dates and guests on our secure booking page to see your full price. No booking fees.</p>' +
+          '<p>Add your dates and guests if you like, then see your full price on our secure booking page. No booking fees.</p>' +
           '<a class="das-book-btn" data-das-direct="1" data-das-location="book_section" href="' + esc(h.direct) + '">Book direct &amp; see your price</a>' +
           '<p class="das-book-note">Takes you to our secure OwnerRez checkout.</p>' +
         '</div>' +
@@ -678,6 +750,15 @@ window.DAS_EVENTS = {
     });
 
     /* Clicks on this button are already counted as booking_link_click by the site-wide link tracker. */
+
+    /* Optional date and guest pickers (Dec 15, 2026, Tony: "build the pickers if they are not easily broken").
+       The button's plain link above always works on its own. The pickers only add or_arrival / or_departure /
+       or_adults / or_children to it when the values are valid, and any error here removes the pickers and
+       leaves the plain link. OwnerRez's booking page still checks availability, minimum stay and price. */
+    var box = s.querySelector('.das-book-cta');
+    try { addPickers(box, h); } catch (err) {
+      try { var bad = box.querySelector('.das-book-pick'); if (bad) bad.parentNode.removeChild(bad); box.querySelector('a.das-book-btn').setAttribute('href', h.direct); } catch (e2) {}
+    }
 
     loadOwnerRez();
     return true;
