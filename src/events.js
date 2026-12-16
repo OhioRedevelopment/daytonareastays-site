@@ -5,8 +5,8 @@
    Keep events from major local venues/organizers, verified on the official site, ~4 weeks ahead.
    Past events hide themselves on the page, so stale rows are harmless but should be pruned. */
 window.DAS_EVENTS = {
-  updated: 'Dec. 13, 2026',
-  verified: '2026-12-13',
+  updated: 'Dec. 16, 2026',
+  verified: '2026-12-16',
   list: [
     ['2026-11-24', '2026-12-30', 'A Carillon Christmas', 'Carillon Historical Park · Dayton', 'Evenings from 5 p.m. · Closed Dec. 24–25', 'https://daytonhistory.org/events/special-events/a-carillon-christmas/'],
     ['2026-11-27', '2026-12-30', 'Legendary Lights of Clifton Mill', 'Historic Clifton Mill · Clifton', 'Nightly, 6–9 p.m. · Closes at 8 p.m. Dec. 24–25', 'https://cliftonmill.com/2026-legendary-lights-of-historic-clifton-mill/'],
@@ -18,8 +18,6 @@ window.DAS_EVENTS = {
     ['2026-12-09', '2026-12-20', 'Reindeer Sessions', 'Human Race Theatre · The Loft Theatre, Dayton', 'Dec. 9–20 · Adult holiday comedy, PG-16', 'https://humanracetheatre.org/season-shows/'],
     ['2026-12-11', '2026-12-20', 'The Nutcracker', 'Dayton Ballet & Dayton Philharmonic · Schuster Center', 'Dec. 11–13 and 18–20 · Sensory-friendly show Dec. 18', 'https://www.daytonlive.org/events/nutcracker/'],
     ['2026-12-12', '2026-12-19', 'Santa Saturdays at The Arcade', 'Dayton Arcade · Downtown Dayton', 'Dec. 12 & 19, 10 a.m.–noon', 'https://downtowndayton.org/things-to-do/holiday-festival/'],
-    ['2026-12-13', '2026-12-13', 'Two Worlds: Above and Below the Sea', 'Victoria Theatre · Dayton', 'David Doubilet & Jennifer Hayes · 3 p.m.', 'https://www.daytonlive.org/events/david-doubilet-jennifer-hayes/'],
-    ['2026-12-15', '2026-12-15', 'Flyers Men’s Basketball vs. UT Rio Grande Valley', 'UD Arena · Dayton', '7 p.m.', 'https://daytonflyers.com/sports/mens-basketball/schedule/2026-27'],
     ['2026-12-16', '2026-12-16', 'Handel’s Messiah', 'Dayton Philharmonic · Schuster Center', 'One night only · 7:30 p.m.', 'https://daytonperformingarts.org/production/handels-messiah/'],
     ['2026-12-16', '2026-12-16', 'Raiders Men’s Basketball vs. Stetson', 'Nutter Center · Fairborn', '7 p.m.', 'https://www.nuttercenter.com/events-and-tickets/2026/wsu-mens-basketball-vs-stetson'],
     ['2026-12-18', '2026-12-19', 'The Littlest Angel', 'Dayton Contemporary Dance Company · UD Boll Theatre', 'Dec. 18 & 19, 7 p.m.', 'https://www.daytonlive.org/events/the-littlest-angel/'],
@@ -31,12 +29,15 @@ window.DAS_EVENTS = {
     ['2026-12-30', '2026-12-30', 'Flyers Men’s Basketball vs. La Salle', 'UD Arena · Dayton', '7 p.m.', 'https://daytonflyers.com/sports/mens-basketball/schedule/2026-27'],
     ['2027-01-03', '2027-01-03', 'Raiders Men’s Basketball vs. Purdue Fort Wayne', 'Nutter Center · Fairborn', '2 p.m.', 'https://www.nuttercenter.com/events-and-tickets/2027/wsu-mens-basketball-vs-purdue-fort-wayne'],
     ['2027-01-06', '2027-01-06', 'Flyers Men’s Basketball vs. Loyola Chicago', 'UD Arena · Dayton', '7 p.m.', 'https://daytonflyers.com/sports/mens-basketball/schedule/2026-27'],
+    ['2027-01-06', '2027-01-06', 'Raiders Men’s Basketball vs. IU Indy', 'Nutter Center · Fairborn', 'Tip time to be announced', 'https://wsuraiders.com/news/2026/9/10/mens-basketball-mens-basketball-unveils-2026-27-horizon-league-schedule'],
     ['2027-01-09', '2027-01-09', 'Flyers Women’s Basketball vs. Saint Louis', 'UD Arena · Dayton', '1 p.m.', 'https://daytonflyers.com/sports/womens-basketball/schedule/2026-27'],
     ['2027-01-13', '2027-01-13', 'Flyers Men’s Basketball vs. Richmond', 'UD Arena · Dayton', '7 p.m.', 'https://daytonflyers.com/sports/mens-basketball/schedule/2026-27'],
+    ['2027-01-14', '2027-01-14', 'Raiders Men’s Basketball vs. Robert Morris', 'Nutter Center · Fairborn', 'Tip time to be announced', 'https://wsuraiders.com/news/2026/9/10/mens-basketball-mens-basketball-unveils-2026-27-horizon-league-schedule'],
     ['2027-01-14', '2027-01-14', 'Deconstructing the Music Live: Sgt. Pepper’s', 'PNC Arts Annex · Dayton', 'One night only · 7:30 p.m.', 'https://www.daytonlive.org/events/deconstructing-sgt-peppers/'],
     ['2027-01-14', '2027-01-17', 'Disney’s The Lion King Jr.', 'Muse Machine · Victoria Theatre, Dayton', 'Jan. 14–17', 'https://www.daytonlive.org/events/lion-king-jr/'],
     ['2027-01-16', '2027-01-16', 'Mahler’s First Symphony', 'Dayton Philharmonic · Schuster Center', 'One night only · 7:30 p.m.', 'https://daytonperformingarts.org/production/mahlers-first-symphony/'],
     ['2027-01-20', '2027-01-20', 'The Music of Studio Ghibli', 'Dayton Philharmonic · Schuster Center', 'One night only · 7:30 p.m. · Concert only, no film', 'https://www.daytonlive.org/events/studio-ghibli/'],
-    ['2027-01-20', '2027-01-20', 'Flyers Women’s Basketball vs. La Salle', 'UD Arena · Dayton', '7 p.m.', 'https://daytonflyers.com/sports/womens-basketball/schedule/2026-27']
+    ['2027-01-20', '2027-01-20', 'Flyers Women’s Basketball vs. La Salle', 'UD Arena · Dayton', '7 p.m.', 'https://daytonflyers.com/sports/womens-basketball/schedule/2026-27'],
+    ['2027-01-21', '2027-01-21', 'Raiders Men’s Basketball vs. Detroit Mercy', 'Nutter Center · Fairborn', 'Tip time to be announced', 'https://wsuraiders.com/news/2026/9/10/mens-basketball-mens-basketball-unveils-2026-27-horizon-league-schedule']
   ]
 };
